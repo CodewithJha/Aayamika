@@ -1,0 +1,7 @@
+# Private/generated Aayamika run state (ignored until the user approves commit)
+.aayamika/
+
+.DS_Store
+.env
+.env.*
+*.log
