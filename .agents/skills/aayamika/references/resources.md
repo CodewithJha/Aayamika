@@ -2,7 +2,7 @@
 
 Load **after** DNA and plan. This is not creative-reference research.
 
-This slice has **no local registry and no ranking/scoring engine**. Discover a small set of current candidates with host search/fetch or from the existing project. Prefer already-installed capabilities.
+This slice has **no ranking/scoring engine**. If workspace-root `registries/*.jsonl` exists, use it as a starting metadata index (re-check licenses today). Discover additional candidates with host search/fetch or from the existing project. Prefer already-installed capabilities.
 
 ## Inputs
 
@@ -70,4 +70,4 @@ Each planned role has a selected approach: existing dep, shortlisted resource, o
 |---|---|
 | No network | Use only project-local capabilities; label freshness limits |
 | No usable 3D candidate | Plan a minimal scene in the chosen engine or revise the 3D plan; never fake 3D |
-| Registry mentioned in product docs | Ignore for this slice; do not invent JSONL |
+| Registry JSONL missing | Search live; do not invent records |

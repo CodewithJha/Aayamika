@@ -66,7 +66,7 @@ Relative paths are from this skill root. Hosts do not auto-load these files.
 | 7 Browser QA | [references/browser-qa.md](references/browser-qa.md) | Evidence, corrections, delivery notes |
 | 3D when requested | [references/three-d.md](references/three-d.md) | Scene, camera, light, fallback, reduced-motion |
 
-No curated registry ships in this slice. After DNA/plan, discover live or from the project. Do not invent components or licenses.
+After DNA/plan, start from workspace-root `registries/*.jsonl` if present, then search live if coverage is weak. Do not invent components or licenses.
 
 ## State
 
