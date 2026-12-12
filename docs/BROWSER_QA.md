@@ -15,7 +15,11 @@ The QA record separates six capabilities:
 5. **Interaction/animation inspection:** timing, transitions, input response, scroll scenes, and 3D state changes were observed.
 6. **Performance and correction:** measured evidence drove fixes followed by reinspection.
 
-A screenshot captured is not a screenshot inspected. Browser automation does not prove that the host/model can interpret images.
+A screenshot captured is not a screenshot inspected. Browser automation does not prove that the host/model can interpret images. The round budget stops work; it never turns leftover blocker/high into `pass`.
+
+**Provenance:** a filename is a claim. Inspect the PNG before trusting `interpretation.md` or a gate status. If pixels contradict the name (Phase 1 control `product-laptop-option-velvet.png` is linen at $4,180, not velvet), the pixels win. Stale shots from a previous revision are not evidence.
+
+**Serialize QA** on hosts that share one browser MCP (Cursor Electron): list tabs, lock one `viewId`, finish, unlock. Parallel sessions contaminate captures.
 
 ## 2. Preconditions
 
@@ -113,6 +117,8 @@ Collect the evidence available in the project/browser:
 
 **Proposed default web targets:** LCP ≤ 2.5 s, CLS ≤ 0.1, and INP ≤ 200 ms at the 75th-percentile field standard are aspirations, not claims from one local run. Local QA records lab values and environment. Scene frame-rate targets are device-tier-specific; do not promise a universal 60 FPS.
 
+On Cursor `cursor-ide-browser`, `performance.getEntriesByType('largest-contentful-paint')` is often empty. Lab LCP/CLS can come from `PerformanceObserver.observe({type, buffered:true})` via `browser_cdp` `Runtime.evaluate`. Event Timing / INP may still be empty after tool clicks — keep INP `blocked` unless entries exist. Never invent vitals or token counts.
+
 ## 5. Stable screenshots
 
 Playwright's official guidance notes that screenshots vary by OS, browser, settings, hardware, power, and headless mode. Therefore:
@@ -179,8 +185,14 @@ Adding a browser dependency requires explicit scope/approval and is an **Open Qu
 | Headless WebGL blank/software-only | Verify fallback; retry headed/representative GPU if available; 3D visual/performance gate blocked otherwise |
 | No physical mobile device | Use responsive viewport/touch emulation and clearly label device/hardware validation unverified |
 | Motion/video capture unavailable | Exercise state endpoints where possible; mark timing/choreography inspection blocked |
+| `browser_drag` refuses a WebGL canvas | Not HTML5-draggable; CDP `Input.*` is denied. Try on-page orbit buttons or keyboard camera; else orbit `blocked` |
+| Unfocused Electron webview | Stylesheet `:focus` often does not paint. Visible-focus `blocked` unless the ring is in the PNG. a11y `focused` is not a ring |
+| Shared browser MCP / parallel agents | Serialize: one lock. Discard captures from another session’s tab |
+| No host token counter | Tokens `blocked`. Use session usage UI or static skill/bundle size — do not invent |
 
 Delivery lists exactly what was verified, by whom/what capability, and what was blocked.
+
+Cursor Electron screenshots often sit in a ~1280-wide chrome while CSS `innerWidth` matches viewport emulation. Judge layout from stacking and clipping, not PNG width.
 
 ## 9. Minimum release fixtures
 

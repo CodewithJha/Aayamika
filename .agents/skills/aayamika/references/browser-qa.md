@@ -10,6 +10,8 @@ Start the **actual** project over HTTP (`dev` or `preview`). Record URL, route, 
 
 Tool order: host browser → existing project Playwright/other suite → user-guided manual evidence. Do not add Playwright unless the user explicitly approves (policy is still open).
 
+**Serialize QA.** One browser lock, one `viewId`, one site at a time. `browser_tabs` list first. Parallel MCP sessions share the same Electron tab set and will contaminate each other’s captures (Phase 1: accidental lock of the other port). Unlock when finished.
+
 ## Six separate capabilities
 
 Do not collapse these into one “QA passed”:
@@ -21,11 +23,34 @@ Do not collapse these into one “QA passed”:
 5. Interaction / animation / 3D state-change inspection
 6. Performance evidence + correction + **reinspection**
 
-A screenshot saved is not a screenshot inspected. Headless/software WebGL is not representative-device performance.
+Capture ≠ inspect. A saved PNG is not a judged PNG. Headless/software WebGL is not representative-device performance. Round cap ≠ pass: leftover blocker/high stay `fail` or `blocked`.
+
+## Evidence provenance
+
+Filename is a claim. **Inspect the PNG** before trusting `interpretation.md`, a gate row, or a scorecard pointer.
+
+- If pixels contradict the name, the pixels win. Phase 1 control `product-laptop-option-velvet.png` is Natural linen at **$4,180**, not moss velvet. Velvet proof was other files. Do not rubber-stamp the filename.
+- Stale evidence: if the PNG predates the last change to that route/state, recapture. Do not score leftover shots.
+- Before/after pairs must show the claimed state in both the scene **and** the price/summary text in the same image.
+- Rename or annotate a lying file; never “fix” interpretation to match the name.
 
 ## Viewports (working defaults)
 
 Use unless the project names others: `390×844`, `768×1024`, `1280×800`, `1440×900`. Emulation is not a GPU.
+
+Cursor captures often sit in a ~1280-wide chrome while CSS `innerWidth` is 390/768/1280. Judge layout from stacking, clipping, and overflow — not PNG pixel width.
+
+## Host limits — Cursor Electron (`cursor-ide-browser`)
+
+These are **host** limits, not site proofs. Do not spend a correction round “fixing” them.
+
+| Action | What happens | Required result |
+|---|---|---|
+| Canvas orbit via `browser_drag` | Refused: canvas is not HTML5-draggable. CDP `Input.*` is denied (focus-sensitive; can hit Cursor UI). | Fallbacks, in order: on-page orbit/reset **buttons**; keyboard camera if the site documents it; then **`blocked`** with the refusal quoted. Auto-rotate stills are not a drag pass unless two angles are visible **and** you say they are incidental. |
+| Keyboard `:focus` paint | Unfocused Electron webview often does not paint stylesheet `:focus` / `:focus-visible`. An inline outline may still paint. a11y-tree `focused` is not a ring. | Visible-focus is `blocked` unless the ring is in the **PNG**. Do not claim pass from `activeElement` or computed style alone. |
+| Parallel QA | One MCP browser; `browser_lock` is exclusive. | Serialize. Discard captures taken while holding another session’s tab. |
+
+Orbit FPS, physical-device GPU, and field CWV stay `blocked` unless a tool actually produces them.
 
 ## Gates
 
@@ -35,13 +60,15 @@ Use unless the project names others: `390×844`, `768×1024`, `1280×800`, `1440
 
 **C Responsive:** overflow, clip, overlap, off-screen controls, touch targets; identity transforms rather than scales.
 
-**D Interaction / a11y:** key journeys, keyboard order, visible focus, reduced motion still complete, canvas has a name and semantic alternative.
+**D Interaction / a11y:** key journeys, keyboard order, visible focus (see Electron table), reduced motion still complete, canvas has a name and semantic alternative.
 
-**E Visual:** compare to DNA/plan — composition, type, material, originality. Pixel diffs detect change, not taste.
+**E Visual:** compare to DNA/plan — composition, type, material, originality. Pixel diffs detect change, not taste. Interpreter named: `human` | `vision-model` | `blocked`.
 
-**F 3D** (if in plan): canvas nonzero and in layer; non-background pixels; camera/light/material appropriate; planned interaction changes state; fallback works; reduced motion simplifies; no context leak on route change. `<canvas>` presence is not a pass. Before/after one defined interaction.
+**F 3D** (if in plan): canvas nonzero and in layer; non-background pixels; camera/light/material appropriate; planned interaction changes state; fallback works; reduced motion simplifies; no context leak on route change. `<canvas>` presence is not a pass. Before/after one defined interaction. Orbit: use the fallback table — do not invent a pass.
 
 **G Performance:** bytes, model/texture size, long tasks, whether the loop stops when it can. Lab numbers are lab numbers — not field claims.
+
+LCP / CLS / INP: record only if the tool produced them. On this host, `performance.getEntriesByType('largest-contentful-paint')` is often empty; `new PerformanceObserver(...).observe({type, buffered:true})` via `browser_cdp` `Runtime.evaluate` can yield **lab** LCP/layout-shift. Event Timing / INP stayed empty after `browser_click` (Phase 2) — keep INP `blocked` unless entries exist. Never treat localhost LCP as field p75.
 
 ## Correct
 
@@ -67,6 +94,9 @@ Status: `pass` | `fail` | `blocked` | `not-applicable`.
 | Capture but no vision | Ask a human; do not infer quality from DOM |
 | Headless WebGL blank | Verify fallback; retry headed; 3D visual/perf `blocked` otherwise |
 | No motion capture | Mark choreography inspection `blocked` |
+| `browser_drag` refuses canvas | Orbit `blocked` unless a non-drag fallback was captured |
+| Unfocused webview, no focus PNG | Keyboard-focus visual `blocked` |
+| No token / CWV API | Tokens and missing vitals `blocked` — do not invent numbers |
 
 ## Stop / deliver
 
