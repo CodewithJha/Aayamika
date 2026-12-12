@@ -40,13 +40,17 @@ No weighted scores, freshness penalties, or diversity rerank in this slice. Pref
 
 ## 3D stack (if needed)
 
+Walk [three-d.md](three-d.md) in order. Greenfield default is **not** R3F. Do not add React to get R3F.
+
 | Context | Prefer |
 |---|---|
-| Existing React + real scene | Three.js + React Three Fiber; Drei only for helpers you will use |
-| Non-React / minimal | Three.js directly |
-| Tiny effect, engine already present | Use it; do not add a second WebGL runtime |
+| Real 3D **not** requested | CSS/SVG/image — no renderer |
+| Vanilla + license-clear GLB, orbit/AR inspect only | `<model-viewer>` |
+| Greenfield / non-React / handful of option groups | Three.js directly (Phase 1: same 3 groups as R3F without ~1 MB JS) |
+| React **already** present and the scene is React state | Three.js + R3F; Drei only for helpers you will use |
+| Engine already present | Use it; never a second WebGL runtime |
 | User-authored Spline | Exact export + current terms; label proprietary |
-| Real 3D **not** requested | CSS/SVG/image — do not add a renderer |
+| No suitable SKU after registry + live search | Procedural geometry in the chosen engine |
 
 Prefer glTF/GLB for models. One renderer. Verify item-level license (model ≠ site terms; font ≠ platform).
 
