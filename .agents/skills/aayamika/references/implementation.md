@@ -17,6 +17,8 @@ Greenfield with no stated framework: smallest stack that ships the brief. Do not
 
 Follow [three-d.md](three-d.md) decision procedure. Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
 
+If the registry has no matching SKU, search live and re-check the license today; otherwise build procedural geometry — never invent a license or ship a wrong-object GLB.
+
 ## Approvals
 
 Ask before: framework migration; new major 3D/animation runtime; installing browser-test tooling; using a restrictive/unclear license; destructive edits outside scope.
