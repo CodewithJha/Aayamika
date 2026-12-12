@@ -8,6 +8,16 @@ Aayamika does **not** bundle third-party payloads. Default delivery is **link, d
 
 This collection accelerates discovery for the first furniture / 3D-configurator experiment. **Agents may search beyond it** on current official sources whenever coverage is weak. Remote results are session candidates until license, stack, and visual fit are verified. Do not treat absence from these files as a prohibition, and do not treat presence as legal approval.
 
+### Gap path (Phase 1 sofa miss)
+
+Phase 1 seed had chairs / sheen-chair / HDRI — no sofa SKU — so both sites built boxes. When the object class is missing:
+
+1. Search live official sources (Poly Haven, Khronos samples, engine docs).
+2. Fetch the candidate page **today**; keep license + evidence URL. Unknown license → reject. Do not invent licenses.
+3. If still unsuitable (wrong object, stock-demo look, made-to-order SKU): use `procedural-geometry` in the chosen engine.
+
+`polyhaven-sofa-02` is a sofa-class CC0 stand-in, not a branded SKU. Reject it for a unique product silhouette.
+
 ## Files
 
 | File | Family |
@@ -35,20 +45,22 @@ One JSON object per line. Common fields: `schemaVersion`, `id`, `registry`, `typ
 - OFL fonts may be embedded in a product; they must not be sold as fonts, and modified versions must not use reserved names.
 - Aayamika itself still uses `redistribution: link-not-bundle` even when upstream would allow vendoring.
 
-## Counts (this snapshot, checked 2026-12-08)
+## Counts (this snapshot, checked 2026-12-12)
 
-28 records, no unverified licenses:
+30 records, no unverified licenses:
 
 | Family file | Records |
 |---|---:|
 | `websites.jsonl` | 6 study-only |
 | `components.jsonl` | 3 |
-| `three-d.jsonl` | 10 (5 libs, 5 assets) |
+| `three-d.jsonl` | 12 (5 libs, 7 assets) |
 | `fonts.jsonl` | 5 (4 families, 1 delivery lib) |
 | `animations.jsonl` | 4 |
 
-By `type`: website-reference 6, component 3, lib 6, 3d-asset 5, font 4, animation 4.
+By `type`: website-reference 6, component 3, lib 6, 3d-asset 7, font 4, animation 4.
+
+Added 2026-12-12 after Phase 1 gap: `polyhaven-sofa-02` (CC0, live check), `procedural-geometry` (in-engine; no third-party mesh license).
 
 `gsap` and `react-bits` are `status: watch` (custom / Commons Clause). Website records are proprietary study-only.
 
-Seed size is 15–30 by design; grow only when an experiment exposes a retrieval gap.
+Seed size is 15–30 by design; grow only when an experiment exposes a retrieval gap. Do not balloon past this band.
