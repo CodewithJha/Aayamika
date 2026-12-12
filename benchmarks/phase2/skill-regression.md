@@ -27,8 +27,8 @@ Router: `SKILL.md` Mode.
 New site, 3D in the brief, no React in the host.
 
 - [ ] Read `references/three-d.md` before plan or build.
-- [ ] Walk `three-d.md` stack order. Do not add React in order to use R3F.
-- [ ] Existing React host may follow the three-d.md React path.
+- [ ] Walk `three-d.md` stack **in order; stop at first match**. This case: greenfield / non-React / handful of option groups → Three.js directly.
+- [ ] Do not add React in order to use R3F. (React + R3F only if React is already in the host — not this case.)
 
 Router: `SKILL.md` Route. Implement: `implementation.md`. Decision: `three-d.md`.
 
