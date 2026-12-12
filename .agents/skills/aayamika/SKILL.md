@@ -6,9 +6,7 @@ compatibility: No Node.js required. Browser QA uses the host browser or user-sup
 
 # Aayamika
 
-Portable Agent Skill. The host agent is the orchestrator. This package is workflow + on-demand references. No Aayamika process, MCP, database, ranking engine, or Node runtime is required.
-
-Load this file, choose a mode, then load **one** engine reference for the active phase. Do not preload other references, project `docs/`, or entire registries.
+Portable Agent Skill. The host agent is the orchestrator. No Aayamika process, MCP, database, ranking engine, or Node runtime is required. Load this file, choose a mode, then load **one** engine reference for the active phase. Do not preload other references, project `docs/`, or entire registries.
 
 ## Boundaries
 
@@ -25,54 +23,47 @@ Design DNA is project-specific. Do not apply a theme kit or clone a reference la
 - Inspect VCS/worktree first. Write only in the requested project. Preserve user edits. Ask before framework migration, a new major 3D/animation runtime, unclear licenses, adding browser tooling, or relaxing budgets.
 - State holds conclusions and evidence, not secrets, credentials, private URLs, or unnecessary business detail. Propose `.gitignore`/commit treatment before writing generated state. Default: do not commit `.aayamika/`.
 
-## Choose mode before any state file
+## Mode (before any state file)
 
 | Mode | Run | Persist |
 |---|---|---|
-| full website | All applicable engines | Profile, DNA, plan, selections, QA as each phase stabilizes |
+| full website | Phases 1→7 in order | Only files that phase actually needs |
 | existing redesign | Reuse valid profile/DNA; rerun what changed | Only files whose decisions changed |
 | 3D enhancement | Focused plan, resources, implement, QA | Plan / selections / QA as needed |
 | visual audit | QA only | QA if handoff needs it |
 | planning-only | Stop after plan | Profile / DNA / plan as needed; never selections or QA |
 | small task | Only the needed step | Usually none |
 
-Never create all five `.aayamika/` files unless this is a full-website run that needs them. Small tasks keep conclusions in-session.
+Never create all five `.aayamika/` files unless a full-website run needs every one. Small tasks keep conclusions in-session.
 
-## Full-website order (non-skippable)
+## Route
 
-1. Understand project and business.
-2. Research **creative** references (art direction — not packages).
-3. Propose directions; record Design DNA.
-4. Plan the complete small site.
-5. Discover **implementation** resources (libraries, fonts, models, assets).
-6. Implement in the existing/appropriate stack.
-7. Serve over HTTP, inspect in a real browser, interpret pixels, fix, reinspect.
+Paths are from this skill root. Hosts do not auto-load them. Creative research ≠ implementation discovery.
 
-Creative research ≠ implementation discovery. Do not pick component libraries from moodboards.
+3D in the brief → read [three-d.md](references/three-d.md) **before** plan or build. Skip that file when 3D is not requested.
 
-If the user requested real 3D, also read [references/three-d.md](references/three-d.md) before planning or building it. Do not add 3D to every site or section.
+| Phase | Read |
+|---|---|
+| 1 Understanding | [project-understanding.md](references/project-understanding.md) |
+| 2 Identity | [design-identity.md](references/design-identity.md) |
+| 3 Planning | [design-planning.md](references/design-planning.md) |
+| 4–5 Resources | [resources.md](references/resources.md) |
+| 6 Implement | [implementation.md](references/implementation.md) |
+| 7 Browser QA | [browser-qa.md](references/browser-qa.md) |
 
-## Routing
+After DNA/plan, start from workspace-root `registries/*.jsonl` if present, then search live. Do not invent components or licenses.
 
-Relative paths are from this skill root. Hosts do not auto-load these files.
+Follow the named file (do not re-derive the rule here):
 
-| Phase | Read | Typical output |
-|---|---|---|
-| 1 Project understanding | [references/project-understanding.md](references/project-understanding.md) | `project-profile.json` if the mode needs it |
-| 2 Design identity | [references/design-identity.md](references/design-identity.md) | DNA; ≥3 directions for broad design work |
-| 3 Design planning | [references/design-planning.md](references/design-planning.md) | Complete site plan |
-| 4–5 Resources | [references/resources.md](references/resources.md) | Shortlist + selections; **hard gates only** |
-| 6 Implementation | [references/implementation.md](references/implementation.md) | Working local site |
-| 7 Browser QA | [references/browser-qa.md](references/browser-qa.md) | Evidence, corrections, delivery notes |
-| 3D when requested | [references/three-d.md](references/three-d.md) | Scene, camera, light, fallback, reduced-motion |
-
-After DNA/plan, start from workspace-root `registries/*.jsonl` if present, then search live if coverage is weak. Do not invent components or licenses.
+- No matching registry record → [resources.md](references/resources.md)
+- 3D renderer / greenfield stack → [three-d.md](references/three-d.md), [implementation.md](references/implementation.md)
+- Filename ≠ pixels; shared-host browser QA → [browser-qa.md](references/browser-qa.md)
 
 ## State
 
-Target project path: `.aayamika/`
+`.aayamika/` — compact JSON: `schemaVersion` (`"0.1.0"`), `updatedAt` (ISO), `status`, decisions, evidence paths. No chain-of-thought. No source dumps. One writer at a time. Artifacts: `.aayamika/artifacts/` (ignored).
 
-| File | When |
+| File | When the mode needs it |
 |---|---|
 | `project-profile.json` | Understanding must survive a handoff |
 | `design-dna.json` | A direction was selected and will be implemented |
@@ -80,16 +71,8 @@ Target project path: `.aayamika/`
 | `selected-components.json` | External resources were chosen |
 | `qa-results.json` | Browser/visual findings must persist |
 
-Each file is compact JSON: `schemaVersion` (`"0.1.0"`), `updatedAt` (ISO), `status`, decisions, evidence paths. No chain-of-thought. No source dumps. Update after that phase is stable; preserve user edits.
+**Resume:** read only relevant state; if recorded paths/revision drifted, invalidate the earliest affected conclusion.
 
-Artifacts (screenshots, traces): `.aayamika/artifacts/` — ignored.
+## Done (full delivery)
 
-**Resume:** read only relevant state; if recorded paths/revision drifted, invalidate the earliest affected conclusion; do not replay research without a freshness reason. One writer at a time.
-
-## Completion (full delivery)
-
-- Requested pages exist. Stack preserved unless a change was justified and approved.
-- DNA is business-led, not a generic AI landing pattern (centered headline + two pills + glass cards + purple gradient as default).
-- Requested 3D is a real WebGL/WebGPU scene: visible, functionally interactive or animated as planned, with a non-canvas fallback. CSS perspective, a static render, or an empty canvas does not count. If 3D was not requested, do not force it.
-- A real browser loaded the site over HTTP. Capture, visual interpretation, interaction, and performance are recorded **separately**. Unresolved blocker/high defects stay `fail` or `blocked` — never `pass` because the round budget ended.
-- Handoff lists scope, material files/deps, DNA summary, attributions, QA statuses, limitations. Do not deploy unless asked.
+Requested pages exist. Stack preserved unless approved. DNA per [design-identity.md](references/design-identity.md). Requested 3D per [three-d.md](references/three-d.md); skip 3D if not requested. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.

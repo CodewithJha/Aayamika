@@ -2,8 +2,6 @@
 
 Load after the plan (and selections if any). Touch only files this request needs.
 
-If building real 3D, follow [three-d.md](three-d.md).
-
 ## Rules
 
 1. **Existing stack wins.** Framework, styling, and conventions stay unless a change is justified and approved.
@@ -17,9 +15,7 @@ Greenfield with no stated framework: smallest stack that ships the brief. Do not
 
 ## 3D (only if planned)
 
-- Implement the planned role, camera, lighting, and fallback — not a stock demo scene.
-- Load assets lazily; dispose renderer/GPU resources on unmount/route change; pause or drop DPR when offscreen or `prefers-reduced-motion`.
-- Keep text and controls readable beside or over the scene.
+Follow [three-d.md](three-d.md) decision procedure. Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
 
 ## Approvals
 

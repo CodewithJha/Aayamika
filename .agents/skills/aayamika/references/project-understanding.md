@@ -14,11 +14,11 @@ User prompt; target repository (or greenfield constraints).
 4. Follow imports only along paths this request will touch.
 5. Summarize evidence. Record unknowns instead of guessing.
 
-Greenfield: clarify audience, pages, content readiness, brand constraints, and what “3D” means. Do not invent a framework. Prefer the smallest stack that can ship the brief; add React/R3F only when component state or the approved 3D plan needs them.
+Greenfield: clarify audience, pages, content readiness, brand constraints, and what “3D” means. Do not invent a framework. Smallest stack that ships the brief. Renderer choice is [three-d.md](three-d.md) — do not add React in order to use R3F.
 
 ## Record (when the mode persists a profile)
 
-`.aayamika/project-profile.json` — skip for small tasks.
+`.aayamika/project-profile.json` — skip unless handoff needs it.
 
 Include:
 

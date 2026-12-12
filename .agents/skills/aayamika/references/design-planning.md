@@ -26,9 +26,7 @@ Do not name npm packages unless they are already in the project. Resource discov
 
 ## 3D in the plan
 
-Only if the brief or DNA assigned a role. For each scene list: composition, camera, lighting, materials, geometry source (model vs procedural), interaction, loading/compression, renderer lifecycle, quality tiers, mobile/low-power behavior, reduced-motion behavior, visible fallback.
-
-A static render, CSS perspective, or unused `<canvas>` must be labeled as such — not “real 3D.”
+Only if the brief or DNA assigned a role. Spec each scene per [three-d.md](three-d.md). Label CSS perspective / static render / unused `<canvas>` — not “real 3D.” Do not put 3D in every section.
 
 ## Stop
 
