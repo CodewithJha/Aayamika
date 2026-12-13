@@ -1,6 +1,6 @@
 # Aayamika Browser and Visual QA
 
-Status: **Proposed QA contract**. Real-browser inspection is **Confirmed** as required for full delivery.
+Status: **Proposed QA contract**. Real-browser inspection is **Confirmed** as required for full delivery. Unresolved blocker/high never become `pass` because the budget ended (**Confirmed**, skill intent). Spending a remaining round on non-host-limit blocker/high is **Confirmed for the calibrated benchmark** (Phase 3 miss: 0 of 2 rounds; two overall fails); still **Proposed** as a skill-file default (skill not edited here).
 
 ## 1. Definition of done
 
@@ -15,7 +15,7 @@ The QA record separates six capabilities:
 5. **Interaction/animation inspection:** timing, transitions, input response, scroll scenes, and 3D state changes were observed.
 6. **Performance and correction:** measured evidence drove fixes followed by reinspection.
 
-A screenshot captured is not a screenshot inspected. Browser automation does not prove that the host/model can interpret images. The round budget stops work; it never turns leftover blocker/high into `pass`.
+A screenshot captured is not a screenshot inspected. Browser automation does not prove that the host/model can interpret images. The round budget stops work; it never turns leftover blocker/high into `pass`. If a remaining round exists and an unresolved **blocker** or **high** is not a documented host limit (§8), that round **must** be spent on it. Skipping leftover high while rounds remain is a protocol miss.
 
 **Provenance:** a filename is a claim. Inspect the PNG before trusting `interpretation.md` or a gate status. If pixels contradict the name (Phase 1 control `product-laptop-option-velvet.png` is linen at $4,180, not velvet), the pixels win. Stale shots from a previous revision are not evidence.
 
@@ -135,7 +135,7 @@ WebGL screenshots may fail or differ under software rendering. Official Chrome g
 
 ## 6. Iteration protocol
 
-**Proposed.**
+**Proposed** correction-budget **number**. Unresolved blocker/high never become `pass` is **Confirmed**. Mandatory remaining-round spend on non-host-limit blocker/high is **Confirmed for the calibrated benchmark**.
 
 1. Record all findings with severity and evidence.
 2. Fix the smallest shared root cause.
@@ -145,6 +145,8 @@ WebGL screenshots may fail or differ under software rendering. Official Chrome g
 6. Stop when blocking gates pass, a capability is definitively unavailable, or the configured effort budget is exhausted.
 
 The round budget controls cost, not truth. Unresolved blocker/high defects remain `fail` or `blocked`; they never become `pass` because the budget ended.
+
+**Mandatory high (calibrated benchmark — Confirmed; skill default — Proposed):** after first inspection, if budget remains and a **blocker** or **high** is still open **and** it is not a documented host limit (orbit-drag via `browser_drag`, unfocused Electron `:focus` paint, host tokens, field CWV, physical mobile, orbit FPS — §8), the next round **must** be spent on that defect, then reinspected. Host limits must not consume a round. Medium/low may stand. Phase 3 used 0 of 2 rounds while two sites overall **fail**; that is not allowed on the 10–20 protocol (`benchmarks/phase3-refine/protocol.md` §4).
 
 Severity:
 
@@ -208,6 +210,6 @@ Cursor Electron screenshots often sit in a ~1280-wide chrome while CSS `innerWid
 ## 10. Open questions
 
 1. **Open Question:** Approve the four default viewports?
-2. **Open Question:** Approve a configurable default correction budget and severity-based extension policy?
+2. **Open Question:** Approve a configurable default correction budget and severity-based extension policy? (ADR-014. Calibrated-benchmark ceiling is two rounds with mandatory high-spend; product default is still open.)
 3. **Open Question:** What device/GPU tier should be the first representative 3D performance baseline?
 4. **Open Question:** May Aayamika add Playwright after explicit approval when absent?
