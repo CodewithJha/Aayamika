@@ -34,7 +34,7 @@ Workspaces:
 | Blind packs prepared; key sealed; scores pending | yes |
 | Fabricated Time/Tokens/CWV/blind winners | none |
 | Skill/registries edited | **no** |
-| Remaining 8 executed | **no** — plan only (`REMAINING8_PLAN.md`) |
+| Remaining 8 executed | **yes** — see `EXPANDED_R2_REPORT.md` (post-gate) |
 
 ### Still imperfect
 
@@ -61,10 +61,10 @@ Key: sealed. Independent review: **pending**. No invented scores.
 
 ## Phase 4 / production
 
-**NOT READY.** Need: independent blind scores; remaining 8 under same protocol; no host reclaim chaos; ideally richer non-furniture registry coverage before claiming resource intelligence as a product bar.
+**NOT READY.** Remaining 8 are done (`EXPANDED_R2_REPORT.md`). Still need independent blind scores for the full sealed packs; tokens/CWV/orbit/physical mobile stay blocked; registry furniture bias remains a product gap.
 
 ## Remaining work
 
-1. Independent reviewers score gate packs.  
-2. Execute `REMAINING8_PLAN.md` in batches of 2 only while isolation holds.  
-3. Do not start Phase 4 until full controlled set + blind review exist.
+1. Independent reviewers score sealed packs (`blind-packs/`, pairs 01–10).  
+2. Do not start Phase 4 until blind review is filed.  
+3. Do not invent scores or unseal `assignment.key` early.

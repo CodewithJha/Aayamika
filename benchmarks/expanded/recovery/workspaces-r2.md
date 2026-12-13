@@ -9,9 +9,9 @@
 /Users/priyanshujha/Projects/Aayamika-exp-xval-r2-09-treatment
 ```
 
-## Batch pairs (under recovery/workspaces — host sandbox)
+## Remaining pairs (under recovery/workspaces — host sandbox)
 
-Session cannot write sibling `Projects/Aayamika-exp-xval-r2-*` (elevated perm approval fails). Remaining pairs live here (gitignored builds):
+Session cannot write sibling `Projects/Aayamika-exp-xval-r2-*` (elevated perm approval fails). Pairs 02–08,10 live here (gitignored builds):
 
 ```text
 benchmarks/expanded/recovery/workspaces/Aayamika-exp-xval-r2-{nn}-{control,treatment}
@@ -19,13 +19,15 @@ benchmarks/expanded/recovery/workspaces/Aayamika-exp-xval-r2-{nn}-{control,treat
 
 | Id | Brief | Role | Status |
 |---|---|---|---|
-| 02 | Collar Tapworks | Functional 3D | batch1 building |
-| 03 | Fen Coat | Outerwear A | batch1 building |
-| 04 | Switchback Shell | Outerwear B | pending |
-| 05 | Marrow Library | Redesign fixture | pending |
-| 06 | Ridge Share | Redesign fixture | pending |
-| 07 | Loan Ledger | Filters | pending |
-| 08 | Kipper Slip | Holds | pending |
-| 10 | Banns Sheet | 3D unnecessary | pending |
+| 02 | Collar Tapworks | Functional 3D | complete |
+| 03 | Fen Coat | Outerwear A | complete |
+| 04 | Switchback Shell | Outerwear B | complete |
+| 05 | Marrow Library | Redesign fixture | complete |
+| 06 | Ridge Share | Redesign fixture | complete |
+| 07 | Loan Ledger | Filters | complete |
+| 08 | Kipper Slip | Holds | complete |
+| 10 | Banns Sheet | 3D unnecessary | complete |
 
 Historical `Aayamika-exp-xval-{nn}-*` untouched.
+
+Full report: `EXPANDED_R2_REPORT.md`.
