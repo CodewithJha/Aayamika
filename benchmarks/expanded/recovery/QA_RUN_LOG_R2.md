@@ -45,3 +45,12 @@ Previews 5601–5604. Headed Chrome puppeteer for WebGL+forms. viewId N/A (Chrom
 | 8 | r2-03-t | 5604 | home 1280+390; note | canvas 0; round1 `[hidden]!important` then form display none |
 
 Workspaces under `recovery/workspaces/` (sandbox path deviation).
+
+## Batch 2 (04, 05)
+
+Ports 5611–5614. Headed Chrome. canvas 0 all. Hours table on 05 homes. Catalog captured both 05 sides.
+
+| id | Status |
+|---|---|
+| 04-c/t | home 1280+390; hold page; no WebGL |
+| 05-c/t | home 1280+390; catalog; hours preserved |
