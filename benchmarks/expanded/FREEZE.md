@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-13  
 **Repo:** `/Users/priyanshujha/Projects/Aayamika`  
-**Rule:** After this file is committed, **no skill or registry edits** until the run ends. Protocol and briefs in this folder are frozen (hash below). Step 1 passed (`8540d95`). Phase 4 not started.
+**Freeze commit:** `6a59aedd4dbe672e1418b061e7e2f733b40d8984`  
+**Rule:** After freeze, **no skill or registry edits** until the run ends. Protocol and briefs in this folder are frozen (hash below). Step 1 passed (`8540d95`). Phase 4 not started.
 
 ## Skill + registries
 
