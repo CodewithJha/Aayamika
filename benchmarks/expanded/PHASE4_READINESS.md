@@ -2,7 +2,7 @@
 
 **Verdict: not ready. Do not start Phase 4.**
 
-Aayamika is **not production-ready**. The historical expanded run is **exploratory** (`recovery/EXPLORATORY_RECLASSIFICATION.md`) with broken independence and pending blind review — not a publishable effectiveness study. Recovery r2 must complete a valid gate (and preferably full 10) with blind review before any Phase 4 discussion. Every historical side now has ≥1 PNG; that does not make Phase 4 ready.
+Aayamika is **not production-ready**. The historical expanded run is **exploratory** (`recovery/EXPLORATORY_RECLASSIFICATION.md`). Recovery r2 completed a **2-pair gate** (`recovery/GATE_REPORT.md`) with isolation + headed QA + sealed packs, but blind review is still **pending** and 8 pairs remain unrun. That is not enough for Phase 4.
 
 ## Ready / not ready
 

@@ -1,7 +1,7 @@
 # Scorecard — recovery r2
 
 Reviewer(s): **none independent yet**  
-Blind review: **pending**  
+Blind review: **pending** (`blind-packs/`)  
 Date: 2026-12-13  
 QA log: `QA_RUN_LOG_R2.md`  
 Deviations: `DEVIATIONS_R2.md`  
@@ -10,34 +10,43 @@ Assignment key unsealed: **no**
 ## Scoring legality
 
 Cells: `0` | `1` | `2` | `3` | `4` | `blocked` | `n/a` only.  
-Time / Tokens / field CWV / orbit-drag / orbit FPS / physical mobile = `blocked` unless measured.  
-Do not invent blind winners.
+Time / Tokens / field CWV / orbit-drag / orbit FPS / physical mobile = `blocked`.  
+Do not invent blind winners. Operator notes below are **not** blind scores.
 
 ## Protocol compliance (gate)
 
 | Check | r2-01 | r2-09 |
 |---|---|---|
-| Independent clean workspaces (new r2 prefix) | seeded | seeded |
-| Fresh sessions | builders launched | builders launched |
-| Same model (Grok 4.6) | intended | intended |
-| Skill isolation verified at seed | yes | yes |
+| Independent clean workspaces (new r2 prefix) | yes | yes |
+| Fresh sessions | yes | yes |
+| Same model (Grok 4.6) | yes | yes |
+| Skill isolation verified | yes | yes |
 | Brief hash match FREEZE | yes | yes |
-| Coordinator did not complete builds | TBD | TBD |
-| Full QA matrix + inspected PNGs | pending | pending |
-| Pair valid to score as controlled? | TBD | TBD |
+| Coordinator did not complete builds | yes | yes |
+| Full QA matrix + inspected PNGs | yes | yes |
+| Pair valid to score as controlled? | yes* | yes* |
 
-## Pair blocks
+\*Deviations logged (MCP reclaim; 09-c read historical evidence format; light treatment prompt framing).
 
-Scores left empty / `blocked` until independent review or explicit non-blind operator dimension notes that are **not** claimed as blind.
+## Operator functional checklist (not blind grades)
+
+| Pair | Side | Home 1280/390 | 3D / no-WebGL | Form/TOC | Notes |
+|---|---|---|---|---|---|
+| 01 | C | ok | WebGL + price change | n/a | dark shop DNA |
+| 01 | T | ok | WebGL + price change | n/a | paper/workshop DNA; resource trail |
+| 09 | C | ok | canvas 0 | form hide; TOC stacked | |
+| 09 | T | ok | canvas 0 | form removed; TOC stacked | |
+
+## Pair blocks — integers reserved for independent reviewers
 
 ### Pair r2-01 — Rove Cycle Co
 
 | Dimension | Control | Treatment | Notes |
 |---|---|---|---|
-| Brief fit | | | |
-| Distinctiveness | | | |
-| Functional 3D | | | |
-| Accessibility / 390 | | | |
+| Brief fit | | | pending blind |
+| Distinctiveness | | | pending blind |
+| Functional 3D | | | pending blind |
+| Accessibility / 390 | | | pending blind |
 | Time | blocked | blocked | |
 | Tokens | blocked | blocked | |
 | Field CWV | blocked | blocked | |
@@ -47,14 +56,14 @@ Scores left empty / `blocked` until independent review or explicit non-blind ope
 
 | Dimension | Control | Treatment | Notes |
 |---|---|---|---|
-| Brief fit | | | |
-| Distinctiveness | | | |
-| No inappropriate WebGL | | | |
-| Form hide + TOC 390 | | | |
+| Brief fit | | | pending blind |
+| Distinctiveness | | | pending blind |
+| No inappropriate WebGL | | | pending blind |
+| Form hide + TOC 390 | | | pending blind |
 | Time | blocked | blocked | |
 | Tokens | blocked | blocked | |
 | Field CWV | blocked | blocked | |
 
 ## Historical expanded scorecard
 
-See `../scorecard.md` — that run is **exploratory** (`EXPLORATORY_RECLASSIFICATION.md`), not this recovery’s controlled evidence.
+`../scorecard.md` — exploratory only (`EXPLORATORY_RECLASSIFICATION.md`).

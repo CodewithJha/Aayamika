@@ -2,17 +2,33 @@
 
 Date: 2026-12-13. Skill freeze held (`FREEZE.md`). Historical xval preserved. Phase 4 not started.
 
-**Status:** builds in progress for gate pairs; QA not started.
+**viewId (headed MCP):** `browser-1797154225627-1` (also earlier `agent-browser-87292a54-…`). Lock held for headed 3D captures.  
+**Also used:** headless Chrome via puppeteer-core for 390/forms/homes where MCP tab reclaim was unstable — **headless WebGL fell back** (`--disable-gpu`); those 3D PNGs were **discarded/replaced** by headed MCP captures for pairs 01.
 
 **Host blocks (all sites):** tokens, field LCP/CLS/INP, orbit-drag, orbit FPS, physical mobile, unfocused `:focus` paint unless a ring is in the PNG.
 
 | # | id | port | preview | Status | Pass / leftover | Blocked |
 |---:|---|---:|---|---|---|---|
-| 1 | r2-01-c | TBD | TBD | pending build | — | tokens, CWV, orbit-drag, mobile |
-| 2 | r2-01-t | TBD | TBD | pending build | — | same |
-| 3 | r2-09-c | TBD | TBD | pending build | — | same |
-| 4 | r2-09-t | TBD | TBD | pending build | — | same |
+| 1 | r2-01-c | 5501 | vite preview | PNG home 1280+390; headed 3D before/after | WebGL bike; Harbor Grey+$4850 → Taconite Red+rack+$5275 same PNG; wordmark readable; innerWidth 390 / scrollWidth 390 | tokens, CWV, orbit-drag, mobile |
+| 2 | r2-01-t | 5502 | vite preview | PNG home 1280+390; headed 3D before/after | Distinct DNA (paper grid); Mill Ice+$4850 → Oxide Red+rear+$5170 same PNG; Poly Haven credit in footer | same |
+| 3 | r2-09-c | 5503 | vite preview | PNG home 1280+390; note before/after | canvas 0; TOC title then author (authorBelow); form `hidden`+`display:none` height 0 | same |
+| 4 | r2-09-t | 5504 | http.server `site/` | PNG home 1280+390; note before/after | canvas 0; TOC stacked title→author; form removed after submit; thanks paints | same |
 
-## Matrix requirements (gate)
+## Highs / mandatory spend
 
-Per side: home 1280, home 390, plus brief-specific (01: 3D before/after with price; 09: note form hide + TOC at 390 stacked).
+No leftover first-viewport contrast fail or painted hidden form on inspected PNGs. No mandatory spend triggered. Rounds unused legal.
+
+## 3D checklist (01)
+
+| Signal | 01-c | 01-t |
+|---|---|---|
+| Real WebGL (headed) | yes | yes |
+| Option changes object | red frame + rack | oxide + rear rack |
+| Price in same PNG | $4850 → $5275 | $4850 → $5170 |
+| Orbit-drag | blocked | blocked |
+
+## Deviations affecting QA
+
+- Electron MCP tab reclaim mid-session (Step 1 smell). Mitigated with `position: active` + lock; completed headed 3D on one viewId.
+- Multiple preview servers 5501–5504 up at once; one tab / one URL at a time.
+- Headless puppeteer 3D showed fallback UI — **not** used as 3D proof.
