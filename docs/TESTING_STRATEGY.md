@@ -1,6 +1,6 @@
 # Aayamika Testing Strategy
 
-Status: **Proposed future testing strategy**. No implementation is created by this documentation phase.
+Status: **Proposed** overall testing strategy. Isolation, identical frozen briefs, fixture-contract scoring, and measurement honesty (unavailable = `blocked`, never a number) are **Confirmed** by Phases 1–3. The 10–20-brief acceptance bar is **Proposed** (protocol in `benchmarks/phase3-refine/`; **not executed**). Phase 4 is not started.
 
 ## 1. Testing goals
 
@@ -118,16 +118,18 @@ Tests assert hard exclusions and acceptable top sets rather than brittle exact t
 
 ## 6. Controlled output benchmark
 
-Compare the **same coding agent without Aayamika versus with Aayamika**. The protocol is repeatable; one successful pair does not prove general effectiveness.
+Compare the **same coding agent without Aayamika versus with Aayamika**. The protocol is repeatable; one successful pair does not prove general effectiveness. **Five pairs still do not.**
 
 ### 6.1 Control-versus-Aayamika protocol
 
-For each brief, run both treatments with:
+**Confirmed** (Phases 1–3). For each brief, run both treatments with:
 
+- **Identical frozen briefs** — copy the same `briefs/NN-*.md` bytes into both workspaces **before** either session. Hash both copies. Brand, product, and named features stay frozen. A renamed maison is a different brief: invalid pair (`benchmarks/phase3-refine/protocol.md` §2). Phase 3 recovered drifted names that matched each other; that is not allowed on the calibrated set.
 - **Independent clean workspaces** (separate clones/worktrees; no shared generated files, caches, or `.aayamika/` state).
-- **Fresh agent sessions** (no prior conversation, memory, or plan from the other treatment).
+- **Fresh agent sessions** (no prior conversation, memory, or plan from the other treatment or another brief).
 - **Matching model and tool access** (same model/version, same browser/search/shell/file tools; do not give one side extra capabilities).
-- **Comparable effort budgets** (same time/token/correction-round ceiling; stop both when the budget is reached).
+- **Comparable effort budgets** (same time/token/correction-round ceiling; stop both when the budget is reached). If a remaining round exists and an unresolved **blocker** or **high** is not a documented host limit, that round **must** be spent on it. The budget never mints a `pass`.
+- **Fixture feature contract on redesigns** — independent copies of the named fixture; record fixture hashes. **On-disk fixture wins** for stack and features if the brief’s marketing copy disagrees. Score preservation against the fixture. Phase 3 brief 05 queue copy vs metrics fixture: scored on the fixture.
 - **Logged environment differences** (OS, browser, headed/headless, GPU/WebGL, network, host version, any unavoidable deviation).
 - **Preserved browser evidence** (screenshots, QA records, and visual-interpretation notes kept per treatment; capture is not inspection).
 - **Documented nondeterminism** (agent/LLM variance, layout/font/WebGL flakiness, live-web discovery). Do not treat a single-run win as a durable result; note when a rerun would be required to interpret noise.
@@ -136,11 +138,17 @@ Hold the brief and starting repository constant. Record every deviation from the
 
 ### 6.2 Sample sizes and claims
 
-Start with a 3–5 brief **pilot** used to stabilize the workflow and calibrate measurement, not to accept a general-effectiveness claim. After stability, expand toward roughly 10–20 briefs covering multiple businesses in one industry, different industries, greenfield work, redesigns, functional 3D, and cases where 3D is unnecessary. Thresholds for that larger set are acceptance criteria only after calibration.
+**Pilot (done, calibration only).** A 3–5 brief pilot stabilizes the workflow and calibrates measurement. Phase 3 ran five pairs (2026-12-13): `benchmarks/phase3/`. It does **not** accept a general-effectiveness claim. Leave that evidence in place.
 
-Measure visual quality, business relevance, design diversity, functional correctness, 3D quality, responsiveness, accessibility, performance, tokens, elapsed time, retrieval effectiveness, and correction rounds. Use blind human pairwise review where possible; reviewers see rendered outputs without treatment labels.
+**Calibrated bar (Proposed, not executed).** After stability, expand toward roughly 10–20 briefs covering multiple businesses in one industry, different industries, greenfield work, redesigns, functional 3D, and cases where 3D is unnecessary. Protocol and empty scorecard: `benchmarks/phase3-refine/`. Thresholds for that larger set are acceptance criteria **only after it is run**. Do not treat Phase 3 scores as that bar. Do not run it from this documentation task.
 
-Aayamika must show material, repeatable output improvement without unacceptable regressions in function, accessibility, performance, time, or token cost. Pilot observations inform whether to continue; they are not a substitute for the calibrated benchmark.
+Measure visual quality, business relevance, design diversity, functional correctness, 3D quality, responsiveness, accessibility, performance, tokens, elapsed time, retrieval effectiveness, and correction rounds.
+
+**Measurement honesty — Confirmed.** Unavailable metrics stay the word `blocked`. Do not invent numbers. Do not put `0`–`4` on Time or Tokens when `evidence/tokens-time.md` has no host-reported value (`TOKEN_EFFICIENCY.md` §11: token telemetry is not a v1 feature). Do not average around holes. Field CWV, orbit-drag, orbit FPS, and physical mobile stay `blocked` unless a tool actually produced them. Lab bundle bytes may be scored when `npm run build` was logged on both sides.
+
+**Blind evaluation — Proposed reviewer count; Confirmed that the pilot was not blind.** Independent reviewers (not the builders) see unlabeled `A`/`B` screenshot packs. The control/treatment key stays sealed until scores are filed. Reviewers must not estimate `blocked` metrics. At least two reviewers; agreement threshold is an Open Question. Full rules: `benchmarks/phase3-refine/protocol.md` §8.
+
+Aayamika must show material, repeatable output improvement without unacceptable regressions in function, accessibility, performance, time, or token cost. Pilot observations inform whether to continue; they are not a substitute for the calibrated benchmark. Time/token “regressions” cannot be claimed while those metrics remain `blocked`.
 
 ## 7. Design diversity tests
 
@@ -148,11 +156,11 @@ Diversity metrics diagnose unexplained visual convergence. They must not reward 
 
 ### 7.1 3–5-brief pilot (diagnostic only)
 
-Record fingerprint overlap, repeated tuples, and resource concentration. Do **not** treat candidate numeric bars from the larger benchmark as pass/fail. A small set cannot support “four archetypes across five runs” or similar counts. Prefer human judgment of distinguishability **and** business relevance.
+**Confirmed as diagnostic.** Phase 3 human-judged same-industry distinguishability (luxury vs sports watches) as 4/4 on business grounds. Fingerprint numeric bars were **not** applied. Record fingerprint overlap, repeated tuples, and resource concentration if present. Do **not** treat candidate numeric bars from the larger benchmark as pass/fail. A small set cannot support “four archetypes across five runs” or similar counts. Prefer human judgment of distinguishability **and** business relevance.
 
 ### 7.2 Expanded 10–20-brief benchmark (acceptance after calibration)
 
-Apply only calibrated criteria from `DESIGN_SYSTEM.md`. Candidate uncalibrated bars (pairwise axis overlap, identical major-axis tuples, archetype/3D-role spread, resource concentration) apply to this sample, not the pilot. Business-inappropriate output fails even if numeric diversity is high; business-appropriate similarity is not a failure.
+**Proposed.** Not executed. Protocol: `benchmarks/phase3-refine/`. Apply only calibrated criteria from `DESIGN_SYSTEM.md` **after** that set is scored. Candidate uncalibrated bars (pairwise axis overlap, identical major-axis tuples, archetype/3D-role spread, resource concentration) apply to this sample, not the pilot. Business-inappropriate output fails even if numeric diversity is high; business-appropriate similarity is not a failure.
 
 ### Automated
 
@@ -244,15 +252,17 @@ Run the same canonical fixture and compare outcomes, not exact prose.
 
 ## 12. Validation gates
 
-**Proposed.** Private experiments and public releases use different gates. Automated suites are not a prerequisite to run a private slice.
+Private experiments and public releases use different gates. Automated suites are not a prerequisite to run a private slice.
 
 ### 12.1 Private experiment (manual is sufficient)
 
-Required: a control-versus-Aayamika pair under §6.1; real-browser evidence for full delivery of the experiment site (capture plus visual interpretation; user-guided inspection is allowed if automation is missing and is recorded as such); no claim that one pair proves general effectiveness.
+**Confirmed** as the private gate (Phases 1–3 ran this way). Required: a control-versus-Aayamika pair under §6.1; real-browser evidence for full delivery of the experiment site (capture plus visual interpretation; user-guided inspection is allowed if automation is missing and is recorded as such); no claim that one pair — or a five-brief pilot — proves general effectiveness.
 
 Not required: all five state files, JSON Schema validators, optional Node scripts, full host matrix, outbound license, NOTICE freeze, or calibrated 10–20-brief acceptance.
 
 ### 12.2 Public release
+
+**Proposed** until the 10–20 set is run.
 
 - all static/unit tests pass;
 - no blocking registry validation issue;
@@ -274,7 +284,9 @@ Not required: all five state files, JSON Schema validators, optional Node script
 
 ## 14. Open questions
 
-1. **Open Question:** How many blind reviewers and what agreement level are sufficient for the pilot and expanded benchmark?
+1. **Open Question:** How many blind reviewers (beyond the protocol floor of two) and what agreement level are sufficient for the expanded benchmark? Phase 3 was not blind.
 2. **Open Question:** Which host/browser combinations run in CI versus manual release checks?
-3. **Open Question:** What device tiers define 3D performance fixtures?
+3. **Open Question:** What device tiers define 3D performance fixtures? Until then, field CWV / orbit FPS / physical mobile stay `blocked`.
 4. **Open Question:** Are link checks blocking only for selected/high-priority records?
+5. **Open Question:** When (if ever) a host token API exists so Tokens can leave `blocked` (`TOKEN_EFFICIENCY.md` §11).
+6. **Open Question:** Exact N in 10–20 and the named briefs at freeze time (`benchmarks/phase3-refine/protocol.md`).
