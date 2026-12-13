@@ -5,3 +5,4 @@
 .env
 .env.*
 *.log
+benchmarks/expanded/recovery/workspaces/

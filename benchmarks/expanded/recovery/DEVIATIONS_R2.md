@@ -9,6 +9,7 @@ Living log. Skill freeze must stay: `6a59aed` / `a7de3368` / `7f281739`.
 - Control: no skill, no registries (verified at seed + close)
 - Treatment: skill+registries copied at freeze trees
 - Brief hashes match `FREEZE.md` for 01 and 09
+- **Host sandbox (batch1+):** this agent session cannot write sibling `/Users/priyanshujha/Projects/Aayamika-exp-xval-r2-*` (elevated-perm approval fails). New pairs seed under `benchmarks/expanded/recovery/workspaces/Aayamika-exp-xval-r2-*` (gitignored). Gate pairs 01/09 remain in external Projects paths. Isolation between C/T still holds; path location differs from FREEZE pattern — logged.
 
 ## Builds
 
@@ -32,3 +33,9 @@ Packs filled for gate pairs. Evaluation **pending**. Key sealed. No invented sco
 ## Tokens / field CWV / orbit-drag / physical mobile
 
 **blocked**.
+
+## Batch 1–2 notes
+
+- Workspaces under `benchmarks/expanded/recovery/workspaces/` (gitignored) because session cannot write sibling Projects paths.
+- 03-t: QA round1 mandatory high — painted hidden form; builder fixed `[hidden]{display:none!important}`.
+- 05 fixture-hash: both sides match each other and source tree via content+path SHA256 (FREEZE combined hash method differs; pair match holds).

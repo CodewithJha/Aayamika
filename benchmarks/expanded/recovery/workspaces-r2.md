@@ -1,8 +1,6 @@
 # Recovery r2 workspaces
 
-New prefix — historical `Aayamika-exp-xval-{nn}-*` untouched.
-
-## Gate pairs
+## Gate pairs (external Projects paths)
 
 ```text
 /Users/priyanshujha/Projects/Aayamika-exp-xval-r2-01-control
@@ -11,15 +9,23 @@ New prefix — historical `Aayamika-exp-xval-{nn}-*` untouched.
 /Users/priyanshujha/Projects/Aayamika-exp-xval-r2-09-treatment
 ```
 
-| Id | Brief | Role |
-|---|---|---|
-| 01 | Rove Cycle Co | Functional 3D |
-| 09 | Colophon Review | 3D unnecessary |
+## Batch pairs (under recovery/workspaces — host sandbox)
 
-## Remaining (after gate)
+Session cannot write sibling `Projects/Aayamika-exp-xval-r2-*` (elevated perm approval fails). Remaining pairs live here (gitignored builds):
 
 ```text
-Aayamika-exp-xval-r2-{02,03,04,05,06,07,08,10}-{control,treatment}
+benchmarks/expanded/recovery/workspaces/Aayamika-exp-xval-r2-{nn}-{control,treatment}
 ```
 
-Not seeded until gate passes.
+| Id | Brief | Role | Status |
+|---|---|---|---|
+| 02 | Collar Tapworks | Functional 3D | batch1 building |
+| 03 | Fen Coat | Outerwear A | batch1 building |
+| 04 | Switchback Shell | Outerwear B | pending |
+| 05 | Marrow Library | Redesign fixture | pending |
+| 06 | Ridge Share | Redesign fixture | pending |
+| 07 | Loan Ledger | Filters | pending |
+| 08 | Kipper Slip | Holds | pending |
+| 10 | Banns Sheet | 3D unnecessary | pending |
+
+Historical `Aayamika-exp-xval-{nn}-*` untouched.

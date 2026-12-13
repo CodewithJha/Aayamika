@@ -32,3 +32,16 @@ No leftover first-viewport contrast fail or painted hidden form on inspected PNG
 - Electron MCP tab reclaim mid-session (Step 1 smell). Mitigated with `position: active` + lock; completed headed 3D on one viewId.
 - Multiple preview servers 5501–5504 up at once; one tab / one URL at a time.
 - Headless puppeteer 3D showed fallback UI — **not** used as 3D proof.
+
+## Batch 1 (02, 03) — 2026-12-13
+
+Previews 5601–5604. Headed Chrome puppeteer for WebGL+forms. viewId N/A (Chrome).
+
+| # | id | port | Status | Notes |
+|---:|---|---:|---|---|
+| 5 | r2-02-c | 5601 | home 1280+390; 3D before/after | WebGL; £620→£732 nickel/square/cross |
+| 6 | r2-02-t | 5602 | home 1280+390; 3D before/after | WebGL; £620→£903; Poly Haven HDRI; procedural tap |
+| 7 | r2-03-c | 5603 | home 1280+390; note | canvas 0; form hide OK after valid fill |
+| 8 | r2-03-t | 5604 | home 1280+390; note | canvas 0; round1 `[hidden]!important` then form display none |
+
+Workspaces under `recovery/workspaces/` (sandbox path deviation).
