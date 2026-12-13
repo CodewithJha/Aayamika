@@ -4,7 +4,7 @@ Unlabeled A/B PNGs for independent reviewers. Key is sealed (`assignment.key`).
 
 **Status: review pending.** No independent reviewer filed scores. Do not treat operator notes as blind scores. Do not invent A/B preferences.
 
-Incomplete pairs (03, 04, 06, 07, 08, 09, 10) have one side of PNGs missing — those packs are **not reviewable** until the missing side is captured.
+Packs now have A and B for pairs 01–10 (home, 390, loans, holds, or configure as captured). 390 is not present for every pair.
 
 ```text
 blind-packs/

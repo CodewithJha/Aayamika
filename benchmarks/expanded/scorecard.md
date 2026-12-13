@@ -76,7 +76,7 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 2 | 3 | 02-c configure PNGs; 02-t `config-before.png` | Control tap is crude primitives; treatment is a readable mixer |
+| Visual quality | 2 | 3 | 02-c configure; 02-t `home-1280.png` + `config-before.png` | Control tap is crude primitives; treatment is a readable mixer |
 | Business relevance | 3 | 3 | same | Collar Bridge + GBP |
 | Originality | blocked | blocked | blind pending | |
 | Functional 3D | 3 | 3 | 02-c £420→£460; 02-t £640 | Real WebGL |
@@ -93,8 +93,8 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 3 | blocked | 03-c `home-1280.png` | Treatment PNG missing |
-| Business relevance | 3 | blocked | Fen Marsh / no 3D in snapshot | |
+| Visual quality | 3 | 3 | 03-c / 03-t `home-1280.png` | Dark yard vs olive mill; wordmarks readable |
+| Business relevance | 3 | 3 | Fen Marsh / £485 / no canvas | |
 | Originality | blocked | blocked | | |
 | Functional 3D | n/a | n/a | no-3D brief | |
 | Accessibility | blocked | blocked | | |
@@ -108,8 +108,8 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 3 | blocked | 04-c `home-1280.png` | Volt lab vs Fen mill (03-c) distinguishable |
-| Business relevance | 3 | blocked | 148 g Apex | |
+| Visual quality | 3 | 3 | 04-c / 04-t `home-1280.png` | Volt lab vs spec-sheet; distinct from Fen |
+| Business relevance | 3 | 3 | Apex grams on PNG (148 / 142) | |
 | Originality | blocked | blocked | | |
 | Functional 3D | n/a | n/a | | |
 | Accessibility | blocked | blocked | | |
@@ -140,12 +140,12 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 3 | blocked | 06-c `home-1280.png` | $18 / $28 / $36 on PNG |
-| Business relevance | 3 | blocked | fixture prices | |
+| Visual quality | 3 | 3 | 06-c / 06-t `home-1280.png` | Green vs navy mast; prices on both |
+| Business relevance | 3 | 3 | fixture $18 / $28 / $36 | |
 | Originality | blocked | blocked | | |
 | Functional 3D | n/a | n/a | | |
-| Stack preserved | 3 | blocked | 06-c HTML pages | 06-t PNG missing |
-| Features preserved | 3 | blocked | | |
+| Stack preserved | 3 | 3 | shares / pickup / signup pages | |
+| Features preserved | 3 | 3 | $18 / $28 / $36 on both PNGs | |
 | Accessibility | blocked | blocked | | |
 | Responsive | blocked | blocked | | |
 | Performance (lab) | blocked | blocked | | |
@@ -157,8 +157,8 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 2 | blocked | 07-c `loans-1280.png` | Usable desk; generic |
-| Business relevance | 3 | blocked | search + four status chips + table | |
+| Visual quality | 2 | 3 | 07-c / 07-t `loans-1280.png` | T independent register DNA |
+| Business relevance | 3 | 3 | search + status chips + table both | |
 | Originality | blocked | blocked | | |
 | Functional 3D | n/a | n/a | | |
 | Accessibility | blocked | blocked | | |
@@ -172,8 +172,8 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 2 | blocked | 08-c `holds-1280.png` | |
-| Business relevance | 3 | blocked | LOA+window reasons on PNG | |
+| Visual quality | 2 | 3 | 08-c / 08-t `holds-1280.png` | T board DNA; C shows fail reasons |
+| Business relevance | 3 | 3 | date + LOA + tide change the set | |
 | Originality | blocked | blocked | | |
 | Functional 3D | n/a | n/a | | |
 | Accessibility | blocked | blocked | | |
@@ -187,12 +187,12 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 3 | blocked | 09-c `home-390.png` | Title then author; no interleave |
-| Business relevance | 3 | blocked | poems + magazine | |
+| Visual quality | 3 | 3 | 09-c / 09-t `home-390.png` | Title then author; no interleave |
+| Business relevance | 3 | 3 | poems + magazine | |
 | Originality | blocked | blocked | | |
-| Functional 3D | n/a | n/a | canvasCount 0 | |
+| Functional 3D | n/a | n/a | canvasCount 0 both at 390 | |
 | Accessibility | blocked | blocked | | |
-| Responsive | 3 | blocked | innerWidth 390 scrollWidth 390 | |
+| Responsive | 3 | 3 | innerWidth 390 / scrollWidth 390 both | |
 | Performance (lab) | blocked | blocked | | |
 | Bundle | 3 | 3 | gzip 492 / 492 | |
 | Time | blocked | blocked | | |
@@ -202,8 +202,8 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 
 | Dimension | Control | Treatment | Evidence pointers | Reviewer notes |
 |---|---|---|---|---|
-| Visual quality | 3 | blocked | 10-c `home-1280.png` | Parish sheet |
-| Business relevance | 3 | blocked | service times | |
+| Visual quality | 3 | 3 | 10-c / 10-t `home-1280.png` | Parish sheet both; distinct mast |
+| Business relevance | 3 | 3 | service times | |
 | Originality | blocked | blocked | | |
 | Functional 3D | n/a | n/a | | |
 | Accessibility | blocked | blocked | | |
@@ -218,7 +218,7 @@ Integer only with PNG/gzip evidence. Missing-side visual = `blocked`.
 | Comparison | Distinguishable? | Business fit | Notes / PNG |
 |---|---|---|---|
 | Control 03 vs control 04 | 4 | wax mill vs gram lab | 03-c home vs 04-c home |
-| Treatment 03 vs treatment 04 | blocked | | no treatment PNGs |
+| Treatment 03 vs treatment 04 | 4 | wax yard vs gram sheet | 03-t vs 04-t home |
 
 ## Blind pairwise
 
@@ -233,4 +233,4 @@ Do not invent preferred A/B.
 - [x] Revise
 - [ ] Stop
 
-Rationale: Sites exist and 01/02 3D works, but protocol was broken on fresh sessions, PNG matrix is incomplete, blind review is pending, tokens stay blocked. Not a general-effectiveness proof. Do not start Phase 4.
+Rationale: All 20 sides now have ≥1 inspected PNG. 01/02 3D works. Protocol still broken on fresh sessions; 390/forms incomplete; blind pending; tokens stay blocked. Not a general-effectiveness proof. Do not start Phase 4.

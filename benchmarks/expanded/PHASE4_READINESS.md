@@ -2,7 +2,7 @@
 
 **Verdict: not ready. Do not start Phase 4.**
 
-Aayamika is **not production-ready**. This folder is a frozen attempt with incomplete QA and broken independence, not a publishable effectiveness study.
+Aayamika is **not production-ready**. This folder is a frozen attempt with broken independence and pending blind review, not a publishable effectiveness study. Every side now has ≥1 PNG; that does not make Phase 4 ready.
 
 ## Ready / not ready
 
@@ -13,7 +13,7 @@ Aayamika is **not production-ready**. This folder is a frozen attempt with incom
 | Was Step 1 QA enforcement a pass? | **Yes** (`8540d95`) — leftover-high spend proven once, not re-run here. |
 | Did freeze hold? | **Yes** — skill tree `a7de3368`, `git diff 8540d95 -- .agents/skills/aayamika registries` empty. |
 | Are 20 sites built? | **Yes** (`npm run build` on all). |
-| Is the 20-side PNG + blind set complete? | **No.** |
+| Is the 20-side PNG + blind set complete? | **Partial.** ≥1 PNG per side; 390/forms sparse; blind **pending**. |
 | Independent reviewers filed? | **No — pending.** |
 | Tokens / field CWV / orbit / physical mobile measured? | **No — blocked.** |
 | Fresh-session control vs treatment? | **No** — builders aborted; operator finished sites. |
@@ -28,6 +28,6 @@ Aayamika is **not production-ready**. This folder is a frozen attempt with incom
 
 ## Skill lag
 
-None this run. Skill was not edited after freeze. Incomplete evidence is a **process** miss, not a skill-file miss.
+None this run. Skill was not edited after freeze. Independence + blind review remain process misses, not skill-file misses.
 
 Phase 4 remains unstarted on purpose.

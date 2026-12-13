@@ -20,12 +20,12 @@ Living log. Not scores. Skill freeze `6a59aed` / skill tree `a7de3368`. `git dif
 ## Browser QA — **material**
 
 - Serialized **one tab / one URL**. Multiple `http.server` processes were left running on 5402–5420 (not one-preview-at-a-time).
-- PNG matrix is **incomplete**: 8 of 20 sides have no screenshot this pass (03-t, 04-t, 06-t, 07-t, 08-t, 09-t, 10-t, and sparse 02 homes). Visual integers are **blocked** for those sides.
-- Electron lock was **not** held for the whole 20-site pass (screenshots taken unlocked after hidden-tab lessons from Step 1). `position: active` used.
+- Pass 1 PNG matrix incomplete (8 of 20 sides empty). Pass 2 filled those sides plus 02-t home. **Every side now has ≥1 inspected PNG.** 390 still only 01-c, 09-c, 09-t. Forms not re-run on fill.
+- Pass 1: lock not held. Pass 2: lock held on one `viewId` with `position: active`.
 
 ## Blind review
 
-**Pending.** No independent reviewers. Incomplete packs. Do not invent A/B scores.
+**Pending.** No independent reviewers. Packs now have A/B for 01–10 home/journey where captured. Do not invent A/B scores.
 
 ## Tokens / field CWV / orbit-drag / physical mobile
 
