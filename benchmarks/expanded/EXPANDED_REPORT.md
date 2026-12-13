@@ -5,9 +5,14 @@
 **Step 1:** PASS (`8540d95`, `STEP1_QA_ENFORCEMENT.md`) — not re-run.  
 **Phase 4:** not started.
 
+## Classification (recovery)
+
+**This historical run is exploratory, not valid controlled evidence.**  
+See `recovery/EXPLORATORY_RECLASSIFICATION.md`. Broken fresh-session independence, aborted builders, operator completion, and mixed authorship invalidate skill-effectiveness claims. Sites/PNGs are preserved. Controlled recovery lives under `recovery/` with workspace prefix `Aayamika-exp-xval-r2-*`.
+
 ## What this run is
 
-A frozen 10-brief control vs treatment attempt. All 20 workspaces **built**. Serialized QA pass 2 filled empty screenshot folders: **20/20 sides have ≥1 inspected PNG**. 390 still sparse. Blind review **pending**.
+A frozen 10-brief control vs treatment attempt. All 20 workspaces **built**. Serialized QA pass 2 filled empty screenshot folders: **20/20 sides have ≥1 inspected PNG**. 390 still sparse. Blind review **pending**. **Not a fair C vs T isolation study.**
 
 ## PNG coverage before / after pass 2
 

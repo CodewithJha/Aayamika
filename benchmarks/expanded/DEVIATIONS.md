@@ -2,6 +2,8 @@
 
 Living log. Not scores. Skill freeze `6a59aed` / skill tree `a7de3368`. `git diff 8540d95 -- .agents/skills/aayamika registries` stayed empty (0 bytes).
 
+**Recovery note:** This historical run is reclassified **exploratory** — see `recovery/EXPLORATORY_RECLASSIFICATION.md`. Controlled re-run uses `recovery/` and `Aayamika-exp-xval-r2-*`.
+
 ## Isolation
 
 - Scheme: `Aayamika-exp-xval-{nn}-{control,treatment}` (not `exp-exp`).
