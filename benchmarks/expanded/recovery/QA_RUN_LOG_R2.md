@@ -59,3 +59,8 @@ Ports 5611–5614. Headed Chrome. canvas 0 all. Hours table on 05 homes. Catalog
 
 Ports 5621–5624. canvas 0. Ridge prices $18/$28/$36 both sides. Loan tables+filters present both sides.
 
+
+## Batch 4 (08, 10)
+
+Ports 5631–5634. canvas 0. Holds pages both 08. Note forms un-paint after valid fill on 10.
+

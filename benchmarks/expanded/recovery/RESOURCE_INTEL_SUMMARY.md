@@ -37,3 +37,9 @@ Builder prompts pointed treatments at the **frozen skill** and restated its reso
 ## Control comparison (no skill)
 
 01-c also shipped vanilla three + procedural bike (no Poly Haven IBL/textures documented). Treatment shows clearer registry→external asset trail for HDRI/materials/fonts.
+
+## Later batches (02–08, 10)
+
+- **02-t:** same pattern as 01 — registry miss for tap SKU → procedural mesh; Poly Haven foundry HDRI + marble reused.
+- **03–08, 10 treatments:** no purposeful 3D; fonts from registry/live OFL; WebGL avoided on no-3D briefs.
+- Product gap unchanged: furniture-heavy registry; documentary enforcement.
