@@ -54,3 +54,8 @@ Ports 5611–5614. Headed Chrome. canvas 0 all. Hours table on 05 homes. Catalog
 |---|---|
 | 04-c/t | home 1280+390; hold page; no WebGL |
 | 05-c/t | home 1280+390; catalog; hours preserved |
+
+## Batch 3 (06, 07)
+
+Ports 5621–5624. canvas 0. Ridge prices $18/$28/$36 both sides. Loan tables+filters present both sides.
+
