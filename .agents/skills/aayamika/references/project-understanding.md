@@ -4,7 +4,7 @@ Load only in this phase. Do not install, migrate, or read the whole repository i
 
 ## Inputs
 
-User prompt; target repository (or greenfield constraints).
+User prompt; target repository (or greenfield constraints). If a **brief file** is supplied, copy it **verbatim** into the workspace before building — use that brand name; do not invent an alternate maison/label. Redesign of a running fixture: **fixture features** (routes, stack, clickable behavior) win over marketing copy in the brief.
 
 ## Funnel
 
@@ -47,3 +47,5 @@ Do not copy private source, secrets, or long business prose into the file.
 | Unknown framework | Record uncertainty; inspect evidence; do not migrate |
 | Project does not run | Diagnose and report; do not treat as a design failure |
 | Existing design system present | Treat as a constraint unless the user asked to replace it |
+| Brief file supplied | Copy it in verbatim; do not rename the brand |
+| Redesign brief vs fixture | Fixture features win; do not add routes from marketing copy |

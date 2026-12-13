@@ -57,7 +57,8 @@ Follow the named file (do not re-derive the rule here):
 
 - No matching registry record → [resources.md](references/resources.md)
 - 3D renderer / greenfield stack → [three-d.md](references/three-d.md), [implementation.md](references/implementation.md)
-- Filename ≠ pixels; shared-host browser QA → [browser-qa.md](references/browser-qa.md)
+- Filename ≠ pixels; leftover high + unused rounds; first-viewport contrast → [browser-qa.md](references/browser-qa.md)
+- Supplied brief file / redesign fixture → [project-understanding.md](references/project-understanding.md)
 
 ## State
 
@@ -75,4 +76,4 @@ Follow the named file (do not re-derive the rule here):
 
 ## Done (full delivery)
 
-Requested pages exist. Stack preserved unless approved. DNA per [design-identity.md](references/design-identity.md). Requested 3D per [three-d.md](references/three-d.md); skip 3D if not requested. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
+Requested pages exist. Stack preserved unless approved. DNA per [design-identity.md](references/design-identity.md). Requested 3D per [three-d.md](references/three-d.md); skip 3D if not requested. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.

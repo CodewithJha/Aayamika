@@ -38,4 +38,4 @@ A second agent could implement the pages without inventing IA, 3D role, or fallb
 |---|---|
 | Plan is a component shopping list | Rewrite around content and DNA |
 | 3D in every section “for impact” | Cut to the one (or few) roles that serve the brief |
-| Existing routes/behavior in a redesign | Preserve unless the user asked to change them |
+| Existing routes/behavior/features in a redesign | Preserve the fixture contract unless the user asked to change them; brief marketing copy does not add routes |
