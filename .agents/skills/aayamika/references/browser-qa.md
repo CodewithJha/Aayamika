@@ -23,7 +23,7 @@ Do not collapse these into one “QA passed”:
 5. Interaction / animation / 3D state-change inspection
 6. Performance evidence + correction + **reinspection**
 
-Capture ≠ inspect. A saved PNG is not a judged PNG. Headless/software WebGL is not representative-device performance. Round cap ≠ pass: leftover blocker/high stay `fail` or `blocked`.
+Capture ≠ inspect. A saved PNG is not a judged PNG. Headless/software WebGL is not representative-device performance. Round cap ≠ pass: leftover blocker/high stay `fail` or `blocked`. Unused rounds + leftover **fixable** highs = incomplete delivery, not a pass.
 
 ## Evidence provenance
 
@@ -31,7 +31,8 @@ Filename is a claim. **Inspect the PNG** before trusting `interpretation.md`, a 
 
 - If pixels contradict the name, the pixels win. Phase 1 control `product-laptop-option-velvet.png` is Natural linen at **$4,180**, not moss velvet. Velvet proof was other files. Do not rubber-stamp the filename.
 - Stale evidence: if the PNG predates the last change to that route/state, recapture. Do not score leftover shots.
-- Before/after pairs must show the claimed state in both the scene **and** the price/summary text in the same image.
+- Before/after pairs must show the claimed state in both the scene **and** the price/summary text in the same image (configurator option changes included).
+- `hidden` / `aria-hidden` / `inert` is not a pass if the control still paints. Judge the PNG, not the attribute.
 - Rename or annotate a lying file; never “fix” interpretation to match the name.
 
 ## Viewports (working defaults)
@@ -54,15 +55,15 @@ Orbit FPS, physical-device GPU, and field CWV stay `blocked` unless a tool actua
 
 ## Gates
 
-**A Startup:** ready state; critical text/controls without depending on 3D; failed requests; loading/error fallbacks.
+**A Startup:** ready state; critical text/controls without depending on 3D; **wordmark and primary nav readable in the first viewport**; failed requests; loading/error fallbacks.
 
 **B Console:** uncaught errors, hydration, shader/context-loss, decoder failures. Ignore a warning only with a reason.
 
-**C Responsive:** overflow, clip, overlap, off-screen controls, touch targets; identity transforms rather than scales.
+**C Responsive:** overflow, clip, overlap, off-screen controls, touch targets; identity transforms rather than scales. At **390**, inspect TOC, grids, and rails: titles/authors must not interleave; columns and nav must stay readable.
 
-**D Interaction / a11y:** key journeys, keyboard order, visible focus (see Electron table), reduced motion still complete, canvas has a name and semantic alternative.
+**D Interaction / a11y:** key journeys, keyboard order, visible focus (see Electron table), reduced motion still complete, canvas has a name and semantic alternative. Contrast of text/nav/wordmark must hold. Dismissed UI must not still paint.
 
-**E Visual:** compare to DNA/plan — composition, type, material, originality. Pixel diffs detect change, not taste. Interpreter named: `human` | `vision-model` | `blocked`.
+**E Visual:** compare to DNA/plan — composition, type, material, originality. First viewport: contrast, wordmark, and primary nav visible without scrolling. Pixel diffs detect change, not taste. Interpreter named: `human` | `vision-model` | `blocked`.
 
 **F 3D** (if in plan): canvas nonzero and in layer; non-background pixels; camera/light/material appropriate; planned interaction changes state; fallback works; reduced motion simplifies; no context leak on route change. `<canvas>` presence is not a pass. Before/after one defined interaction. Orbit: use the fallback table — do not invent a pass.
 
@@ -72,11 +73,13 @@ LCP / CLS / INP: record only if the tool produced them. On this host, `performan
 
 ## Correct
 
-Priority: build/runtime and critical content → a11y/interaction blockers → invisible/broken 3D → responsive → performance → polish.
+Priority: build/runtime and critical content → a11y/interaction blockers → invisible/broken 3D → first-viewport contrast/wordmark/nav → 390 TOC/grids → hidden-must-not-paint / same-PNG scene+price → performance → polish.
 
 Fix root causes. Retest the affected gate plus one neighbor. Full matrix after blockers.
 
 **Round budget:** ask the user, or use **3** as a working default. Budget stops work; it never flips remaining blocker/high to `pass`.
+
+**Mandatory spend:** leftover `high`/`blocker` that is **not** a host limit, with unused rounds → spend the next round on that defect. Unused rounds + leftover highs = **protocol fail** / incomplete delivery, not a pass. Cap exhausted with leftover highs is still `fail`. Do not spend rounds on the Electron host-limit table.
 
 Severity: `blocker` | `high` | `medium` | `low`.
 
@@ -100,4 +103,4 @@ Status: `pass` | `fail` | `blocked` | `not-applicable`.
 
 ## Stop / deliver
 
-Blocking gates `pass`, or capability `blocked`, or budget exhausted **with leftover defects still failed**. Handoff: scope, files/deps, DNA summary, attributions, gate table, limitations. Do not deploy unless asked.
+Blocking gates `pass`, or capability `blocked`. Stop on budget exhaustion only **after** mandatory spend; leftover defects stay `fail`. Unused rounds + leftover highs is incomplete — do not stop. Handoff: scope, files/deps, DNA summary, attributions, gate table, limitations. Do not deploy unless asked.
