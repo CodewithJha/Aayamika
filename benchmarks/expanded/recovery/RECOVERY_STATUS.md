@@ -1,10 +1,11 @@
 # Recovery r2 — status
 
-**Updated:** 2026-12-13  
+**Updated:** 2026-12-14  
 **Pairs complete:** 10/10  
-**Blind evaluation:** pending  
+**Blind evaluation:** pending (reviewer-ready; key sealed)  
 **Phase 4:** not started / NOT READY  
-**Freeze:** held
+**Closeout:** `R2_CLOSEOUT.md`. Plan only: `RESOURCE_INTELLIGENCE_PLAN.md`.  
+**Freeze:** held (`a7de3368` / `7f281739`)
 
 ## Commits (recovery)
 
@@ -13,4 +14,5 @@
 - `b142817` batch1 02–03
 - `b24aba6` batch2 04–05
 - `3cba324` batch3 06–07
-- (this) batch4 08+10 + full report
+- `efcc8c0` batch4 08+10 + full report
+- (pending) r2 closeout + resource intel plan

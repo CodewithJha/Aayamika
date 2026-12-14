@@ -1,8 +1,9 @@
 # Scorecard — recovery r2
 
 Reviewer(s): **none independent yet**  
-Blind review: **pending** (`blind-packs/`)  
-Date: 2026-12-13  
+Blind review: **pending** (`blind-packs/` — packs audited 2026-12-14; sheets cover pairs 01–10)  
+Closeout: `R2_CLOSEOUT.md`  
+Date: 2026-12-13 (builds) / 2026-12-14 (closeout docs)  
 QA log: `QA_RUN_LOG_R2.md`  
 Deviations: `DEVIATIONS_R2.md`  
 Assignment key unsealed: **no**
