@@ -12,6 +12,8 @@ Assignment key unsealed: **no**
 
 Cells: `0` | `1` | `2` | `3` | `4` | `blocked` | `n/a` only.  
 Time / Tokens / field CWV / orbit-drag / orbit FPS / physical mobile = `blocked`.  
+Missing capture / missing evidence = **`blocked`** (not `n/a`). See `R2_CLOSEOUT.md` §1b.  
+`n/a` only for dimensions out of scope for that brief by design.  
 Do not invent blind winners. Operator notes below are **not** blind scores.
 
 ## Protocol compliance (gate)
@@ -33,8 +35,10 @@ Do not invent blind winners. Operator notes below are **not** blind scores.
 
 | Pair | Side | Home 1280/390 | 3D / no-WebGL | Form/TOC | Notes |
 |---|---|---|---|---|---|
-| 01 | C | ok | WebGL + price change | n/a | dark shop DNA |
-| 01 | T | ok | WebGL + price change | n/a | paper/workshop DNA; resource trail |
+| 01 | C | ok | WebGL + price change | n/a (brief has no form) | dark shop DNA |
+| 01 | T | ok | WebGL + price change | n/a (brief has no form) | paper/workshop DNA; resource trail |
+| 07 | C/T | 1280 ok; **390 blocked** | canvas 0 | loans.png present | missing home-390 in pack |
+| 08 | C/T | 1280 ok; **390 blocked** | canvas 0 | holds.png present | missing home-390 in pack |
 | 09 | C | ok | canvas 0 | form hide; TOC stacked | |
 | 09 | T | ok | canvas 0 | form removed; TOC stacked | |
 

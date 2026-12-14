@@ -28,11 +28,16 @@ Living log. Skill freeze must stay: `6a59aed` / `a7de3368` / `7f281739`.
 
 ## Blind review
 
-Packs filled for gate pairs. Evaluation **pending**. Key sealed. No invented scores.
+Packs filled for all ten pairs. Evaluation **pending**. Key sealed. No invented scores.  
+Missing required captures (07/08 `home-390`; thin journey PNGs on 04–06) → reviewer cells **`blocked`**, not `n/a` (see `R2_CLOSEOUT.md` §1b).
 
 ## Tokens / field CWV / orbit-drag / physical mobile
 
 **blocked**.
+
+## Incomplete QA matrix (protocol)
+
+`RECOVERY_PROTOCOL.md` requires Home 390 always. Pairs 07 and 08 shipped blind packs without `home-390.png`. Interaction/journey captures thin on 04–06. Do not backfill for scoring; leave affected cells blocked.
 
 ## Batch 1–2 notes
 

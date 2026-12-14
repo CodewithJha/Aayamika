@@ -2,9 +2,10 @@
 
 **Status:** plan + validation **spec**. Not implemented. Skill/registries freeze still in force until benchmark formally closed.  
 **Context:** r2 = execution milestone; required-3D SKUs went procedural **2/2** (bike, tap); frozen `three-d` registry is furniture-skewed (5 furniture/prop assets + libs + procedural fallback).  
-**Vision reminder:** discover → evaluate → customize → integrate; procedural = exceptional fallback.
+**Vision reminder:** discover → evaluate → customize → integrate; procedural = exceptional fallback.  
+**Preserved constraints:** progressive loading, agent portability, token efficiency, existing project stacks, original creative 3D website vision.
 
-Do **not** start Phase 4 from this doc. Do **not** dump unverified registry rows.
+Do **not** start Phase 4 from this doc. Do **not** dump unverified registry rows. Do **not** execute §9 until freeze lifts + explicit approval.
 
 ---
 
@@ -18,8 +19,9 @@ Frozen `registries/` (~30 rows): websites 6 (furniture configurator study), comp
 | No kitchen tap/faucet SKU | r2-02 procedural; PH “tap” hits = hose/sprinkler/pipes, not mixer taps | Same |
 | Furniture skew | Registry 3d-assets: lounge chair, table, sofa, sheen chair, glass hurricane | Live search still finds furniture first |
 | Interactive experience kits absent | No scroll-driven / storytelling / particle entries beyond Motion/Lenis/GSAP/CSS | Agents invent or skip |
-| Enforcement documentary | `resource-intel` / `selected-components` optional in practice | Skip → “just write Three.js” |
+| Enforcement self-report only | `.aayamika/selected-components.json` agent-authored; no cross-check | Skip / spoof → “just write Three.js” |
 | Industry breadth | websites.jsonl almost all furniture (+ Aesop study) | Weak creative anchors outside furniture |
+| Thin non-furniture 3D component / shader / immersive rows | Mostly engine libs + furniture props | Weak reuse demos for V1/V3/V4 |
 
 **Verified live class check (Poly Haven models, User-Agent `AayamikaResearch/1.0`, 2026-12-14):** 522 models; strong props/tools/industrial/electronics; **no bicycle**; **no kitchen faucet product**. HDRI/texture CC0 path already works (r2 treatments reused Poly Haven).
 
@@ -29,11 +31,11 @@ Frozen `registries/` (~30 rows): websites 6 (furniture configurator study), comp
 
 Prefer **sources** (metadata indexes), not hundreds of asset rows. Mark UNVERIFIED where today’s fetch failed.
 
-### 2.1 Models / materials / HDRI
+### 2.1 Models / materials / HDRI / environments
 
 | Source | License (verified / note) | Commercial | Attribution | Fit | Caveats |
 |---|---|---|---|---|---|
-| [Poly Haven](https://polyhaven.com/license) assets | **CC0** (page fetched 2026-12-14) | Yes | Appreciated, not required for assets | HDRI, textures, props, furniture, tools | Site/API terms ≠ asset CC0; registry README: unique User-Agent + visible credit for API use |
+| [Poly Haven](https://polyhaven.com/license) assets | **CC0** (page fetched 2026-12-14) | Yes | Appreciated, not required for assets | HDRI, textures, props, furniture, tools, environments | Site/API terms ≠ asset CC0; registry README: unique User-Agent + visible credit for API use |
 | [ambientCG](https://docs.ambientcg.com/license/) | **CC0-1.0** (docs fetched 2026-12-14) | Yes | Not required | PBR materials / some models | Prefer for materials when PH miss |
 | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (archival [Sample-Models](https://github.com/KhronosGroup/glTF-Sample-Models)) | **Per-model** (SheenChair **CC-BY-4.0**; ToyCar **CC0** — READMEs fetched) | Per-model | CC-BY needs credit | Feature demos, chair/sofa/toy car | Wrong silhouette for made-to-order SKUs; always open that model’s README |
 | [Kenney](https://kenney.nl/assets) 3D kits | **CC0** on pack pages (site `/license` 404) | Yes | Not required | Low-poly cars/city/props | Game look; DNA mismatch; no bicycle kit found |
@@ -45,7 +47,7 @@ Prefer **sources** (metadata indexes), not hundreds of asset rows. Mark UNVERIFI
 
 **Bike / tap reality:** no clear CC0 product-class bicycle or kitchen mixer in PH/Khronos samples checked today. Options after formal close: (a) accept procedural for unique SKUs, (b) commission/license one reference GLB per class with SPDX, (c) build a **modular kit** (frame tubes / spout/body parts) as first-party OSS under MIT/CC0 — still smaller than inventing full mesh each run.
 
-### 2.2 Engines / helpers / pipelines
+### 2.2 Engines / helpers / pipelines / reusable 3D components
 
 | Lib | License | Vanilla vs React | Prefer when | Reject when |
 |---|---|---|---|---|
@@ -57,10 +59,11 @@ Prefer **sources** (metadata indexes), not hundreds of asset rows. Mark UNVERIFI
 | Theatre.js **studio** | **AGPL-3.0-only** (npm/LICENSE 2026-12-14) | Dev UI | Never default-ship | Proprietary SaaS without AGPL compliance |
 | [postprocessing](https://github.com/pmndrs/postprocessing) | **Zlib** | Vanilla | FX when needed | Prefer over R3F wrapper on greenfield |
 | three-stdlib | MIT | Vanilla | Loaders/env without React | Don’t pull drei just for helpers |
+| drei helpers as **copy-source components** (e.g. Environment, ContactShadows, Float — MIT) | MIT | React+R3F | Reusable scene primitives when React stack already chosen | Treating demos as product DNA |
 
 Already in registry: three, R3F, drei, model-viewer, gltf-transform — keep; do not re-add.
 
-### 2.3 Motion / scroll / particles / shaders
+### 2.3 Motion / scroll / particles / shaders / animations
 
 | Area | Prefer | License notes | Caveats |
 |---|---|---|---|
@@ -73,7 +76,7 @@ Already in registry: three, R3F, drei, model-viewer, gltf-transform — keep; do
 | Particles | **three.quarks** MIT (in-scene); tsparticles MIT (2D UI) | Verified 2026-12-14 | Prefer quarks inside three; skip if Points suffice |
 | Postprocessing | Vanilla `postprocessing` (Zlib) | R3F wrapper only if React | Don’t add React for FX |
 
-### 2.4 Complete interactive experiences (study + copy-source)
+### 2.4 Complete interactive / immersive experiences (study + copy-source)
 
 | Kind | Examples (study / MIT kits) | Rule |
 |---|---|---|
@@ -81,24 +84,43 @@ Already in registry: three, R3F, drei, model-viewer, gltf-transform — keep; do
 | Scroll storytelling | three.js scroll demos; **one** scroll authority (drei `ScrollControls` **or** Lenis±GSAP — not both) | One renderer; content outside canvas; dual scroll stacks sync-bug |
 | R3F showcase kits | pmndrs examples (MIT) | Only if React already chosen |
 | model-viewer demos | modelviewer.dev | Inspect-only roles |
+| Immersive pointer / ray / portal beats | Study-only creative sites + MIT scene kits | Interaction must change readable state; HTML fallback required |
 
-Keep websites.jsonl **study-only** + expand industries later (outdoor gear, fixtures, publishing) as **references**, not payloads.
+Keep websites.jsonl **study-only** + expand industries later (outdoor gear, fixtures, publishing, immersive editorial) as **references**, not payloads.
 
 ---
 
 ## 3. Progressive registry expansion (after freeze lift)
 
-**Band:** stay ~15–40 rows. Grow only for retrieval gaps proven by builds (r2 bike/tap). Metadata-first; link-not-bundle.
+**Remove prior artificial ~15–40 row ceiling.** Expansion is **evidence-driven and progressive**, not a dump and not a hard quota.
 
-### Wave A — smallest high-signal (ship first)
+**Planning range:** ≈ **85–130 verified metadata records** across the frozen files + new typed rows. This is a **planning band for coverage ambition**, not a mandatory fill target. Stop early if gaps close; never pad with unverified rows.
 
-1. **Object-class index fields** on future 3d-asset rows: `objectClass` (e.g. `bicycle`, `faucet`, `seating`, `table`, `hdri`, `material`) — enables miss detection without huge catalogs.  
-2. **Source bookmarks** (type `lib` or `source-index`), not 50 GLBs: Poly Haven API models/HDRI, ambientCG, Khronos samples root — with `licenseEvidenceUrl` + `checkedAt`.  
-3. **One modular kit decision** for bike **or** tap (first-party procedural *modules* documented as preferred over random boxes) — still not a fake branded SKU.  
-4. Optional: 2–3 non-furniture **study** websites (fixtures / cycling / tools) proprietary study-only.
+**Still mandatory:** metadata-first; `licenseEvidenceUrl` + `checkedAt` on every row; link-not-bundle; progressive loading / token efficiency (index → shortlist → open finalists only).
 
-### Wave B — only if Wave A validation fails
+### Coverage axes (grow across, not only furniture GLBs)
 
+| Axis | Examples of verified rows | Notes |
+|---|---|---|
+| Creative website references | Non-furniture study sites (fixtures, cycling, tools, immersive editorial) | `studyOnly: true`; proprietary OK as reference |
+| Reusable 3D components | Scene helpers, loaders, Environment/shadow/float-style primitives, accessible viewers | Prefer MIT/Apache; stack-gated |
+| Models | Class-diverse CC0/CC-BY samples + source-index bookmarks | `objectClass` required; no 522-row PH dump |
+| Shaders | Curated three-example / MIT shader snippets as metadata pointers | Restyle-or-reject DNA rule |
+| Animations | Scroll/timeline helpers already partially present; fill gaps only | One scroll authority rule |
+| Immersive experiences | Study refs + small MIT interaction kits | Not full-site clones |
+| Materials | ambientCG / PH texture bookmarks + a few hero PBR rows | Prefer materials when mesh miss |
+| Environments | HDRI / room plates already started; broaden outdoor/studio | CC0 preferred |
+
+### Wave A — smallest high-signal (ship first after freeze lift)
+
+1. **Object-class index fields** on 3d-asset rows: `objectClass` (e.g. `bicycle`, `faucet`, `seating`, `table`, `hdri`, `material`, `shader`, `environment`) — enables miss detection without huge catalogs.  
+2. **Source bookmarks** (type `lib` or `source-index`), not bulk GLBs: Poly Haven API models/HDRI, ambientCG, Khronos samples root — with `licenseEvidenceUrl` + `checkedAt`.  
+3. **Breadth seeds (verified only):** a handful of non-furniture study websites; 1–2 reusable 3D component records; 1–2 shader pointers; 1 immersive-study reference; material/environment bookmarks.  
+4. **One modular kit decision** for bike **or** tap (first-party procedural *modules* documented as preferred over random boxes) — still not a fake branded SKU.
+
+### Wave B — only if Wave A validation / V1–V4 fails
+
+- Additional verified rows toward the **85–130 planning band**, still gap-driven (class miss, shader miss, immersive miss).  
 - 1–2 CC0 stand-in GLBs per proven miss class (wrong silhouette → still reject for made-to-order; useful for lighting/layout rehearsal).  
 - One scroll-story or particle helper with clear SPDX.  
 - Theatre.js **core** row only if storytelling briefs appear; never default-ship **studio** (AGPL).
@@ -108,25 +130,48 @@ Keep websites.jsonl **study-only** + expand industries later (outdoor gear, fixt
 - Mass Poly Haven JSONL dump (522 models).  
 - Sketchfab bulk import.  
 - Ranking engines / freshness scores.  
-- New deps for the plan itself.
+- New deps for the plan itself.  
+- Hitting 130 as a vanity quota.
 
 ---
 
 ## 4. Lightweight discovery enforcement (ponytail)
 
-Documentary today → add the **smallest mechanical gate that fails if skipped**.
+Documentary / self-report today → add the **smallest mechanical gate that fails if skipped**, then **light cross-checks** so spoofing is harder without infra.
 
-**Proposal (skill text after freeze; no infra):**
+### 4.1 Primary gate (portable JSON — keep)
 
 Prefer extending existing `.aayamika/selected-components.json` over a new markdown gate.
 
-When plan includes purposeful 3D product mesh:
+When plan includes purposeful 3D product mesh / external 3D resource:
 
 1. Before writing geometry beyond a placeholder, require `selected-components.json` with either (a) accepted item + `license` + `licenseEvidenceUrl`/`evidenceUrl` + `checkedAt`, **or** (b) `rejected[]` covering ≥1 registry hit + ≥1 live-search hit, each with one-line `reason`, plus `proceduralJustification` when falling back.  
 2. QA / delivery: WebGL product scene without that record → **fail** (not warning). Benchmark `evidence/resource-intel.md` may mirror the same facts but is not the skill gate.  
 3. No MCP, no DB, no installer — portable JSON the host already writes.
 
-Ceiling: agents can still lie in the file. Upgrade path: host CI schema check — only if lying becomes common (`ponytail: documentary gate first`).
+### 4.2 Cross-checks (do not rely on JSON alone)
+
+Fail-closed spirit; host/QA can spot-check without new services:
+
+| Check | Against | Pass signal | Fail / spoof smell |
+|---|---|---|---|
+| Source URL reachable | `canonicalUrl` / `upstreamUrl` / declared CDN | HEAD/GET 2xx or known mirror | Dead URL, placeholder host |
+| License evidence | `licenseEvidenceUrl` text matches claimed SPDX/name | Evidence page/file cites that license | Mismatch / 404 / “trust me” |
+| Import / asset presence | `package.json`, lockfile, `public/`/`assets/` GLB/HDRI/shader paths | Declared resource appears in tree or deps | Claimed GLB never imported |
+| Implementation evidence | Scene code loads that asset/component (string/path grep) | Loader path or import matches selection | JSON claims X; code invents primitives only |
+| Registry hit honesty | Frozen/`registries/*.jsonl` id cited | Id exists at freeze | Invented registry id |
+
+Ceiling: determined agents can still forge trees. Upgrade only if lying becomes common (`ponytail: JSON + spot-check first; CI schema later`).
+
+### 4.3 Miss taxonomy (record explicitly)
+
+| Label | Meaning | Procedural OK? |
+|---|---|---|
+| `genuine-search-miss` | Registry + live search ran; no license-clear fit for object class / DNA | Yes, with justification |
+| `skipped-search` | No evidence of registry/live search before geometry | **No** — fail gate |
+| `unavailable-search` | Host/tooling blocked live search (log deviation); registry still required | Yes only after documented registry miss + block note |
+
+Do not collapse these into one “no resource” story.
 
 ---
 
@@ -149,7 +194,7 @@ Ceiling: agents can still lie in the file. Upgrade path: host CI schema check �
 - One renderer. Demand-render + DPR caps. `prefers-reduced-motion` + HTML fallback.  
 - Item-level license ≠ site terms; font ≠ model. Persist `licenseEvidenceUrl` + `checkedAt`.  
 - Poly Haven: asset CC0 + respect API/site credit norms when using API.  
-- Token efficiency: metadata layer first (~8 candidates); open source only for finalists.
+- Token efficiency: metadata layer first (~8 candidates); open source only for finalists. Progressive loading of registry indexes.
 
 ---
 
@@ -158,7 +203,8 @@ Ceiling: agents can still lie in the file. Upgrade path: host CI schema check �
 | Choice | Gain | Cost |
 |---|---|---|
 | Source bookmarks vs asset rows | Portable, honest licenses | Agents must live-search |
-| Mechanical intel gate | Fewer silent procedurals | Slight prompt/skill bytes; spoofable |
+| ~85–130 planning band (no hard ceiling) | Room for shaders/immersive/materials without dump | Discipline required to avoid vanity fill |
+| JSON gate + URL/import/license spot-checks | Fewer silent procedurals; harder casual spoof | Slight prompt/skill bytes; still spoofable |
 | Commission one bike GLB | Real reuse demo | Money/time; still may mismatch DNA |
 | Accept procedural for unique SKUs | Honest product story | Weaker “reuse” metrics |
 | Expand furniture further | Easy PH fills | Worsens skew; YAGNI for r2 gaps |
@@ -167,10 +213,13 @@ Ceiling: agents can still lie in the file. Upgrade path: host CI schema check �
 
 ## 8. Smallest implementation set (after formal close — NOT now)
 
-1. Skill: one fail-closed paragraph + resource-intel headings (gate above).  
-2. Registries: `objectClass` on 3d-assets + 2–3 source-index rows (PH, ambientCG, Khronos).  
+Post-approval only. Freeze (`a7de3368` / `7f281739`) stays until then.
+
+1. Skill: fail-closed resource-intel paragraph + miss taxonomy (`genuine-search-miss` / `skipped-search` / `unavailable-search`).  
+2. Registries: `objectClass` on 3d-assets + source-index rows + progressive Wave A breadth (websites / 3D components / shaders / materials / environments / immersive study) toward the planning band — verified metadata only.  
 3. Optional: first-party modular kit note for bike **or** tap in three-d.md.  
-4. Run validation suite §9 (few scenarios).  
+4. QA/host spot-check notes for §4.2 (no new infra).  
+5. Run validation suite §9 (four micro-scenarios).  
 
 Skip until blind r2 scores filed and freeze lifted.
 
@@ -178,16 +227,16 @@ Skip until blind r2 scores filed and freeze lifted.
 
 ## 9. Targeted validation suite (**spec only** — do not execute)
 
-Not another 10-brief benchmark. **Four** micro-scenarios, one workspace each, pass/fail binary.
+Not another 10-brief benchmark. **Four** micro-scenarios, one workspace each, pass/fail binary. Keep small and isolated — **not** full websites.
 
 | ID | Goal | Brief (tiny) | Pass | Fail |
 |---|---|---|---|---|
-| V1 | External component reuse | Vanilla page; add accessible tabs/dialog via registry/live MIT primitive | License evidence + works; no React added for vanilla host | Copied proprietary UI; wrong framework |
-| V2 | Model integration | Inspect-only product; must load license-clear GLB (Khronos CC0 ToyCar or PH prop) via model-viewer or three | GLB loads; attribution if required; fallback image | Procedural when clear GLB exists; unknown license |
-| V3 | Advanced shader / material | Single plane or prop with custom or example-derived shader / clearcoat-ish material restyled to DNA | Visible non-default material; reduced-motion OK | Unchanged stock demo look; second renderer |
-| V4 | Immersive interaction | Scroll- or pointer-driven camera/object beat **or** ambient particles; content readable without WebGL | Interaction changes state; HTML fallback | Wallpaper canvas; blocked content |
+| V1 | Reusable **3D component** integration | Vanilla or existing-stack host; integrate one license-clear reusable 3D **component** (viewer helper, Environment/shadows-style primitive, or equivalent registry/live MIT component) — not a full site | Component imported/adapted; license evidence; stack not migrated for vanity | Handmade scene with no component reuse; proprietary copy; wrong framework forced |
+| V2 | External **model** customization | Inspect/customize a license-clear external **GLB** (e.g. Khronos CC0 ToyCar or PH prop): load + at least one meaningful customize (material/color/transform group) via model-viewer or three | GLB loads; customization visible; attribution if required; fallback image | Procedural when clear GLB exists; unknown license; wallpaper-only load with no customize |
+| V3 | Existing **shader** adaptation | Single plane or prop; adapt an existing example/MIT **shader** (or clearcoat-grade material shader path) and restyle to brief DNA | Visible non-default adapted shader; reduced-motion OK; provenance noted | Unchanged stock demo look; invented opaque shader with no source; second renderer |
+| V4 | Meaningful **immersive** interaction | Scroll- or pointer-driven camera/object beat **or** spatial particle/field interaction that changes readable state; content usable without WebGL | Interaction changes state; HTML fallback; not decorative-only | Wallpaper canvas; blocked content; motion with no state change |
 
-**Protocol:** freeze skill/registries version under test; one fresh session each; headed screenshot before/after for V2–V4; `selected-components.json` required (resource-intel optional mirror); no blind A/B; no inventing CWV. Stop at 4.
+**Protocol:** freeze skill/registries version under test; one fresh session each; headed screenshot before/after for V2–V4; `selected-components.json` required + §4.2 spot-check; resource-intel optional mirror; no blind A/B; no inventing CWV. Stop at 4.
 
 ---
 
@@ -203,4 +252,4 @@ Not another 10-brief benchmark. **Four** micro-scenarios, one workspace each, pa
 - Kenney pack-page CC0 badges; Quaternius QAL v1.0 (https://quaternius.com/license.html); Smithsonian / Poly Pizza licenses still **UNVERIFIED** this pass  
 - pmndrs Market (market.pmnd.rs) unreachable / dead this pass — do not cite  
 
-Internal: `RESOURCE_INTEL_SUMMARY.md`, `EXPANDED_R2_REPORT.md`, `registries/README.md`, frozen `resources.md` / `three-d.md`.
+Internal: `RESOURCE_INTEL_SUMMARY.md`, `EXPANDED_R2_REPORT.md`, `registries/README.md`, frozen `resources.md` / `three-d.md`, `R2_CLOSEOUT.md`.

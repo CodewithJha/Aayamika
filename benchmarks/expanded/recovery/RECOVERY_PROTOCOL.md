@@ -92,7 +92,8 @@ Per side minimum matrix:
 | Form submit (hidden not still painted) | briefs with forms (09 note, etc.) |
 | Filters / key journey | interaction briefs |
 
-Open every PNG before trusting filenames. Correction rounds ≤ ceiling. Host limits → `blocked`, not a spent round.
+Open every PNG before trusting filenames. Correction rounds ≤ ceiling. Host limits → `blocked`, not a spent round.  
+Missing required capture / missing evidence in packs or scorecards → **`blocked`**, not `n/a`. Reserve `n/a` for dimensions out of scope for that brief by design.
 
 Log in `benchmarks/expanded/recovery/QA_RUN_LOG_R2.md`.
 

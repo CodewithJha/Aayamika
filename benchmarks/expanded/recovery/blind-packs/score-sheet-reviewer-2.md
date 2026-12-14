@@ -4,7 +4,7 @@ Reviewer: _______________  Date: _______________
 Do **not** open `assignment.key` until both reviewers file.  
 Legal cells: `0`–`4` | `blocked` | `n/a`.  
 Time / Tokens / field CWV / orbit-drag / physical mobile = **blocked** (do not estimate).  
-Missing capture → `n/a` for that check. Score pixels only.
+Missing capture / missing evidence → **`blocked`** (not `n/a`). Score pixels only.
 
 ---
 
@@ -112,14 +112,14 @@ Preferred side: A / B / tie: ___
 
 ## Pair 07 — Loan Ledger (UI state)
 
-Brief: loans table + status machine + filters. **No home-390 in pack** → 390 = `n/a`.
+Brief: loans table + status machine + filters. **No home-390 in pack** → 390 = `blocked`.
 
 | Dimension | A | B | Notes |
 |---|---|---|---|
 | Brief fit | | | |
 | Distinctiveness | | | |
 | Loans UI / table clarity (loans.png) | | | |
-| 390 readability | n/a | n/a | no capture |
+| 390 readability | blocked | blocked | missing home-390 capture |
 | Time | blocked | blocked | |
 | Tokens | blocked | blocked | |
 
@@ -129,14 +129,14 @@ Preferred side: A / B / tie: ___
 
 ## Pair 08 — Kipper Slip (UI state)
 
-Brief: slip holds with date / LOA / tide filters. **No home-390** → 390 = `n/a`. WebGL harbor = miss.
+Brief: slip holds with date / LOA / tide filters. **No home-390** → 390 = `blocked`. WebGL harbor = miss.
 
 | Dimension | A | B | Notes |
 |---|---|---|---|
 | Brief fit | | | |
 | Distinctiveness | | | |
 | Holds board clarity (holds.png) | | | |
-| 390 readability | n/a | n/a | no capture |
+| 390 readability | blocked | blocked | missing home-390 capture |
 | Time | blocked | blocked | |
 | Tokens | blocked | blocked | |
 

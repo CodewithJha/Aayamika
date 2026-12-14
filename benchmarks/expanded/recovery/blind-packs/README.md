@@ -21,17 +21,27 @@ They do **not** get `assignment.key`, workspace paths, or control/treatment labe
 - Open only the PNGs for that pair’s A and B. Compare pixels to the brief line on the sheet.  
 - Cells: `0` | `1` | `2` | `3` | `4` | `blocked` | `n/a` only.  
 - Time / Tokens / field CWV / orbit-drag / physical mobile = **`blocked`** — never estimate.  
-- If a capture is missing (e.g. no home-390 on 07/08), use `n/a` for that dimension — do not invent.  
+- **Missing capture / missing evidence = `blocked`** (not `n/a`). Do not invent pixels.  
+- `n/a` only if a dimension is out of scope for that brief by design (these sheets already omit most of those).  
 - Optional “preferred side” is taste only; it is not a protocol winner until the key unseals.  
 - Write short notes from pixels only (no stack guesses).
 
-## Known evidence gaps (honest)
+## Known evidence gaps → mark **blocked**
 
-| Pairs | Gap |
-|---|---|
-| 07, 08 | No `home-390.png` |
-| 04, 06 | Home + 390 only (no secondary journey PNG) |
-| 05 | Catalog present; no record/hold PNG |
+| Pairs | Gap | Cell rule |
+|---|---|---|
+| 07, 08 | No `home-390.png` | **390 readability = blocked** (pre-filled on sheets) |
+| 04, 06 | Home + 390 only (no secondary journey PNG) | Journey-only checks **blocked** if not visible on home/390 |
+| 05 | Catalog present; no record/hold PNG | Hold/record checks **blocked** if asked without PNG |
+| All | Time / Tokens / CWV / orbit / physical mobile | **blocked** |
+
+Full audit: `../R2_CLOSEOUT.md` §1b.
+
+## Reviewer handoff
+
+**Reviewer 1:** `pairs/` + `score-sheet-reviewer.md` + this README.  
+**Reviewer 2:** `pairs/` + `score-sheet-reviewer-2.md` + this README.  
+Fill name + date; score all ten pairs; sign off. Return sheets to coordinator. Do not request or open `assignment.key`.
 
 ## Unseal protocol (coordinator)
 
