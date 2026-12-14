@@ -52,7 +52,10 @@ Prefer **sources** (metadata indexes), not hundreds of asset rows. Mark UNVERIFI
 | [@react-three/fiber](https://github.com/pmndrs/react-three-fiber) + [drei](https://github.com/pmndrs/drei) | MIT | React | React already present | Adding React only for R3F |
 | [model-viewer](https://github.com/google/model-viewer) | Apache-2.0 | Vanilla CE | Orbit/AR inspect of clear GLB | Multi-group configurator |
 | [glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | MIT | CLI/lib | Compress/optimize finalists | N/A as runtime |
-| Theatre.js | Apache-2.0 (LICENSE fetched) | JS | Timeline/story beats | Overkill for static product |
+| Theatre.js **core** | Apache-2.0 | JS | Timeline/story beats | Overkill for static product |
+| Theatre.js **studio** | **AGPL-3.0-only** (npm/LICENSE 2026-12-14) | Dev UI | Never default-ship | Proprietary SaaS without AGPL compliance |
+| [postprocessing](https://github.com/pmndrs/postprocessing) | **Zlib** | Vanilla | FX when needed | Prefer over R3F wrapper on greenfield |
+| three-stdlib | MIT | Vanilla | Loaders/env without React | Don’t pull drei just for helpers |
 
 Already in registry: three, R3F, drei, model-viewer, gltf-transform — keep; do not re-add.
 
@@ -63,10 +66,11 @@ Already in registry: three, R3F, drei, model-viewer, gltf-transform — keep; do
 | CSS + WAAPI | Built-in | Platform | Default before libs |
 | Motion (ex-Framer) | Registry MIT | MIT | React-heavy paths |
 | Lenis | Registry MIT | MIT | Only if scroll language designed |
-| GSAP | Registry `LicenseRef-GSAP-Standard` | Webflow Standard caveats | Custom licensing for some uses — keep `watch` |
+| GSAP | Registry `LicenseRef-GSAP-Standard` | Not OSI MIT; Webflow Standard “no charge” | Compete-with-Webflow clause — re-read before tooling use; keep `watch` |
 | three.js examples shaders | Follow three MIT + example file notices | MIT-ish | Copy only what you need; restyle for DNA |
-| Particles | tsParticles / three.quarks — **re-verify SPDX before add** | UNVERIFIED here | Prefer engine-native particles for one scene |
-| Postprocessing | `@react-three/postprocessing` / pmndrs — React-tied | UNVERIFIED SPDX here | Vanilla: three examples / custom passes |
+| Shadertoy ports | Per-shader / site ToS | Not a lib license | Unknown author rights → reject |
+| Particles | **three.quarks** MIT (in-scene); tsparticles MIT (2D UI) | Verified 2026-12-14 | Prefer quarks inside three; skip if Points suffice |
+| Postprocessing | Vanilla `postprocessing` (Zlib) | R3F wrapper only if React | Don’t add React for FX |
 
 ### 2.4 Complete interactive experiences (study + copy-source)
 
@@ -96,7 +100,7 @@ Keep websites.jsonl **study-only** + expand industries later (outdoor gear, fixt
 
 - 1–2 CC0 stand-in GLBs per proven miss class (wrong silhouette → still reject for made-to-order; useful for lighting/layout rehearsal).  
 - One scroll-story or particle helper with clear SPDX.  
-- Theatre.js row if storytelling briefs appear.
+- Theatre.js **core** row only if storytelling briefs appear; never default-ship **studio** (AGPL).
 
 ### Explicit non-goals
 
@@ -113,13 +117,15 @@ Documentary today → add the **smallest mechanical gate that fails if skipped**
 
 **Proposal (skill text after freeze; no infra):**
 
+Prefer extending existing `.aayamika/selected-components.json` over a new markdown gate.
+
 When plan includes purposeful 3D product mesh:
 
-1. Before writing geometry beyond a placeholder, require `.aayamika/selected-components.json` **or** `evidence/resource-intel.md` with sections: `searched` (registry + ≥1 live source), `rejected` (≥1 line with reason), `selected` **or** `proceduralJustification`.  
-2. QA / delivery checklist: if WebGL product scene exists and those sections are missing → **fail** (not warning).  
-3. No MCP, no DB, no installer — portable markdown/JSON the host already writes.
+1. Before writing geometry beyond a placeholder, require `selected-components.json` with either (a) accepted item + `license` + `licenseEvidenceUrl`/`evidenceUrl` + `checkedAt`, **or** (b) `rejected[]` covering ≥1 registry hit + ≥1 live-search hit, each with one-line `reason`, plus `proceduralJustification` when falling back.  
+2. QA / delivery: WebGL product scene without that record → **fail** (not warning). Benchmark `evidence/resource-intel.md` may mirror the same facts but is not the skill gate.  
+3. No MCP, no DB, no installer — portable JSON the host already writes.
 
-Ceiling: agents can still lie in the file. Upgrade path: host CI grep for headings — only if lying becomes common (`ponytail: documentary gate first`).
+Ceiling: agents can still lie in the file. Upgrade path: host CI schema check — only if lying becomes common (`ponytail: documentary gate first`).
 
 ---
 
@@ -180,7 +186,7 @@ Not another 10-brief benchmark. **Four** micro-scenarios, one workspace each, pa
 | V3 | Advanced shader / material | Single plane or prop with custom or example-derived shader / clearcoat-ish material restyled to DNA | Visible non-default material; reduced-motion OK | Unchanged stock demo look; second renderer |
 | V4 | Immersive interaction | Scroll- or pointer-driven camera/object beat **or** ambient particles; content readable without WebGL | Interaction changes state; HTML fallback | Wallpaper canvas; blocked content |
 
-**Protocol:** freeze skill/registries version under test; one fresh session each; headed screenshot before/after for V2–V4; resource-intel required; no blind A/B required; no inventing CWV. Stop at 4.
+**Protocol:** freeze skill/registries version under test; one fresh session each; headed screenshot before/after for V2–V4; `selected-components.json` required (resource-intel optional mirror); no blind A/B; no inventing CWV. Stop at 4.
 
 ---
 
@@ -191,7 +197,8 @@ Not another 10-brief benchmark. **Four** micro-scenarios, one workspace each, pa
 - ambientCG license docs: https://docs.ambientcg.com/license/ (CC0-1.0)  
 - Khronos SheenChair README (CC-BY-4.0): https://github.com/KhronosGroup/glTF-Sample-Models/blob/master/2.0/SheenChair/README.md  
 - Khronos ToyCar README (CC0): https://github.com/KhronosGroup/glTF-Sample-Models/blob/master/2.0/ToyCar/README.md  
-- three.js MIT, model-viewer Apache-2.0, drei MIT, glTF-Transform MIT, Theatre.js Apache-2.0 — upstream LICENSE files  
+- three.js MIT, model-viewer Apache-2.0, drei MIT, glTF-Transform MIT — upstream LICENSE files  
+- Theatre core Apache-2.0 / studio AGPL-3.0-only; postprocessing Zlib; three.quarks MIT; GSAP Standard License page — npm + upstream LICENSE fetches 2026-12-14  
 - Kenney / Quaternius / Smithsonian item pages: **UNVERIFIED** this pass (HTTP failures) — re-fetch before any registry row  
 
 Internal: `RESOURCE_INTEL_SUMMARY.md`, `EXPANDED_R2_REPORT.md`, `registries/README.md`, frozen `resources.md` / `three-d.md`.
