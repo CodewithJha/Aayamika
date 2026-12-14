@@ -15,4 +15,5 @@
 - `b24aba6` batch2 04–05
 - `3cba324` batch3 06–07
 - `efcc8c0` batch4 08+10 + full report
-- (pending) r2 closeout + resource intel plan
+- `d36656f` r2 closeout / reviewer sheets
+- `02bd2e3` resource intelligence plan (spec only)
