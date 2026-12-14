@@ -35,12 +35,13 @@ Prefer **sources** (metadata indexes), not hundreds of asset rows. Mark UNVERIFI
 |---|---|---|---|---|---|
 | [Poly Haven](https://polyhaven.com/license) assets | **CC0** (page fetched 2026-12-14) | Yes | Appreciated, not required for assets | HDRI, textures, props, furniture, tools | Site/API terms ≠ asset CC0; registry README: unique User-Agent + visible credit for API use |
 | [ambientCG](https://docs.ambientcg.com/license/) | **CC0-1.0** (docs fetched 2026-12-14) | Yes | Not required | PBR materials / some models | Prefer for materials when PH miss |
-| [Khronos glTF Sample Models](https://github.com/KhronosGroup/glTF-Sample-Models) | **Per-model** (SheenChair **CC-BY-4.0**; ToyCar **CC0** — READMEs fetched) | Usually yes if CC0/CC-BY | CC-BY needs credit | Feature demos, chair/sofa/toy car | Wrong silhouette for made-to-order SKUs; always open that model’s README |
-| Kenney 3D | Commonly CC0 — **UNVERIFIED today** (knowledge URL 404) | Likely | Check pack | Low-poly props | Game look; DNA mismatch risk |
-| Quaternius | Often CC0 packs — **UNVERIFIED today** (license page 404) | Likely | Check pack | Vehicles/characters stylized | Stylized ≠ product SKU |
-| NASA 3D / media | Mixed; NASA identifiers restricted (nasa.gov brand page) | Case-by-case | Often required / logo rules | Aerospace storytelling | Not a kitchen/bike SKU source |
-| Sketchfab downloadable | **Item-level** CC variants | Filter carefully | Often yes | Broad industry | Unknown license → reject; r2 correctly rejected unclear Sketchfab |
-| Smithsonian Open Access / 3d.si.edu | **UNVERIFIED today** (fetch failed) | Often yes when CC0 | Check item | Heritage objects | Heavy meshes; not product configurators |
+| [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (archival [Sample-Models](https://github.com/KhronosGroup/glTF-Sample-Models)) | **Per-model** (SheenChair **CC-BY-4.0**; ToyCar **CC0** — READMEs fetched) | Per-model | CC-BY needs credit | Feature demos, chair/sofa/toy car | Wrong silhouette for made-to-order SKUs; always open that model’s README |
+| [Kenney](https://kenney.nl/assets) 3D kits | **CC0** on pack pages (site `/license` 404) | Yes | Not required | Low-poly cars/city/props | Game look; DNA mismatch; no bicycle kit found |
+| [Quaternius](https://quaternius.com/license.html) | **QAL v1.0** (not SPDX/CC0) | Yes (personal/edu/commercial) | No | Stylized vehicles/characters | **No redistribute-as-assets**; not a product SKU source |
+| NASA 3D / media | US-gov media often unrestricted in US; **insignia/logotype not PD** | Case-by-case; endorsement limits | Follow Media Usage Guidelines | Aerospace storytelling | Not a kitchen/bike SKU source |
+| Sketchfab downloadable | **Item-level** (Standard / Editorial / CC) | Editorial = no commercial; CC = per-asset | Often yes for CC | Broad industry | Unknown → reject; no stand-alone redistribute |
+| Smithsonian 3d.si.edu | **UNVERIFIED** (Cloudflare / unreachable this pass) | Re-verify per object | Check item | Heritage objects | Do not cite as CC0 until live check |
+| Poly Pizza / “Poly successors” | Google Poly shut down; poly.pizza `/license` **404** | **UNVERIFIED** | **UNVERIFIED** | Discovery only | Not a registry source until license verified |
 
 **Bike / tap reality:** no clear CC0 product-class bicycle or kitchen mixer in PH/Khronos samples checked today. Options after formal close: (a) accept procedural for unique SKUs, (b) commission/license one reference GLB per class with SPDX, (c) build a **modular kit** (frame tubes / spout/body parts) as first-party OSS under MIT/CC0 — still smaller than inventing full mesh each run.
 
@@ -77,7 +78,7 @@ Already in registry: three, R3F, drei, model-viewer, gltf-transform — keep; do
 | Kind | Examples (study / MIT kits) | Rule |
 |---|---|---|
 | Configurator patterns | USM / Herman Miller / Carl Hansen (already study-only proprietary) | Study composition; never copy assets/brand |
-| Scroll storytelling | three.js scroll demos; Lenis+canvas careful compositing | One renderer; content outside canvas |
+| Scroll storytelling | three.js scroll demos; **one** scroll authority (drei `ScrollControls` **or** Lenis±GSAP — not both) | One renderer; content outside canvas; dual scroll stacks sync-bug |
 | R3F showcase kits | pmndrs examples (MIT) | Only if React already chosen |
 | model-viewer demos | modelviewer.dev | Inspect-only roles |
 
@@ -199,6 +200,7 @@ Not another 10-brief benchmark. **Four** micro-scenarios, one workspace each, pa
 - Khronos ToyCar README (CC0): https://github.com/KhronosGroup/glTF-Sample-Models/blob/master/2.0/ToyCar/README.md  
 - three.js MIT, model-viewer Apache-2.0, drei MIT, glTF-Transform MIT — upstream LICENSE files  
 - Theatre core Apache-2.0 / studio AGPL-3.0-only; postprocessing Zlib; three.quarks MIT; GSAP Standard License page — npm + upstream LICENSE fetches 2026-12-14  
-- Kenney / Quaternius / Smithsonian item pages: **UNVERIFIED** this pass (HTTP failures) — re-fetch before any registry row  
+- Kenney pack-page CC0 badges; Quaternius QAL v1.0 (https://quaternius.com/license.html); Smithsonian / Poly Pizza licenses still **UNVERIFIED** this pass  
+- pmndrs Market (market.pmnd.rs) unreachable / dead this pass — do not cite  
 
 Internal: `RESOURCE_INTEL_SUMMARY.md`, `EXPANDED_R2_REPORT.md`, `registries/README.md`, frozen `resources.md` / `three-d.md`.
