@@ -12,9 +12,9 @@ Study-only design references are **separate** from reusable sources and do **not
 
 | File | Meaning |
 |---|---|
-| `verified-reusable.jsonl` | **636** | SPDX/license evidence fetched (GitHub + curated site pages; models/materials batch merged) |
+| `verified-reusable.jsonl` | **640** | SPDX/license evidence fetched; frameworks/engines license caveats refreshed (Mapbox TOS, GSAP, Needle, Spline) |
 | `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
-| `pending.jsonl` | **897** | Discovered; license/fit not fully body-verified |
+| `pending.jsonl` | **895** | Discovered; license/fit not fully body-verified |
 | `rejected.jsonl` | Explicitly rejected (license, ToS, duplicate, not reusable, dead). |
 | `components.jsonl` | Optional individual reusable components when indexed separately from a parent source. |
 
@@ -41,9 +41,9 @@ Requirements → category/compat filter on local JSONL → shortlist → inspect
 
 | File | Count | Notes |
 |---|---:|---|
-| `verified-reusable.jsonl` | **636** | SPDX/license evidence fetched (GitHub + curated site pages; models/materials batch merged) |
-| `pending.jsonl` | **897** | Discovered; license/fit not fully body-verified |
-| **Reusable sources (verified+pending)** | **1533** | Above ≈1000 target; still not all verified — do not pad further for vanity |
+| `verified-reusable.jsonl` | **640** | SPDX/license evidence fetched; frameworks/engines license caveats refreshed (Mapbox TOS, GSAP, Needle, Spline) |
+| `pending.jsonl` | **895** | Discovered; license/fit not fully body-verified |
+| **Reusable sources (verified+pending)** | **1535** | Above ≈1000 target; still not all verified — do not pad further for vanity |
 | `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
 | `rejected.jsonl` | 18 | Weak signal / low-stars+unknown |
 | `components.jsonl` | 6 | Individual reusable components (seed; grow later) |
