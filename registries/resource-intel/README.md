@@ -12,9 +12,9 @@ Study-only design references are **separate** from reusable sources and do **not
 
 | File | Meaning |
 |---|---|
-| `verified-reusable.jsonl` | **619** | SPDX/license evidence fetched (GitHub license files/API + curated site pages; category agent batches merged) |
-| `study-only.jsonl` | 126 | Inspiration; excluded from reusable total |
-| `pending.jsonl` | **728** | Discovered; license/fit not fully body-verified |
+| `verified-reusable.jsonl` | **636** | SPDX/license evidence fetched (GitHub + curated site pages; models/materials batch merged) |
+| `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
+| `pending.jsonl` | **897** | Discovered; license/fit not fully body-verified |
 | `rejected.jsonl` | Explicitly rejected (license, ToS, duplicate, not reusable, dead). |
 | `components.jsonl` | Optional individual reusable components when indexed separately from a parent source. |
 
@@ -41,17 +41,17 @@ Requirements → category/compat filter on local JSONL → shortlist → inspect
 
 | File | Count | Notes |
 |---|---:|---|
-| `verified-reusable.jsonl` | **619** | SPDX/license evidence fetched (GitHub license files/API + curated site pages; category agent batches merged) |
-| `pending.jsonl` | **728** | Discovered; license/fit not fully body-verified |
-| **Reusable sources (verified+pending)** | **1347** | Above ≈1000 target; still not all verified — do not pad further for vanity |
-| `study-only.jsonl` | 126 | Inspiration; excluded from reusable total |
+| `verified-reusable.jsonl` | **636** | SPDX/license evidence fetched (GitHub + curated site pages; models/materials batch merged) |
+| `pending.jsonl` | **897** | Discovered; license/fit not fully body-verified |
+| **Reusable sources (verified+pending)** | **1533** | Above ≈1000 target; still not all verified — do not pad further for vanity |
+| `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
 | `rejected.jsonl` | 18 | Weak signal / low-stars+unknown |
 | `components.jsonl` | 6 | Individual reusable components (seed; grow later) |
 
 ### Category coverage (rough, multi-label)
 
 Strong: webgl/webgpu components, engines, glb/gltf repos, shaders, 3d-ui/R3F ecosystem, creative-coding.  
-Thin / gap: scroll-driven 3D kits, particle systems, product-class SKU libraries (bike/tap still scarce), deep materials beyond Poly Haven/ambientCG bookmarks, framework-indep hero kits.  
+Thin / gap: scroll-driven 3D kits, particle systems, product-class SKU libraries (bike/tap still scarce), framework-indep hero kits. Materials/HDRI/model *sources* grew via models-materials batch (many still pending).  
 Noise: `immersive` over-tagged on some GitHub harvest rows (topic heuristics) — treat as soft signal until cleaned.
 
 ### Limitations (honest)
