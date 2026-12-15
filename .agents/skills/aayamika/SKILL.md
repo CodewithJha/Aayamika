@@ -62,7 +62,7 @@ Paths are from this skill root. Hosts do not auto-load them. Creative research â
 | 6 Implement | [implementation.md](references/implementation.md) |
 | 7 Browser QA | [browser-qa.md](references/browser-qa.md) |
 
-After DNA/plan, start from workspace-root `registries/*.jsonl` if present, then search live. Do not invent components or licenses.
+After DNA/plan, start from workspace-root `registries/*.jsonl` if present, then search live. Do not invent components or licenses. Registry lookup: `python3 scripts/search_resources.py` from this skill root ([resources.md](references/resources.md)). Do not load whole JSONL catalogs into chat.
 
 Follow the named file (do not re-derive the rule here):
 

@@ -12,13 +12,13 @@ Study-only design references are **separate** from reusable sources and do **not
 
 | File | Meaning |
 |---|---|
-| `verified-reusable.jsonl` | **692** | SPDX/license evidence fetched; OSS/study immersive agent final pass |
-| `study-only.jsonl` | 127 | Inspiration; excluded from reusable total (includes proprietary-verified notices) |
-| `pending.jsonl` | **907** | Discovered; license/fit not fully body-verified |
-| `rejected.jsonl` | 20 | Weak signal / reuse-forbidden (e.g. Book of Shaders all-rights-reserved) |
-| `components.jsonl` | Optional individual reusable components when indexed separately from a parent source. |
+| `verified-reusable.jsonl` | Install-candidate sources with fetched SPDX/license evidence |
+| `study-only.jsonl` | Inspiration; excluded from reusable total |
+| `pending.jsonl` | Discovered; license/fit not fully body-verified — **not install-safe** |
+| `rejected.jsonl` | Weak signal / reuse-forbidden |
+| `components.jsonl` | Individual reusable components indexed from verified parents |
 
-Firecrawl/Exa may be used to **build/maintain** these files. They are **not** mandatory at skill runtime. Prefer local metadata + filters.
+Firecrawl/Exa may be used to **build/maintain** these files. They are **not** mandatory at skill runtime. Prefer local metadata + filters via `search_resources.py`.
 
 ## Record fields (sources)
 
@@ -28,7 +28,7 @@ Do not fabricate verification. Unknown license → leave `pending` or move to `r
 
 ## Progressive retrieval (runtime)
 
-Requirements → category/compat filter on local JSONL → shortlist → inspect finalists → select → fetch → customize → integrate → verify. See skill `references/resources.md`.
+Requirements → shortlist with `.agents/skills/aayamika/scripts/search_resources.py` (category, keyword, role, framework, license; default 8) → inspect finalists → select → fetch → customize → integrate → verify. The script finds this directory from its own file location or `AAYAMIKA_REGISTRY`, not the shell cwd. If it cannot see a registry, filter the JSONL by hand and do not load whole catalogs into chat. See skill `references/resources.md`.
 
 ## Counting rules
 
@@ -41,25 +41,27 @@ Requirements → category/compat filter on local JSONL → shortlist → inspect
 
 | File | Count | Notes |
 |---|---:|---|
-| `verified-reusable.jsonl` | **692** | SPDX/license evidence fetched; OSS/study immersive agent final pass |
-| `pending.jsonl` | **907** | Discovered; license/fit not fully body-verified |
-| **Reusable sources (verified+pending)** | **1599** | Above ≈1000 target; still not all verified — do not pad further for vanity |
-| `study-only.jsonl` | 127 | Inspiration; excluded from reusable total (includes proprietary-verified notices) |
-| `rejected.jsonl` | 20 | Weak signal / reuse-forbidden (e.g. Book of Shaders all-rights-reserved) |
-| `components.jsonl` | 6 | Individual reusable components (seed; grow later) |
+| `verified-reusable.jsonl` | **1000** | Includes 308 promotions via GitHub license API SPDX fetch |
+| `pending.jsonl` | **598** | Not install-safe; id collisions fixed (`spline-design` vs `spline-runtime`) |
+| **Reusable sources (verified+pending)** | **1598** | Verified hit ≈1000 target; do not pad further |
+| `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
+| `rejected.jsonl` | 20 | Weak signal / reuse-forbidden |
+| `components.jsonl` | **409** | Catalog-extracted from verified parents (Drei, postprocessing, A-Frame kits, etc.) |
 
-### Category coverage (rough, multi-label)
+### Category coverage (rough, multi-label, verified)
 
-Strong: webgl/webgpu components, engines, glb/gltf repos, shaders, 3d-ui/R3F ecosystem, creative-coding.  
-Thin / gap: scroll-driven 3D kits, particle systems, product-class SKU libraries (bike/tap still scarce), framework-indep hero kits. Materials/HDRI/model *sources* grew via models-materials batch (many still pending).  
-Noise: `immersive` over-tagged on some GitHub harvest rows (topic heuristics) — treat as soft signal until cleaned.
+Strong: immersive, webgl-component, shaders, 3d-ui, creative-coding, glb-models, engines, webgpu.  
+Present but thinner: scroll-3d (~37), particles (~32), creative-vfx, hero-background.  
+Component index: 3d-ui, shaders/shader-pass, component-kit, postprocessing, a-frame, particles, scroll roles.  
+Noise: `immersive` still over-tagged on some GitHub harvest rows — soft signal until cleaned.
 
 ### Limitations (honest)
 
-- GitHub search rate limits blocked a second harvest wave; further growth needs staggered API use or awesome-list deep parses.
-- Most of the 1006 are **pending**, not verified. Do not treat pending as install-safe.
-- Individual component indexing is a **seed of 6**, not comprehensive.
-- Firecrawl/Exa were not required for this batch; maintenance may use them later without making them runtime deps.
+- Pending ≠ verified ≠ install-safe.
+- Component rows inherit parent license evidence; they stay `pending` until item-level re-check on use.
+- License promotion used GitHub `/license` API only; non-GitHub pending (CDN catalogs, design tools) largely remain pending.
+- 94 GitHub 404s + 65 no-SPDX during promotion batch left as pending (not invented).
+- Product-class SKU libraries (bike/tap) still scarce.
 - Showcase validation (2–3 immersive sites, zero new 3D components) is **SPEC ONLY — not executed**.
 
 ### Later validation spec (do not run yet)
