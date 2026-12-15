@@ -12,9 +12,9 @@ Study-only design references are **separate** from reusable sources and do **not
 
 | File | Meaning |
 |---|---|
-| `verified-reusable.jsonl` | **673** | SPDX/license evidence fetched; shaders/VFX/scroll batch refreshed |
+| `verified-reusable.jsonl` | **693** | SPDX/license evidence fetched; shaders/VFX/scroll + OSS immersive refreshes |
 | `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
-| `pending.jsonl` | **896** | Discovered; license/fit not fully body-verified (Lygia Prosperity + GSAP Standard stay pending) |
+| `pending.jsonl` | **906** | Discovered; license/fit not fully body-verified (Lygia Prosperity + GSAP Standard stay pending) |
 | `rejected.jsonl` | 20 | Weak signal / reuse-forbidden (e.g. Book of Shaders all-rights-reserved) |
 | `components.jsonl` | Optional individual reusable components when indexed separately from a parent source. |
 
@@ -41,9 +41,9 @@ Requirements → category/compat filter on local JSONL → shortlist → inspect
 
 | File | Count | Notes |
 |---|---:|---|
-| `verified-reusable.jsonl` | **673** | SPDX/license evidence fetched; shaders/VFX/scroll batch refreshed |
-| `pending.jsonl` | **896** | Discovered; license/fit not fully body-verified (Lygia Prosperity + GSAP Standard stay pending) |
-| **Reusable sources (verified+pending)** | **1569** | Above ≈1000 target; still not all verified — do not pad further for vanity |
+| `verified-reusable.jsonl` | **693** | SPDX/license evidence fetched; shaders/VFX/scroll + OSS immersive refreshes |
+| `pending.jsonl` | **906** | Discovered; license/fit not fully body-verified (Lygia Prosperity + GSAP Standard stay pending) |
+| **Reusable sources (verified+pending)** | **1599** | Above ≈1000 target; still not all verified — do not pad further for vanity |
 | `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
 | `rejected.jsonl` | 20 | Weak signal / reuse-forbidden (e.g. Book of Shaders all-rights-reserved) |
 | `components.jsonl` | 6 | Individual reusable components (seed; grow later) |
