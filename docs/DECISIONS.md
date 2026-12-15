@@ -218,7 +218,7 @@ Alternatives: keep procedural fallback (Phase-1/r2 path); ship a component facto
 
 Reason: r2 showed SKU briefs falling through to procedural meshes; the product vision is reuse + craft customization, not mesh invention. Runtime must stay portable — local JSONL metadata + deterministic filters; Firecrawl/Exa are build/maintain tools only.
 
-Consequences: skill refs and registries on this branch supersede procedural-fallback wording for new work; frozen master benchmarks (`benchmarks/expanded/` and related seals) remain historical evidence — do not rewrite or delete. Showcase validation (exactly 3 immersive sites, zero new 3D components) is **approved and in progress** on `feat/resource-first-library` (2026-12-15). Stop mass harvesting; no Phase 4 packaging. Eval scores stay pending — do not invent effectiveness claims.
+Consequences: skill refs and registries on this branch supersede procedural-fallback wording for new work; frozen master benchmarks (`benchmarks/expanded/` and related seals) remain historical evidence — do not rewrite or delete. Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** under `showcases/` on `feat/resource-first-library` (2026-12-15). Stop mass harvesting; no Phase 4 packaging. Eval scores stay pending — do not invent effectiveness claims.
 
 ## Decision approval queue
 

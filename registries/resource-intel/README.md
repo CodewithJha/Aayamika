@@ -62,8 +62,8 @@ Noise: `immersive` still over-tagged on some GitHub harvest rows — soft signal
 - License promotion used GitHub `/license` API only; non-GitHub pending (CDN catalogs, design tools) largely remain pending.
 - 94 GitHub 404s + 65 no-SPDX during promotion batch left as pending (not invented).
 - Product-class SKU libraries (bike/tap) still scarce.
-- Showcase validation (exactly 3 immersive sites, zero new 3D components) is **approved** on `feat/resource-first-library` (2026-12-15). Stop mass harvesting; no Phase 4 packaging. Preserve frozen `benchmarks/expanded/` evidence.
+- Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** on `feat/resource-first-library` (2026-12-15) under `showcases/`. Stop mass harvesting; no Phase 4 packaging. Preserve frozen `benchmarks/expanded/` evidence.
 
-### Showcase validation (approved)
+### Showcase validation (executed)
 
-Exactly 3 high-quality immersive 3D site briefs; acceptance for newly generated 3D components = **ZERO**; procedural forbidden; redesign on miss. Item-level verify before integrate. Eval scores remain pending — invent none.
+Sites: `showcases/01-atelier-nocturne`, `02-aether-transit`, `03-signal-form`. Acceptance for newly generated 3D components = **ZERO**; procedural forbidden; redesign on miss. Item-level provenance in each `PROVENANCE.md`. Eval scores remain pending — invent none.

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signal Form</title>
+  <meta name="description" content="Signal Form is an experimental creative studio. Scroll sets the hierarchy. The pointer only inflects." />
+  <meta name="theme-color" content="#070807" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%23070807' width='16' height='16'/%3E%3Cpath stroke='%23d6ff00' fill='none' d='M8 1.6 13.2 5.4 11.2 14H4.8L2.8 5.4Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#practice">Skip to practice</a>
+  <header class="mast">
+    <a class="wordmark" href="#top">Signal Form</a>
+    <nav aria-label="Primary">
+      <a href="#practice">Practice</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <canvas id="stage" class="stage" role="img" aria-label="Iridescent covered dish with olives. Scroll turns the view. The pointer shifts color fringing."></canvas>
+  <p id="fallback" class="fallback" hidden>WebGL is unavailable. The studio object is an iridescent covered dish that normally turns with the scroll. Everything worth reading is in the text.</p>
+  <div class="column">
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="kicker">Experimental studio</p>
+        <h1 id="hero-title"><span>Signal</span><span>Form</span></h1>
+        <p class="lede">Identities that move.<br>Scroll sets the volume.<br>The pointer only inflects.</p>
+      </section>
+      <section id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">Practice</h2>
+        <p>A studio for a frequency, a room, an edition. Not a dashboard. The loud line is whichever one the scroll has reached.</p>
+        <ol class="tenets">
+          <li><span>01</span> The page is the object.</li>
+          <li><span>02</span> Scroll decides the volume.</li>
+          <li><span>03</span> If it does not carry a word, it goes.</li>
+        </ol>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <ol class="work">
+          <li>
+            <span class="idx">01</span>
+            <div>
+              <h3>Carrier</h3>
+              <p>Night-frequency identity. A wordmark, an on-air clock, one moving rule.</p>
+            </div>
+          </li>
+          <li>
+            <span class="idx">02</span>
+            <div>
+              <h3>Margin</h3>
+              <p>Exhibition graphics for a room with no wall text. Type on the floor. The form stays in the air.</p>
+            </div>
+          </li>
+          <li>
+            <span class="idx">03</span>
+            <div>
+              <h3>Ledger</h3>
+              <p>A tool for editors who still think in columns.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">The form</h2>
+        <p>One dish, in the room while you read. Scroll turns the view around it. The pointer does not steer it. The pointer only pulls the color apart.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>New work. <a href="mailto:hello@signalform.example">hello@signalform.example</a></p>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 Signal Form. Type already on the machine: Impact, Palatino. Chartreuse #D6FF00 on #070807.</p>
+      <p>Dish: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IridescentDishWithOlives">Iridescent Dish with Olives</a>, © 2020 Wayfair, LLC, Eric Chadwick, <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Bloom and chromatic aberration by <a href="https://github.com/pmndrs/postprocessing">postprocessing</a>, Zlib, Raoul van Rüschen. Scroll by <a href="https://github.com/darkroomengineering/lenis">Lenis</a>, MIT, darkroom.engineering. Engine <a href="https://github.com/mrdoob/three.js">three.js</a>, MIT. Image-based light: three.js RoomEnvironment.</p>
+    </footer>
+  </div>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

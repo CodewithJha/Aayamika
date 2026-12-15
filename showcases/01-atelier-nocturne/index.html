@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atelier Nocturne</title>
+<meta name="description" content="Atelier Nocturne is a maison of four glass bottles. Turn the set and read the labels in the workshop light." />
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<a class="skip" href="#notes">Skip to notes</a>
+<header class="nav">
+<a class="word" href="#atmosphere">Atelier Nocturne</a>
+<nav aria-label="Chapters">
+<a data-chapter href="#notes">Notes</a>
+<a data-chapter href="#ritual">Ritual</a>
+<a data-chapter href="#craft">Craft</a>
+</nav>
+</header>
+<div class="layout">
+<div class="copy">
+<section class="hero" id="atmosphere">
+<p class="kicker">Four bottles</p>
+<h1>Atelier<br />Nocturne</h1>
+<p class="claim">Four bottles of glass, kept as one set. Wine and champagne, labels still on, for the hour when the maison is only light on the glass.</p>
+</section>
+<section class="chapter" id="notes">
+<p class="index">01</p>
+<h2>Notes</h2>
+<p><span class="note">Ftero Vinea.</span> The first paper, and a second bottle of the same house.</p>
+<p><span class="note">Intertwine.</span> A narrower bottle, its label crossing the glass.</p>
+<p><span class="note">Clearwater Crystals.</span> The last of the four, foil at the neck.</p>
+</section>
+<section class="chapter" id="ritual">
+<p class="index">02</p>
+<h2>Ritual</h2>
+<p>Turn the set. The four stay together. Front brings the labels back into the light. Nothing is uncorked.</p>
+</section>
+<section class="chapter" id="craft">
+<p class="index">03</p>
+<h2>Craft</h2>
+<p>We did not blow this glass. Rico Cilliers modeled the bottles and Jurita Burger designed the labels. Glass, foil, wax, and paper are the published files. We only placed the camera and the workshop light.</p>
+</section>
+<footer class="colophon">
+<p>Wine Bottles 01 by Rico Cilliers (modeling) and Jurita Burger (graphic design). <a href="https://polyhaven.com/license">CC0</a>. 1k glTF, bin, and textures, unchanged. <a href="https://polyhaven.com/a/wine_bottles_01">Source</a>.</p>
+<p>Light: Artist Workshop, Oliksiy Yakovlyev, Poly Haven, CC0. Type: Fraunces and Instrument Sans, OFL. Viewer: model-viewer, Apache-2.0. Scroll: Lenis, MIT.</p>
+</footer>
+</div>
+<div class="stage-col">
+<figure class="stage">
+<model-viewer id="vessel" src="/models/wine_bottles_01/wine_bottles_01_1k.gltf" alt="Four glass bottles standing together: wine and champagne, with paper labels, foil, and wax." environment-image="/hdri/artist_workshop_1k.hdr" camera-controls disable-pan touch-action="pan-y" interaction-prompt="none" camera-orbit="22deg 68deg auto" min-camera-orbit="-180deg 50deg 85%" max-camera-orbit="180deg 95deg 160%" field-of-view="28deg" interpolation-decay="100" exposure="0.92" shadow-intensity="0.5" shadow-softness="0.9" loading="eager"></model-viewer>
+<img id="fallback" class="fallback" hidden alt="Still of four glass bottles with paper labels." src="/poster/wine_bottles_01.webp" />
+<p class="status" id="status" role="status">Opening the bottles.</p>
+<div class="orbit"><button type="button" id="turn">Turn</button><button type="button" id="front">Front</button></div>
+<figcaption class="sr">Use Turn to move the set. The page text stands without it.</figcaption>
+</figure>
+</div>
+</div>
+<noscript><p>Atelier Nocturne. Four glass bottles you turn, so the labels take the light.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
