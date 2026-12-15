@@ -2,7 +2,7 @@
 
 Experimental studio site. One WebGL renderer (three.js). No React.
 
-planRevision: dropped Faboolea procedural path; hero is existing GLB + library postprocessing.
+planRevision: Faboolea/icosahedron rejected. Hero is the published IridescentDishWithOlives GLB plus library BloomEffect and ChromaticAberrationEffect.
 
 ## Used
 
@@ -23,7 +23,7 @@ planRevision: dropped Faboolea procedural path; hero is existing GLB + library p
 ## Not used
 
 - **Faboolea/shaders-on-scroll.** Dropped. An icosahedron plus a custom shader is newly authored procedural mesh work, even when the study used the same primitive. `src/shaders/` is gone.
-- **The dish cover clip** (`glassCover rotation`). The file includes it. This page turns the view instead of playing that clip.
+- **The dish cover clip** (`glassCover rotation`). The file includes it. Scroll yaws the loaded dish instead of playing that clip.
 - **Drei / React / R3F.** Would add a second framework.
 - **GSAP.** Not installed.
 
