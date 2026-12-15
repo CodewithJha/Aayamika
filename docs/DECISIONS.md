@@ -54,15 +54,15 @@ Consequences: simple contributions; complex joins and transactions are intention
 
 ## ADR-004 — No vector retrieval
 
-Status: **Proposed**
+Status: **Proposed** (runtime narrowed by ADR-017)
 
-Decision: use hard filters, token matching, weighted scoring, and diversity reranking.
+Decision: use hard filters and token matching. Runtime shortlist order is lightweight deterministic relevance in `search_resources.py` (exact role, item-level components when `--role` is set, verified status, lexical fit) — **not** a weighted product ranker. Experimental weighted scoring / diversity reranking stay deferred.
 
-Alternatives: local embeddings; hosted vector database; learned ranker.
+Alternatives: local embeddings; hosted vector database; learned ranker; full weighted scoring engine.
 
-Reason: key dimensions are structured and explainability matters. No labeled benchmark demonstrates a semantic-search gap.
+Reason: key dimensions are structured and explainability matters. No labeled benchmark demonstrates a semantic-search gap. ADR-017 keeps the skill portable without a ranking service.
 
-Consequences: deterministic rankings; synonyms/taxonomy need curation.
+Consequences: deterministic shortlists; synonyms/taxonomy need curation; do not treat experimental weights in older docs as active runtime.
 
 ## ADR-005 — Creative research, then Design DNA, then implementation discovery
 
@@ -218,7 +218,7 @@ Alternatives: keep procedural fallback (Phase-1/r2 path); ship a component facto
 
 Reason: r2 showed SKU briefs falling through to procedural meshes; the product vision is reuse + craft customization, not mesh invention. Runtime must stay portable — local JSONL metadata + deterministic filters; Firecrawl/Exa are build/maintain tools only.
 
-Consequences: skill refs and registries on this branch supersede procedural-fallback wording for new work; frozen master benchmarks remain historical. Showcase validation (2–3 sites) is **spec-only until approved**. Eval scores stay pending — do not invent effectiveness claims.
+Consequences: skill refs and registries on this branch supersede procedural-fallback wording for new work; frozen master benchmarks (`benchmarks/expanded/` and related seals) remain historical evidence — do not rewrite or delete. Showcase validation (exactly 3 immersive sites, zero new 3D components) is **approved and in progress** on `feat/resource-first-library` (2026-12-15). Stop mass harvesting; no Phase 4 packaging. Eval scores stay pending — do not invent effectiveness claims.
 
 ## Decision approval queue
 

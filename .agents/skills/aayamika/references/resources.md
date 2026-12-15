@@ -4,7 +4,7 @@ Load **after** DNA and plan. This is not creative-reference research.
 
 **Resource-first hard rule:** integrate existing resources. **Do not** invent new 3D components, procedural meshes, custom models, custom shaders, or complex 3D effects. **Newly generated 3D components: acceptance = ZERO.** If nothing fits after registry + live search, **revise the design plan** to an available alternative — never silent procedural fallback.
 
-This slice has **no ranking/scoring engine**. Prefer workspace-root `registries/` (including `registries/resource-intel/`) as the local metadata index; re-check licenses today. Live search/fetch is for gaps and freshness — Firecrawl/Exa are **not** required for every run. Prefer already-installed capabilities.
+This slice has **no ranking/scoring engine** — only hard filters plus lightweight deterministic relevance order in `search_resources.py`. Prefer workspace-root `registries/` (including `registries/resource-intel/`) as the local metadata index; re-check licenses today. Live search/fetch is for gaps and freshness — Firecrawl/Exa are **not** required for every run. Prefer already-installed capabilities.
 
 ## Inputs
 
@@ -29,15 +29,22 @@ Study-only website references inform composition; they are **not** reusable sour
 
 ## Local search (run first)
 
-From this skill root, filter before opening any catalog:
+From this skill root, filter before opening any catalog. Prefer **narrow filters** — stacking unrelated tokens (e.g. `particle` + `scroll-hero`) often returns nothing:
 
 ```bash
-python3 scripts/search_resources.py --category scroll-3d --keyword particle --framework r3f --license MIT --role scroll-hero --limit 8 --kind both
+# Component role (prefers item-level components over whole libraries)
+python3 scripts/search_resources.py --role scroll-hero --framework r3f --license MIT --limit 8 --kind both
+
+# Category + stack (sources and components)
+python3 scripts/search_resources.py --category scroll-3d --framework r3f --license MIT --limit 8 --kind both
+
+# Particles (separate role/category — do not AND with scroll-hero)
+python3 scripts/search_resources.py --category particles --keyword particle --framework three --limit 8 --kind sources
 ```
 
-Stdout is a compact JSON array (default 8): `id`, `name`, `canonicalUrl`, `license`, `categories`, `frameworks`, `verificationStatus`, plus `parentSourceId` on components. `--kind` is `sources` (verified + pending), `components`, or `both` (default). `verificationStatus: pending` is not install-safe.
+Stdout is a compact JSON array (default 8): `id`, `name`, `canonicalUrl`, `license`, `categories`, `frameworks`, `verificationStatus`, plus `parentSourceId` on components. Results use lightweight deterministic relevance order (exact `componentRole`, item-level components when `--role` is set, verified status, lexical fit) — not file order. `--kind` is `sources` (verified + pending), `components`, or `both` (default). `verificationStatus: pending` is not install-safe.
 
-The script finds `registries/resource-intel` by walking up from its own file (a copy inside the skill install counts). It ignores the project cwd. Set `AAYAMIKA_REGISTRY` when the registry lives somewhere else.
+Registry resolution (cwd-independent): `$AAYAMIKA_REGISTRY` if set, else walk up from the script for `registries/resource-intel` (a copy inside the skill install counts).
 
 If the script is missing or reports no registry: filter the JSONL that is present (category, keywords, frameworks, license) and keep ~5–8 rows. Never load a whole catalog into chat. Study-only and rejected files are outside this util.
 
@@ -65,7 +72,7 @@ Reject before any taste debate if:
 
 Unknown license → reject or mark `blocked`. Do not infer permission from “it is on GitHub.”
 
-No weighted scores, freshness penalties, or diversity rerank in this slice. Prefer complementary, restyle-able pieces over a second incompatible visual language. Diversity never overrides a failed gate.
+No weighted product scores, freshness penalties, or diversity rerank in this slice (ADR-017 / local search only). Prefer complementary, restyle-able pieces over a second incompatible visual language. Diversity never overrides a failed gate.
 
 ## 3D stack (if needed)
 

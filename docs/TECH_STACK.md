@@ -42,7 +42,7 @@ A database would add migration code, backup semantics, platform installation, co
 
 ## 4. Why no vector database
 
-Registry fields are structured: resource kind, framework, visual tags, purpose, license, dependency count, performance, responsive support, and accessibility. Filtering and weighted lexical scoring are explainable and deterministic. Embeddings would add model/provider variation, index rebuilds, opaque ranking, and distribution size.
+Registry fields are structured: resource kind, framework, visual tags, purpose, license, dependency count, performance, responsive support, and accessibility. Filtering plus lightweight deterministic relevance order (`search_resources.py`) are explainable; experimental weighted product scoring stays deferred (ADR-004/017). Embeddings would add model/provider variation, index rebuilds, opaque ranking, and distribution size.
 
 **Upgrade trigger:** evaluate local embeddings only after a labeled retrieval benchmark shows lexical retrieval repeatedly misses semantically relevant resources. A hosted vector database remains unjustified unless a hosted registry is separately approved.
 
@@ -80,7 +80,7 @@ Agent Skills already provide instructions, resources, and scripts. Host agents a
 
 **Proposed.** Prefer glTF/GLB for runtime model delivery. Compress geometry/textures only after visual inspection and retain attribution beside source metadata.
 
-Selection of a renderer is only one decision. A real 3D plan also covers scene composition, lighting/materials, camera, model/texture acquisition or procedural geometry, interaction, lazy loading/compression, renderer teardown and GPU disposal, adaptive DPR/LOD or demand rendering, low-power/mobile behavior, reduced motion, and visible fallbacks. Do not add 3D where static imagery, CSS, SVG, or ordinary animation communicates the idea better.
+Selection of a renderer is only one decision. A real 3D plan also covers scene composition, lighting/materials, camera, acquisition of **existing** models/textures/helpers (ADR-017 forbids newly authored procedural product meshes/shaders), interaction, lazy loading/compression, renderer teardown and GPU disposal, adaptive DPR/LOD or demand rendering, low-power/mobile behavior, reduced motion, and visible fallbacks. On resource miss, revise the plan. Do not add 3D where static imagery, CSS, SVG, or ordinary animation communicates the idea better.
 
 ### 7.2 Animation choices
 

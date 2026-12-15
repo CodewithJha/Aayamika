@@ -85,7 +85,7 @@ Any pattern above may be used if the DNA states why it fits the audience, how it
 
 Real 3D means a WebGL/WebGPU-rendered scene with depth, camera, geometry, lighting/material behavior, and scene lifecycle. CSS perspective, static 3D renders, video, and decorative 2D animation can be valid design choices but must be labeled accurately.
 
-The plan covers scene composition, camera language, lighting/materials, model/texture source or procedural geometry, loading/compression, interaction, render scheduling, disposal/context lifecycle, adaptive quality, mobile/low-power, reduced motion, and WebGL/asset failure fallback. Do not force 3D into every site or section.
+The plan covers scene composition, camera language, lighting/materials, existing model/texture/source resources (ADR-017: no newly authored procedural meshes/shaders), loading/compression, interaction, render scheduling, disposal/context lifecycle, adaptive quality, mobile/low-power, reduced motion, and WebGL/asset failure fallback. Do not force 3D into every site or section. If no suitable resource exists, revise the plan — do not invent geometry.
 
 ## 5. Coherence checks
 

@@ -201,7 +201,7 @@ stateDiagram-v2
 
 ## 9. 3D delivery architecture
 
-**Confirmed.** Real 3D is used only when it has a product, explanatory, spatial, narrative, or brand role. A valid plan identifies scene composition, camera, lighting, materials, model/texture source or procedural geometry, interaction, asset loading/compression, rendering lifecycle and GPU disposal, adaptive quality, mobile/low-power behavior, reduced motion, and a WebGL/asset fallback. Interactive product visualization and scroll-linked storytelling require explicit state and input behavior; a static render, CSS perspective, or decorative motion is not mislabeled as real 3D.
+**Confirmed** (superseded in part by **ADR-017**). Real 3D is used only when it has a product, explanatory, spatial, narrative, or brand role. A valid plan identifies scene composition, camera, lighting, materials, **existing** model/texture/source resources, interaction, asset loading/compression, rendering lifecycle and GPU disposal, adaptive quality, mobile/low-power behavior, reduced motion, and a WebGL/asset fallback. **Do not** author new procedural meshes, custom models, shaders, or complex VFX — on miss, revise the plan (ADR-017). Interactive product visualization and scroll-linked storytelling require explicit state and input behavior; a static render, CSS perspective, or decorative motion is not mislabeled as real 3D. Frozen historical benchmarks that used procedural fallback remain evidence only.
 
 Evidence must show that the scene is visible, visually appropriate, functional, and meaningfully interactive when interaction is required. Headless/software rendering cannot stand in for representative-device performance evidence.
 

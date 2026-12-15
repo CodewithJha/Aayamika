@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Shortlist resource-intel JSONL. Stdlib only. No ranking.
+"""Shortlist resource-intel JSONL. Stdlib only.
 
-Resolves the registry from this file (walk up for registries/resource-intel,
-including one vendored inside the skill install), then $AAYAMIKA_REGISTRY.
-Does not use the process cwd. Prints a compact JSON array.
+Lightweight deterministic relevance order (not first-N file order).
+Resolves registry via $AAYAMIKA_REGISTRY, then walk-up from this file for
+registries/resource-intel (skill-vendored copy counts). Ignores process cwd.
+Prints a compact JSON array.
 """
 
 import argparse
@@ -12,7 +13,7 @@ import os
 import sys
 from pathlib import Path
 
-# ponytail: linear scan, stop at --limit. An index is only worth it if catalogs leave the few-MB range.
+# ponytail: full scan + sort is fine while catalogs stay few-MB; index later if needed.
 KNOWN = ("verified-reusable.jsonl", "pending.jsonl", "components.jsonl")
 SOURCES = ("verified-reusable.jsonl", "pending.jsonl")
 FALLBACK = (
@@ -32,19 +33,19 @@ def is_registry(path: Path) -> bool:
 
 def find_registry() -> Path:
     script = Path(__file__).resolve()
-    for parent in script.parents:
-        cand = parent / "registries" / "resource-intel"
-        if is_registry(cand):
-            return cand
     env = os.environ.get("AAYAMIKA_REGISTRY", "").strip()
     if env:
-        cand = Path(env).expanduser()
+        cand = Path(env).expanduser().resolve()
         if is_registry(cand):
             return cand
         die(
             f"AAYAMIKA_REGISTRY={env} is not a resource-intel directory "
             f"(need one of: {', '.join(KNOWN)}).\n{FALLBACK}"
         )
+    for parent in script.parents:
+        cand = parent / "registries" / "resource-intel"
+        if is_registry(cand):
+            return cand
     die(
         "resource-intel registry not found. Walked up from "
         f"{script} for registries/resource-intel. AAYAMIKA_REGISTRY is unset.\n"
@@ -112,6 +113,37 @@ def matches(rec: dict, filt: dict) -> bool:
     return True
 
 
+def is_component(rec: dict) -> bool:
+    return bool(rec.get("parentSourceId")) or bool(rec.get("componentRole"))
+
+
+def relevance(rec: dict, filt: dict) -> tuple:
+    """Higher score first; stable id tiebreak. Not a ranking engine — lexical fit only."""
+    score = 0
+    role_q = (filt.get("role") or "").casefold().strip()
+    role = str(rec.get("componentRole") or "").casefold()
+    if role_q:
+        if role == role_q:
+            score += 100
+        elif role_q and role_q in role:
+            score += 40
+        if is_component(rec):
+            score += 50  # prefer item-level components over whole libraries for --role
+        role_tokens = words(filt["role"])
+        score += 8 * sum(1 for t in role_tokens if t in role)
+    kw = filt.get("keyword")
+    if kw:
+        name_id = f"{rec.get('id') or ''} {rec.get('name') or ''}".casefold()
+        score += 6 * sum(1 for t in words(kw) if t in name_id)
+        score += 2 * sum(1 for t in words(kw) if t in blob(rec))
+    if filt.get("category") and has_token(rec.get("categories"), filt["category"]):
+        score += 10
+    if str(rec.get("verificationStatus") or "").casefold() == "verified":
+        score += 5
+    # sort key: (-score, id) so callers can sort ascending on this tuple via reverse patterns
+    return (-score, str(rec.get("id") or ""))
+
+
 def compact(rec: dict) -> dict:
     out = {
         "id": rec.get("id"),
@@ -131,21 +163,32 @@ def compact(rec: dict) -> dict:
     return out
 
 
-def files_for(kind: str) -> tuple:
+def files_for(kind: str, role: str | None) -> tuple:
+    # When searching by component role, read components before whole-library sources.
     names = []
+    prefer_components = bool(role) and kind in ("components", "both")
+    if prefer_components or kind == "components":
+        names.append("components.jsonl")
     if kind in ("sources", "both"):
         names.extend(SOURCES)
-    if kind in ("components", "both"):
+    if kind == "both" and not prefer_components:
         names.append("components.jsonl")
-    return tuple(names)
+    # de-dupe while preserving order
+    seen, ordered = set(), []
+    for name in names:
+        if name not in seen:
+            seen.add(name)
+            ordered.append(name)
+    return tuple(ordered)
 
 
 def search(reg: Path, kind: str, filt: dict, limit: int):
-    """Return (hits, bytes_scanned, catalog_bytes). Stops reading once limit is met."""
+    """Return (hits, bytes_scanned, catalog_bytes). Scores all matches, returns top --limit."""
     hits = []
     scanned = 0
-    paths = [reg / name for name in files_for(kind) if (reg / name).is_file()]
+    paths = [reg / name for name in files_for(kind, filt.get("role")) if (reg / name).is_file()]
     catalog = sum(path.stat().st_size for path in paths)
+    seen_ids = set()
     for path in paths:
         with path.open("rb") as handle:
             for line in handle:
@@ -156,11 +199,16 @@ def search(reg: Path, kind: str, filt: dict, limit: int):
                     rec = json.loads(line)
                 except (json.JSONDecodeError, UnicodeDecodeError):
                     continue
-                if isinstance(rec, dict) and matches(rec, filt):
-                    hits.append(compact(rec))
-                    if len(hits) >= limit:
-                        return hits, scanned, catalog
-    return hits, scanned, catalog
+                if not isinstance(rec, dict) or not matches(rec, filt):
+                    continue
+                rid = rec.get("id")
+                if rid in seen_ids:
+                    continue
+                if rid is not None:
+                    seen_ids.add(rid)
+                hits.append(rec)
+    hits.sort(key=lambda rec: relevance(rec, filt))
+    return [compact(rec) for rec in hits[:limit]], scanned, catalog
 
 
 def emit(hits: list) -> str:
@@ -202,20 +250,26 @@ def self_check() -> int:
         assert hits, label
     comps, _, _ = search(reg, "components", {"category": "scroll-3d"}, 8)
     assert comps and all(hit.get("parentSourceId") for hit in comps)
+    # --role must surface item-level components ahead of whole-library sources
+    role_hits, _, _ = search(reg, "both", {"role": "scroll-hero"}, 5)
+    assert role_hits, "scroll-hero"
+    assert role_hits[0].get("componentRole") == "scroll-hero" or role_hits[0].get(
+        "parentSourceId"
+    ), role_hits[0]
     print("self-check ok")
     return 0
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="Shortlist resource-intel JSONL (no ranking).",
+        description="Shortlist resource-intel JSONL with deterministic relevance order.",
         epilog="Pass --self-check to print shortlist sizes against full catalog bytes.",
     )
     parser.add_argument("--category")
     parser.add_argument("--keyword", help="tokens matched in id, name, categories, keywords")
     parser.add_argument(
         "--role",
-        help="component role; matches componentRole plus id/name/categories/keywords/useCases",
+        help="component role; prefers item-level components over whole libraries",
     )
     parser.add_argument("--framework", help="exact frameworks[] or keywords[] token")
     parser.add_argument("--license", help="exact license string, case-insensitive")

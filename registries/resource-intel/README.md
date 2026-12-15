@@ -28,7 +28,7 @@ Do not fabricate verification. Unknown license → leave `pending` or move to `r
 
 ## Progressive retrieval (runtime)
 
-Requirements → shortlist with `.agents/skills/aayamika/scripts/search_resources.py` (category, keyword, role, framework, license; default 8) → inspect finalists → select → fetch → customize → integrate → verify. The script finds this directory from its own file location or `AAYAMIKA_REGISTRY`, not the shell cwd. If it cannot see a registry, filter the JSONL by hand and do not load whole catalogs into chat. See skill `references/resources.md`.
+Requirements → shortlist with `.agents/skills/aayamika/scripts/search_resources.py` (category, keyword, role, framework, license; default 8; deterministic relevance order; `--role` prefers item-level components) → inspect finalists → select → fetch → customize → integrate → verify. Resolution: `$AAYAMIKA_REGISTRY` if set, else walk-up from the script for `registries/resource-intel` (skill-vendored copy OK) — not the shell cwd. If it cannot see a registry, filter the JSONL by hand and do not load whole catalogs into chat. See skill `references/resources.md`.
 
 ## Counting rules
 
@@ -62,8 +62,8 @@ Noise: `immersive` still over-tagged on some GitHub harvest rows — soft signal
 - License promotion used GitHub `/license` API only; non-GitHub pending (CDN catalogs, design tools) largely remain pending.
 - 94 GitHub 404s + 65 no-SPDX during promotion batch left as pending (not invented).
 - Product-class SKU libraries (bike/tap) still scarce.
-- Showcase validation (2–3 immersive sites, zero new 3D components) is **SPEC ONLY — not executed**.
+- Showcase validation (exactly 3 immersive sites, zero new 3D components) is **approved** on `feat/resource-first-library` (2026-12-15). Stop mass harvesting; no Phase 4 packaging. Preserve frozen `benchmarks/expanded/` evidence.
 
-### Later validation spec (do not run yet)
+### Showcase validation (approved)
 
-After approval: pick 2–3 high-quality immersive 3D site briefs; acceptance for newly generated 3D components = **ZERO**; procedural forbidden; redesign on miss. Eval scores remain pending — invent none.
+Exactly 3 high-quality immersive 3D site briefs; acceptance for newly generated 3D components = **ZERO**; procedural forbidden; redesign on miss. Item-level verify before integrate. Eval scores remain pending — invent none.
