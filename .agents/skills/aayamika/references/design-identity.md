@@ -10,11 +10,11 @@ Stable project facts (profile or in-session). Existing brand/design system unles
 
 ## 1. Research creative references
 
-Study a **small, diverse** set of live sites or art sources for art direction, editorial composition, typography, imagery/material, storytelling, interaction, motion, and 3D *roles*.
+**Before** proposing directions or writing DNA: study a **small, diverse** set of high-quality creative/immersive website references (live sites or art sources) for art direction, editorial composition, typography, imagery/material, storytelling, interaction, motion choreography, and 3D *roles*. Prefer references in or adjacent to the brief’s industry when available.
 
 Record per source: what it teaches; what must **not** be copied (layout, copy, assets, brand marks).
 
-Do **not** select npm packages, fonts to install, or models here.
+Do **not** select npm packages, fonts to install, or models here. Do not skip this step to jump to resource shopping.
 
 ## 2. Propose directions (broad design work)
 
@@ -38,7 +38,7 @@ Working fields (use only what this task needs):
 
 | Group | Prompt |
 |---|---|
-| Identity | concept, thesis, brand traits, anti-traits, audience response |
+| Identity | concept, thesis, brand traits, anti-traits, audience response, **locked business domain / product** |
 | Composition | archetype, grid, density, section rhythm, nav, responsive transform |
 | Type | display/body, character, scale, contrast, fallbacks |
 | Color | roles, dominant ratio, contrast strategy, surfaces, semantic |

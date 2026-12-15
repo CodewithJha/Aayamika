@@ -24,6 +24,11 @@ body {
 
 a { color: inherit; }
 
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.92em;
+}
+
 .skip {
   position: absolute;
   left: 1rem;
@@ -124,7 +129,7 @@ h1 {
 }
 
 .claim {
-  max-width: 28ch;
+  max-width: 30ch;
   margin: 1.5rem 0 0;
   font-size: 1.08rem;
   line-height: 1.5;
@@ -174,26 +179,31 @@ h2 {
   top: 0;
   height: 100dvh;
   margin: 0;
+  background: var(--ink);
+  animation: rise 1.6s ease;
 }
 
-model-viewer {
+#sillage {
   display: block;
   width: 100%;
   height: 100%;
-  background: transparent;
-  touch-action: pan-y;
-  --poster-color: #0c0b09;
-  --progress-bar-color: #c6a36a;
-  --progress-bar-height: 1px;
+  touch-action: none;
+  cursor: crosshair;
 }
 
 .fallback[hidden] { display: none !important; }
 
 .fallback {
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: var(--ink);
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 40% 45%, rgba(198, 163, 106, 0.18), transparent 55%),
+    var(--ink);
+  color: var(--bone);
+  text-align: center;
 }
 
 .orbit {
@@ -202,6 +212,7 @@ model-viewer {
   bottom: 1.3rem;
   display: flex;
   gap: 1.1rem;
+  z-index: 2;
 }
 
 .orbit button {
@@ -220,10 +231,16 @@ model-viewer {
   cursor: pointer;
 }
 
+.orbit button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .status {
   position: absolute;
   left: 1.5rem;
   bottom: 1.4rem;
+  z-index: 2;
   margin: 0;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -231,20 +248,18 @@ model-viewer {
   color: var(--gold);
 }
 
-.stage { animation: rise 1.6s ease; }
-
 @keyframes rise {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @media (max-width: 860px) {
-  .layout, .stage-col, .stage, model-viewer { max-width: 100%; min-width: 0; }
+  .layout, .stage-col, .stage, #sillage { max-width: 100%; min-width: 0; }
   .layout { display: flex; flex-direction: column; }
   .stage-col { order: -1; min-height: 0; }
   .stage {
     position: relative;
-    height: 54dvh;
+    height: 58dvh;
     animation: none;
   }
   .nav {

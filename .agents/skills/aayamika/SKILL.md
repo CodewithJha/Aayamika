@@ -12,9 +12,11 @@ Portable Agent Skill. The host agent is the orchestrator. No Aayamika process, M
 
 Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/immersive **3D websites**. It is **not** a 3D component generator.
 
+- **Preserve user intent.** Design revisions may change visual approach, components, or composition. They must **never** silently change business domain, product category, or core requirements (perfume ≠ wine; fragrance ≠ liquor). Wrong-domain assets are a hard fail even if license-clear.
 - **Discover → fetch → customize** (colors, materials, type, scale, lighting, anim params, position, integration) → **integrate** existing resources.
-- **Acceptance for newly generated 3D components = ZERO.** Do not author new 3D components, procedural meshes, custom models, custom shaders, or complex 3D effects from scratch.
-- If no suitable resource exists: **change the design plan** and pick an available alternative. **No silent procedural fallback.**
+- **Experience-first selection.** Prefer complete interactive heroes, animated backgrounds, scroll-driven experiences, creative 3D UI, transitions, existing shader/motion systems — not merely a GLB plus an engine. Select for visual quality, contextual relevance, and compositional fit.
+- **Acceptance for newly generated 3D components = ZERO.** Do not author new 3D components, procedural meshes, custom models, custom shaders, or complex 3D effects from scratch. Reuse existing resources; customize supported params only. Audit actual source/provenance — keyword scan alone is not enough.
+- If no suitable resource exists: **change the design plan** (different visual approach that still serves the same business domain) and pick an available alternative. **No silent procedural fallback. No silent domain swap.**
 - Ordinary non-3D brochure sites are not the primary focus; still follow DNA + QA when asked.
 
 Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. They are **not** mandatory runtime deps for every user run. Prefer local `registries/` metadata + deterministic filters.
@@ -68,8 +70,9 @@ Follow the named file (do not re-derive the rule here):
 
 - No matching registry record → [resources.md](references/resources.md)
 - 3D renderer / greenfield stack → [three-d.md](references/three-d.md), [implementation.md](references/implementation.md)
-- Filename ≠ pixels; leftover high + unused rounds; first-viewport contrast → [browser-qa.md](references/browser-qa.md)
+- Filename ≠ pixels; leftover high + unused rounds; first-viewport contrast; browser-reset pages are invalid evidence → [browser-qa.md](references/browser-qa.md)
 - Supplied brief file / redesign fixture → [project-understanding.md](references/project-understanding.md)
+- Creative research before DNA → [design-identity.md](references/design-identity.md); plan type/hierarchy/composition/choreography/responsive/interaction as one experience → [design-planning.md](references/design-planning.md)
 
 ## State
 

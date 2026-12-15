@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Atelier Nocturne</title>
-<meta name="description" content="Atelier Nocturne is a maison of four glass bottles. Turn the set and read the labels in the workshop light." />
+<meta name="description" content="Atelier Nocturne is a nocturnal fragrance maison. Move through the sillage — notes disperse in the dark." />
 <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body>
@@ -20,43 +20,45 @@
 <div class="layout">
 <div class="copy">
 <section class="hero" id="atmosphere">
-<p class="kicker">Four bottles</p>
+<p class="kicker">Eau de parfum</p>
 <h1>Atelier<br />Nocturne</h1>
-<p class="claim">Four bottles of glass, kept as one set. Wine and champagne, labels still on, for the hour when the maison is only light on the glass.</p>
+<p class="claim">A nocturnal fragrance maison. Move across the stage and the sillage answers — gold notes dispersing in ink air.</p>
 </section>
 <section class="chapter" id="notes">
 <p class="index">01</p>
 <h2>Notes</h2>
-<p><span class="note">Ftero Vinea.</span> The first paper, and a second bottle of the same house.</p>
-<p><span class="note">Intertwine.</span> A narrower bottle, its label crossing the glass.</p>
-<p><span class="note">Clearwater Crystals.</span> The last of the four, foil at the neck.</p>
+<p><span class="note">Top.</span> Bergamot peel, cold air, a brief citrus flare before the dark takes it.</p>
+<p><span class="note">Heart.</span> Night jasmine and iris butter — powder settling on warm skin.</p>
+<p><span class="note">Base.</span> Vetiver, smoked cedar, and a soft amber that stays after the room goes quiet.</p>
 </section>
 <section class="chapter" id="ritual">
 <p class="index">02</p>
 <h2>Ritual</h2>
-<p>Turn the set. The four stay together. Front brings the labels back into the light. Nothing is uncorked.</p>
+<p>Hover or drag through the stage to disperse the sillage. Diffuse sends a fresh bloom of notes. The essay stands without the fluid.</p>
 </section>
 <section class="chapter" id="craft">
 <p class="index">03</p>
 <h2>Craft</h2>
-<p>We did not blow this glass. Rico Cilliers modeled the bottles and Jurita Burger designed the labels. Glass, foil, wax, and paper are the published files. We only placed the camera and the workshop light.</p>
+<p>We did not author this fluid. Pavel Dobryakov’s WebGL fluid simulation (via the MIT <code>webgl-fluid</code> package) is the sillage — parameters only: ink ground, gold dye, bloom restrained. No perfume mesh was available without a domain swap; wine bottles were rejected.</p>
 </section>
 <footer class="colophon">
-<p>Wine Bottles 01 by Rico Cilliers (modeling) and Jurita Burger (graphic design). <a href="https://polyhaven.com/license">CC0</a>. 1k glTF, bin, and textures, unchanged. <a href="https://polyhaven.com/a/wine_bottles_01">Source</a>.</p>
-<p>Light: Artist Workshop, Oliksiy Yakovlyev, Poly Haven, CC0. Type: Fraunces and Instrument Sans, OFL. Viewer: model-viewer, Apache-2.0. Scroll: Lenis, MIT.</p>
+<p>Sillage: WebGL Fluid Simulation by Pavel Dobryakov, MIT; ESM package <a href="https://github.com/cloydlau/webgl-fluid">webgl-fluid</a> by Cloyd Lau, MIT. Upstream: <a href="https://github.com/PavelDoGreat/WebGL-Fluid-Simulation">PavelDoGreat/WebGL-Fluid-Simulation</a>.</p>
+<p>Type: Fraunces and Instrument Sans, OFL. Scroll: Lenis, MIT.</p>
 </footer>
 </div>
 <div class="stage-col">
 <figure class="stage">
-<model-viewer id="vessel" src="/models/wine_bottles_01/wine_bottles_01_1k.gltf" alt="Four glass bottles standing together: wine and champagne, with paper labels, foil, and wax." environment-image="/hdri/artist_workshop_1k.hdr" camera-controls disable-pan touch-action="pan-y" interaction-prompt="none" camera-orbit="22deg 68deg auto" min-camera-orbit="-180deg 50deg 85%" max-camera-orbit="180deg 95deg 160%" field-of-view="28deg" interpolation-decay="100" exposure="0.92" shadow-intensity="0.5" shadow-softness="0.9" loading="eager"></model-viewer>
-<img id="fallback" class="fallback" hidden alt="Still of four glass bottles with paper labels." src="/poster/wine_bottles_01.webp" />
-<p class="status" id="status" role="status">Opening the bottles.</p>
-<div class="orbit"><button type="button" id="turn">Turn</button><button type="button" id="front">Front</button></div>
-<figcaption class="sr">Use Turn to move the set. The page text stands without it.</figcaption>
+<canvas id="sillage" aria-label="Interactive sillage: move to disperse fragrance notes"></canvas>
+<div id="fallback" class="fallback" hidden>
+<p>Sillage needs WebGL. The notes below still read.</p>
+</div>
+<p class="status" id="status" role="status">Opening the sillage.</p>
+<div class="orbit"><button type="button" id="diffuse">Diffuse</button></div>
+<figcaption class="sr">Use Diffuse to bloom notes. Hover the stage to move the sillage. Page text stands without it.</figcaption>
 </figure>
 </div>
 </div>
-<noscript><p>Atelier Nocturne. Four glass bottles you turn, so the labels take the light.</p></noscript>
+<noscript><p>Atelier Nocturne. A nocturnal fragrance maison — bergamot, night jasmine, vetiver, amber.</p></noscript>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

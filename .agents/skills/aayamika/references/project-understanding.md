@@ -26,7 +26,7 @@ Include:
 - relevant paths and scripts (`dev`, `build`, `lint`, `test`, `preview`);
 - existing design tokens, UI kit, animation, 3D, and browser-test capabilities;
 - pages/routes in scope;
-- business, audience, and brand facts the user supplied;
+- business domain / product category (locked — design may revise visuals, not the domain), audience, and brand facts the user supplied;
 - constraints (a11y, performance, deploy, “do not replace the design system”);
 - open questions;
 - evidence paths.

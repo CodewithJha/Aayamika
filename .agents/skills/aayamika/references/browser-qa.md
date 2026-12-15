@@ -25,6 +25,8 @@ Do not collapse these into one “QA passed”:
 
 Capture ≠ inspect. A saved PNG is not a judged PNG. Headless/software WebGL is not representative-device performance. Round cap ≠ pass: leftover blocker/high stay `fail` or `blocked`. Unused rounds + leftover **fixable** highs = incomplete delivery, not a pass.
 
+**Invalid evidence:** browser chrome/new-tab/reset pages, blank about:blank, wrong port/site, or captures taken while another session held the tab. Incomplete checks (skipped mobile, skipped interaction, capture without interpretation) are **not** a pass. Real headed desktop **and** mobile pixels are required for full delivery; fix overlaps, clipping, poor framing, weak heroes, and broken interactions before claiming done.
+
 ## Evidence provenance
 
 Filename is a claim. **Inspect the PNG** before trusting `interpretation.md`, a gate row, or a scorecard pointer.
@@ -63,7 +65,7 @@ Orbit FPS, physical-device GPU, and field CWV stay `blocked` unless a tool actua
 
 **D Interaction / a11y:** key journeys, keyboard order, visible focus (see Electron table), reduced motion still complete, canvas has a name and semantic alternative. Contrast of text/nav/wordmark must hold. Dismissed UI must not still paint.
 
-**E Visual:** compare to DNA/plan — composition, type, material, originality. First viewport: contrast, wordmark, and primary nav visible without scrolling. Pixel diffs detect change, not taste. Interpreter named: `human` | `vision-model` | `blocked`.
+**E Visual:** compare to DNA/plan — composition, type, material, originality, **and locked business domain**. First viewport: contrast, wordmark, and primary nav visible without scrolling; hero must read as the brief’s product/domain (not a silent substitute). Pixel diffs detect change, not taste. Interpreter named: `human` | `vision-model` | `blocked`.
 
 **F 3D** (if in plan): canvas nonzero and in layer; non-background pixels; camera/light/material appropriate; planned interaction changes state; fallback works; reduced motion simplifies; no context leak on route change. `<canvas>` presence is not a pass. Before/after one defined interaction. Orbit: use the fallback table — do not invent a pass.
 

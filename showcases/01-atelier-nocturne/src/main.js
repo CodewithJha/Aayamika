@@ -2,56 +2,106 @@ import "@fontsource/fraunces/latin-300.css";
 import "@fontsource/fraunces/latin-500.css";
 import "@fontsource/instrument-sans/latin-400.css";
 import "@fontsource/instrument-sans/latin-500.css";
-import "@google/model-viewer";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import WebGLFluid from "webgl-fluid";
 import "./styles.css";
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-const viewer = document.querySelector("#vessel");
+const canvas = document.querySelector("#sillage");
 const status = document.querySelector("#status");
 const fallback = document.querySelector("#fallback");
+const diffuseBtn = document.querySelector("#diffuse");
 
 function showFallback() {
-  viewer.hidden = true;
+  canvas.hidden = true;
   fallback.hidden = false;
   status.hidden = true;
+  diffuseBtn.disabled = true;
 }
 
-viewer.addEventListener("error", (event) => {
-  if (!event.detail || event.detail.type === "loadfailure") showFallback();
-});
-viewer.addEventListener("load", () => {
-  status.hidden = true;
-});
-
-const orbits = ["22deg 68deg auto", "90deg 72deg auto", "160deg 74deg auto"];
-let orbitIndex = 0;
-
-function setOrbit(value) {
-  viewer.cameraOrbit = value;
-  if (reduce.matches) viewer.jumpCameraToGoal();
+function canWebGL() {
+  try {
+    const probe = document.createElement("canvas");
+    return !!(probe.getContext("webgl2") || probe.getContext("webgl"));
+  } catch {
+    return false;
+  }
 }
 
-document.querySelector("#turn").addEventListener("click", () => {
-  viewer.autoRotate = false;
-  orbitIndex = (orbitIndex + 1) % orbits.length;
-  setOrbit(orbits[orbitIndex]);
-});
+function goldSplat() {
+  // Dye values used directly by webgl-fluid (same scale as its HSV→RGB * 0.15 path).
+  return { r: 0.22, g: 0.14, b: 0.05 };
+}
 
-document.querySelector("#front").addEventListener("click", () => {
-  orbitIndex = 0;
-  setOrbit(orbits[0]);
-  if (!reduce.matches) viewer.autoRotate = true;
-});
+function fireMouse(type, offsetX, offsetY, target = canvas) {
+  const ev = new MouseEvent(type, { bubbles: true, cancelable: true });
+  Object.defineProperty(ev, "offsetX", { get: () => offsetX });
+  Object.defineProperty(ev, "offsetY", { get: () => offsetY });
+  target.dispatchEvent(ev);
+}
+
+function pulseDiffuse() {
+  if (canvas.hidden) return;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const points = [0.22, 0.38, 0.55, 0.72].map((t, i) => ({
+    x: w * t,
+    y: h * 0.48 + (i % 2 ? 14 : -12),
+  }));
+  fireMouse("mousedown", points[0].x, points[0].y);
+  points.forEach((p, i) => {
+    window.setTimeout(() => {
+      fireMouse("mousemove", p.x, p.y);
+      if (i === points.length - 1) fireMouse("mouseup", p.x, p.y, window);
+    }, 40 + i * 50);
+  });
+}
+
+if (!canWebGL()) {
+  showFallback();
+} else {
+  try {
+    WebGLFluid(canvas, {
+      TRIGGER: "hover",
+      IMMEDIATE: !reduce.matches,
+      AUTO: !reduce.matches,
+      INTERVAL: 4200,
+      SIM_RESOLUTION: 128,
+      DYE_RESOLUTION: reduce.matches ? 256 : 512,
+      DENSITY_DISSIPATION: 0.55,
+      VELOCITY_DISSIPATION: 0.18,
+      PRESSURE: 0.8,
+      CURL: 28,
+      SPLAT_RADIUS: 0.42,
+      SPLAT_FORCE: 7000,
+      SPLAT_COUNT: 10,
+      SPLAT_COLOR: goldSplat(),
+      SHADING: true,
+      COLORFUL: false,
+      PAUSED: reduce.matches,
+      BACK_COLOR: { r: 12, g: 11, b: 9 },
+      TRANSPARENT: false,
+      BLOOM: !reduce.matches,
+      BLOOM_INTENSITY: 0.9,
+      BLOOM_THRESHOLD: 0.45,
+      SUNRAYS: false,
+    });
+    status.hidden = true;
+    if (!reduce.matches) window.setTimeout(pulseDiffuse, 700);
+  } catch {
+    showFallback();
+  }
+}
+
+diffuseBtn.addEventListener("click", pulseDiffuse);
 
 if (!reduce.matches) {
-  viewer.autoRotate = true;
-  viewer.rotationPerSecond = "6deg";
   new Lenis({ autoRaf: true, anchors: true });
 }
 
 const links = [...document.querySelectorAll("[data-chapter]")];
+const orbit = document.querySelector(".orbit");
 const spy = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -69,3 +119,13 @@ links.forEach((link) => {
   const section = document.querySelector(link.getAttribute("href"));
   if (section) spy.observe(section);
 });
+
+const stage = document.querySelector(".stage");
+if (stage && orbit) {
+  new IntersectionObserver(
+    ([entry]) => {
+      orbit.hidden = !entry.isIntersecting;
+    },
+    { threshold: 0.15 },
+  ).observe(stage);
+}

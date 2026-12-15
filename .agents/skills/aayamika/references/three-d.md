@@ -45,9 +45,11 @@ Phase 1 (Atelier Lane, 2026-12-08): vanilla three.js shipped the same three opti
 | React **already** in the project and the scene graph maps to React state | Three.js + R3F; Drei only for helpers you will use | Migrate a vanilla app to React to get R3F |
 | A WebGL engine is already installed | Use it | A second WebGL runtime |
 | User-authored Spline export | That export + current terms; label proprietary | Invent a scene URL |
-| Registry + live search miss, wrong object, stock-demo look, or made-to-order SKU | **Revise the design plan** to a role/object that has a reusable resource | Procedural boxes/extrude/lathe; new custom shaders; invent a license; force wrong-object GLB |
+| Registry + live search miss, wrong object, stock-demo look, or made-to-order SKU | **Revise the design plan** to a role/experience that has a reusable resource **in the same business domain** | Procedural boxes/extrude/lathe; new custom shaders; invent a license; force wrong-object or wrong-domain GLB (perfume ≠ wine) |
 
-**Forbidden:** newly generated 3D components, procedural product meshes, from-scratch models, custom shader programs, or complex VFX authored for the brief. Customize existing resources only (materials, colors, scale, lighting, anim params, position, integration).
+**Forbidden:** newly generated 3D components, procedural product meshes, from-scratch models, custom shader programs, or complex VFX authored for the brief. Customize existing resources only (materials, colors, scale, lighting, anim params, position, integration). Audit provenance of the actual asset — keyword match alone is not acceptance.
+
+**Domain lock:** missing the exact product mesh is not permission to ship a different product category. Prefer an existing scroll-driven, atmospheric, material, or interactive experience that still supports the brief domain.
 
 One renderer. Keep document content outside the canvas.
 

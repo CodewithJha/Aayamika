@@ -6,13 +6,13 @@ Approved 2026-12-15. Exactly **three** immersive sites. Zero newly authored 3D c
 
 | # | Path | Brief | Port | Preview |
 |---|---|---|---|---|
-| 01 | `showcases/01-atelier-nocturne/` | Luxury fragrance maison — glass bottle set | 5173 | http://127.0.0.1:5173/ |
+| 01 | `showcases/01-atelier-nocturne/` | Luxury fragrance maison — interactive sillage | 5173 | http://127.0.0.1:5173/ |
 | 02 | `showcases/02-aether-transit/` | Space exploration — cinematic narrative | 5174 | http://localhost:5174/ |
 | 03 | `showcases/03-signal-form/` | Experimental studio — interactive dish | 5175 | http://127.0.0.1:5175/ |
 
 ## Plan revisions (resource-first)
 
-- **01:** No perfume-bottle SKU → Poly Haven `wine_bottles_01` (CC0) as maison glass set + `<model-viewer>` + Lenis.
+- **01:** No perfume-bottle SKU without domain/license risk → `webgl-fluid` (PavelDoGreat MIT) as fragrance sillage + Lenis. Wine bottles rejected as domain swap.
 - **02:** No planet/rocket SKU → lunar sample + archival spacecraft instrument (Poly Haven CC0) + `three-nebula` + Lenis.
 - **03:** No custom shaders / procedural mesh → Khronos Iridescent Dish GLB + library `postprocessing` bloom/chroma + Lenis.
 
