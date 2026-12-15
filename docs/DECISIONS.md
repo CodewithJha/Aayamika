@@ -208,6 +208,18 @@ Reason: the product must prove better rendered websites before optimizing suppor
 
 Consequences: initial collection is roughly 15–30 reviewed entries; infrastructure is added only after measured friction.
 
+## ADR-017 — Resource-first 3D (no generative 3D components)
+
+Status: **Confirmed** (direction correction, 2026-12-15 branch `feat/resource-first-library`)
+
+Decision: Aayamika is a resource-first skill for exceptional creative/immersive **3D websites**, not a 3D component generator. Agents **discover → fetch → customize → integrate** existing resources. **Acceptance for newly generated 3D components = ZERO.** Procedural meshes, from-scratch models, custom shaders, and complex authored VFX are **forbidden**; on miss, **revise the design plan**.
+
+Alternatives: keep procedural fallback (Phase-1/r2 path); ship a component factory; require Firecrawl/Exa at runtime.
+
+Reason: r2 showed SKU briefs falling through to procedural meshes; the product vision is reuse + craft customization, not mesh invention. Runtime must stay portable — local JSONL metadata + deterministic filters; Firecrawl/Exa are build/maintain tools only.
+
+Consequences: skill refs and registries on this branch supersede procedural-fallback wording for new work; frozen master benchmarks remain historical. Showcase validation (2–3 sites) is **spec-only until approved**. Eval scores stay pending — do not invent effectiveness claims.
+
 ## Decision approval queue
 
 1. **Open Question:** Approve ADR-013 license.

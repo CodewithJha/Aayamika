@@ -1,6 +1,6 @@
 ---
 name: aayamika
-description: Design, build, and browser-verify distinctive websites with purposeful real 3D when the brief needs it. Use for greenfield website creation, redesign, visual identity, functional 3D web experiences, or iterative visual QA. Research creative references first, then Design DNA (not templates), then implementation resources. Do not use for backend-only work, template lookup alone, or a single routine CSS fix.
+description: Design, build, and browser-verify exceptional creative/immersive 3D websites by discovering, customizing, and integrating existing resources (not inventing 3D). Also covers redesign, visual identity, and iterative visual QA when 3D or distinctive craft is in scope. Research creative references first, then Design DNA, then resource-first implementation. Do not use for backend-only work, template lookup alone, ordinary brochure sites without craft intent, or a single routine CSS fix.
 compatibility: No Node.js required. Browser QA uses the host browser or user-supplied evidence.
 ---
 
@@ -8,11 +8,22 @@ compatibility: No Node.js required. Browser QA uses the host browser or user-sup
 
 Portable Agent Skill. The host agent is the orchestrator. No Aayamika process, MCP, database, ranking engine, or Node runtime is required. Load this file, choose a mode, then load **one** engine reference for the active phase. Do not preload other references, project `docs/`, or entire registries.
 
+## Product direction (resource-first)
+
+Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/immersive **3D websites**. It is **not** a 3D component generator.
+
+- **Discover → fetch → customize** (colors, materials, type, scale, lighting, anim params, position, integration) → **integrate** existing resources.
+- **Acceptance for newly generated 3D components = ZERO.** Do not author new 3D components, procedural meshes, custom models, custom shaders, or complex 3D effects from scratch.
+- If no suitable resource exists: **change the design plan** and pick an available alternative. **No silent procedural fallback.**
+- Ordinary non-3D brochure sites are not the primary focus; still follow DNA + QA when asked.
+
+Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. They are **not** mandatory runtime deps for every user run. Prefer local `registries/` metadata + deterministic filters.
+
 ## Boundaries
 
-**Use** for website creation, redesign, visual identity, meaningful 3D on the web, or iterative visual QA of a site.
+**Use** for creative/immersive 3D websites, purposeful 3D enhancement, redesign with craft intent, visual identity, or iterative visual QA of a site.
 
-**Do not use** for backend-only work, “find me a template,” or a single routine CSS fix.
+**Do not use** for backend-only work, “find me a template,” ordinary sites with no craft/3D intent, or a single routine CSS fix.
 
 Design DNA is project-specific. Do not apply a theme kit or clone a reference layout.
 
