@@ -12,9 +12,9 @@ Study-only design references are **separate** from reusable sources and do **not
 
 | File | Meaning |
 |---|---|
-| `verified-reusable.jsonl` | License-evidence fetched; suitable as an implementation source (repo, collection, kit, engine, asset library). One **source** per line — not every page/SKU inside it. |
+| `verified-reusable.jsonl` | **367** | SPDX/license evidence fetched (GitHub license API/files + curated site pages; UI/WebGL agent batch merged) |
 | `study-only.jsonl` | Inspiration / composition references. Proprietary OK. Never install as product DNA. |
-| `pending.jsonl` | Discovered candidates; license or fit not yet verified. |
+| `pending.jsonl` | **738** | Discovered; license/fit not fully body-verified |
 | `rejected.jsonl` | Explicitly rejected (license, ToS, duplicate, not reusable, dead). |
 | `components.jsonl` | Optional individual reusable components when indexed separately from a parent source. |
 
@@ -41,9 +41,9 @@ Requirements → category/compat filter on local JSONL → shortlist → inspect
 
 | File | Count | Notes |
 |---|---:|---|
-| `verified-reusable.jsonl` | **256** | SPDX/license evidence fetched (mostly GitHub license API + Poly Haven / ambientCG / GSAP pages) |
-| `pending.jsonl` | **750** | Discovered; license/fit not fully body-verified |
-| **Reusable sources (verified+pending)** | **1006** | Target ≈1000 unique useful sources — **not** all verified |
+| `verified-reusable.jsonl` | **367** | SPDX/license evidence fetched (GitHub license API/files + curated site pages; UI/WebGL agent batch merged) |
+| `pending.jsonl` | **738** | Discovered; license/fit not fully body-verified |
+| **Reusable sources (verified+pending)** | **1105** | Target ≈1000 unique useful sources — exceeded; still not all verified |
 | `study-only.jsonl` | 26 | Inspiration; excluded from reusable total |
 | `rejected.jsonl` | 18 | Weak signal / low-stars+unknown |
 | `components.jsonl` | 6 | Individual reusable components (seed; grow later) |
