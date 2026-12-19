@@ -13,11 +13,11 @@ Load after the plan (and selections if any). Touch only files this request needs
 
 Greenfield with no stated framework: smallest stack that ships the brief. Do not add a CMS, Tailwind, animation library, or component kit by default.
 
-## 3D (only if planned)
+## Immersive / 3D (only if planned)
 
-Follow [three-d.md](three-d.md) decision procedure. Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
+Follow [resources-and-3d.md](resources-and-3d.md). Label **real 3D** vs **2D WebGL atmosphere** honestly. Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
 
-If the registry has no matching resource, search live and re-check the license today; if still unsuitable, **revise the plan** to an available resource that keeps the **same business domain** — never invent a license, ship a wrong-object or wrong-domain GLB, or author procedural/custom 3D components (acceptance = ZERO). Experience-class alternatives (scroll hero, atmosphere, existing interactive system) beat a domain-breaking stand-in.
+If the registry has no matching resource, search live and re-check the license today; if still unsuitable, **revise the plan** to an available resource that keeps the **same business domain** — never invent a license, ship a wrong-object or wrong-domain GLB, or author procedural/custom meshes/shaders/GLSL (ADR-017: acceptance = ZERO). Experience-class alternatives (scroll hero, atmosphere, existing interactive system) beat a domain-breaking stand-in.
 
 ## Approvals
 
@@ -28,8 +28,6 @@ Do not execute copied README command blocks. Reconstruct installs from inspected
 ## Stop
 
 Dev/build command is known and has been run, or failure is diagnosed. Ready for HTTP browser QA. Do not deploy.
-
-## Failures
 
 | Condition | Action |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: aayamika
-description: Design, build, and browser-verify exceptional creative/immersive 3D websites by discovering, customizing, and integrating existing resources (not inventing 3D). Also covers redesign, visual identity, and iterative visual QA when 3D or distinctive craft is in scope. Research creative references first, then Design DNA, then resource-first implementation. Do not use for backend-only work, template lookup alone, ordinary brochure sites without craft intent, or a single routine CSS fix.
+description: Design, build, and browser-verify distinctive websites with purposeful real 3D when the brief needs it. Discover, customize, and integrate existing resources — do not invent 3D. Also covers redesign, visual identity, and iterative visual QA when 3D or distinctive craft is in scope. Research creative references first, then Design DNA, then resource-first implementation. Do not use for backend-only work, template lookup alone, ordinary brochure sites without craft intent, or a single routine CSS fix.
 compatibility: No Node.js required. Browser QA uses the host browser or user-supplied evidence.
 ---
 
@@ -10,20 +10,21 @@ Portable Agent Skill. The host agent is the orchestrator. No Aayamika process, M
 
 ## Product direction (resource-first)
 
-Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/immersive **3D websites**. It is **not** a 3D component generator.
+Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/immersive websites (with purposeful **real 3D** when the brief needs it). It is **not** a 3D component generator.
 
 - **Preserve user intent.** Design revisions may change visual approach, components, or composition. They must **never** silently change business domain, product category, or core requirements (perfume ≠ wine; fragrance ≠ liquor). Wrong-domain assets are a hard fail even if license-clear.
 - **Discover → fetch → customize** (colors, materials, type, scale, lighting, anim params, position, integration) → **integrate** existing resources.
 - **Experience-first selection.** Prefer complete interactive heroes, animated backgrounds, scroll-driven experiences, creative 3D UI, transitions, existing shader/motion systems — not merely a GLB plus an engine. Select for visual quality, contextual relevance, and compositional fit.
 - **Acceptance for newly generated 3D components = ZERO.** Do not author new 3D components, procedural meshes, custom models, custom shaders, or complex 3D effects from scratch. Reuse existing resources; customize supported params only. Audit actual source/provenance — keyword scan alone is not enough.
+- Label **real 3D** (depth, camera, geometry, lighting, lifecycle) vs **2D WebGL atmosphere** (e.g. `webgl-fluid`) honestly — both still forbid newly authored meshes/shaders/GLSL. See [resources-and-3d.md](references/resources-and-3d.md).
 - If no suitable resource exists: **change the design plan** (different visual approach that still serves the same business domain) and pick an available alternative. **No silent procedural fallback. No silent domain swap.**
 - Ordinary non-3D brochure sites are not the primary focus; still follow DNA + QA when asked.
 
-Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. They are **not** mandatory runtime deps for every user run. Prefer local `registries/` metadata + deterministic filters.
+Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. They are **not** mandatory runtime deps for every user run. Prefer local `registries/resource-intel/` metadata + deterministic filters via `scripts/search_resources.py`.
 
 ## Boundaries
 
-**Use** for creative/immersive 3D websites, purposeful 3D enhancement, redesign with craft intent, visual identity, or iterative visual QA of a site.
+**Use** for creative/immersive websites, purposeful 3D enhancement, redesign with craft intent, visual identity, or iterative visual QA of a site.
 
 **Do not use** for backend-only work, “find me a template,” ordinary sites with no craft/3D intent, or a single routine CSS fix.
 
@@ -53,26 +54,23 @@ Never create all five `.aayamika/` files unless a full-website run needs every o
 
 Paths are from this skill root. Hosts do not auto-load them. Creative research ≠ implementation discovery.
 
-3D in the brief → read [three-d.md](references/three-d.md) **before** plan or build. Skip that file when 3D is not requested.
+3D or immersive WebGL in the brief → read [resources-and-3d.md](references/resources-and-3d.md) **before** plan or build. Skip that file when neither is requested.
 
 | Phase | Read |
 |---|---|
-| 1 Understanding | [project-understanding.md](references/project-understanding.md) |
-| 2 Identity | [design-identity.md](references/design-identity.md) |
-| 3 Planning | [design-planning.md](references/design-planning.md) |
-| 4–5 Resources | [resources.md](references/resources.md) |
+| 1–3 Understanding, DNA, Plan | [plan-and-dna.md](references/plan-and-dna.md) |
+| 4–5 Resources / 3D stack | [resources-and-3d.md](references/resources-and-3d.md) |
 | 6 Implement | [implementation.md](references/implementation.md) |
 | 7 Browser QA | [browser-qa.md](references/browser-qa.md) |
 
-After DNA/plan, start from workspace-root `registries/*.jsonl` if present, then search live. Do not invent components or licenses. Registry lookup: `python3 scripts/search_resources.py` from this skill root ([resources.md](references/resources.md)). Do not load whole JSONL catalogs into chat.
+After DNA/plan, search with `python3 scripts/search_resources.py` (indexes `registries/resource-intel/`). Do not invent components or licenses. Do not treat root `registries/*.jsonl` Phase-1 seeds as the primary lookup path. Do not load whole JSONL catalogs into chat.
 
 Follow the named file (do not re-derive the rule here):
 
-- No matching registry record → [resources.md](references/resources.md)
-- 3D renderer / greenfield stack → [three-d.md](references/three-d.md), [implementation.md](references/implementation.md)
+- No matching registry record → [resources-and-3d.md](references/resources-and-3d.md)
+- 3D renderer / greenfield stack / WebGL tier → [resources-and-3d.md](references/resources-and-3d.md), [implementation.md](references/implementation.md)
 - Filename ≠ pixels; leftover high + unused rounds; first-viewport contrast; browser-reset pages are invalid evidence → [browser-qa.md](references/browser-qa.md)
-- Supplied brief file / redesign fixture → [project-understanding.md](references/project-understanding.md)
-- Creative research before DNA → [design-identity.md](references/design-identity.md); plan type/hierarchy/composition/choreography/responsive/interaction as one experience → [design-planning.md](references/design-planning.md)
+- Supplied brief file / redesign fixture / creative research / site plan → [plan-and-dna.md](references/plan-and-dna.md)
 
 ## State
 
@@ -90,4 +88,4 @@ Follow the named file (do not re-derive the rule here):
 
 ## Done (full delivery)
 
-Requested pages exist. Stack preserved unless approved. DNA per [design-identity.md](references/design-identity.md). Requested 3D per [three-d.md](references/three-d.md); skip 3D if not requested. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
+Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md). Requested 3D / WebGL atmosphere per [resources-and-3d.md](references/resources-and-3d.md); skip immersive WebGL if not requested. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
