@@ -12,6 +12,8 @@ Tool order: host browser → existing project Playwright/other suite → user-gu
 
 **Serialize QA.** One browser lock, one `viewId`, one site at a time. `browser_tabs` list first. Parallel MCP sessions share the same Electron tab set and will contaminate each other’s captures (Phase 1: accidental lock of the other port). Unlock when finished.
 
+**Mechanical capture guard (required before claiming QA pass):** after screenshots and a per-capture JSON manifest exist, run `python3 scripts/verify_qa.py <manifest-or-qa-dir>` from this skill root. It fails blank/solid PNGs, cross-site duplicate hashes, `data:` / reset-tab / Vite error bodies, wrong ports, empty titles, zero-area canvases, and non-empty `consoleErrors`. Use `--self-check` to confirm the script itself. A green build plus unchecked PNGs is still not a pass.
+
 ## Six separate capabilities
 
 Do not collapse these into one “QA passed”:

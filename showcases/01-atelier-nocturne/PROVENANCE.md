@@ -31,4 +31,4 @@ Hero approach revised to an **existing interactive fluid experience** as sillage
 
 ## Not used
 
-React, R3F, model-viewer (this revision), Artist Workshop HDRI (no mesh to light), wine bottle assets remaining under `public/models/` (orphaned, not loaded).
+React, R3F, model-viewer (this revision). Artist Workshop HDRI and Poly Haven `wine_bottles_01` were previously left orphaned under `public/` and have been removed — neither was loaded by the site.

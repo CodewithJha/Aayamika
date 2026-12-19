@@ -52,10 +52,11 @@ function mistSprite() {
   map.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.SpriteMaterial({
     map,
-    color: 0xc5eef2,
+    color: 0xa8dce2,
     transparent: true,
     depthWrite: false,
     blending: THREE.NormalBlending,
+    opacity: 0.85,
   });
   return new THREE.Sprite(material);
 }
@@ -77,15 +78,16 @@ function measure() {
 function keys() {
   if (narrow) {
     return [
-      { pos: [0, 0.15, 7.2], look: [0, 0.02, 0] },
-      { pos: [0, 0.12, 2.65], look: [0, 0, 0] },
-      { pos: [0.08, 0.22, 2.15], look: [0, 0.04, 0] },
+      { pos: [0.05, 0.22, 3.5], look: [0, 0.02, 0] },
+      { pos: [0, 0.12, 2.55], look: [0, 0, 0] },
+      { pos: [0.08, 0.22, 2.1], look: [0, 0.04, 0] },
     ];
   }
+  // Beat 0 frames the lunar sample as a crisp hero subject (not distant fog).
   return [
-    { pos: [0.2, 0.12, 7.1], look: [-0.7, 0, 0] },
-    { pos: [-0.15, 0.16, 2.55], look: [-0.45, 0.02, 0] },
-    { pos: [-0.28, 0.24, 2.65], look: [-0.22, 0.04, 0] },
+    { pos: [0.55, 0.28, 3.35], look: [-0.35, 0.02, 0] },
+    { pos: [-0.12, 0.18, 2.45], look: [-0.4, 0.02, 0] },
+    { pos: [-0.28, 0.24, 2.55], look: [-0.2, 0.04, 0] },
   ];
 }
 
@@ -122,27 +124,27 @@ async function boot() {
     return;
   }
 
-  renderer.setClearColor(0x07080a, 1);
+  renderer.setClearColor(0x060708, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.18;
   document.body.classList.add('bay-on');
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x07080a);
+  scene.background = new THREE.Color(0x060708);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.38;
+  scene.environmentIntensity = 0.52;
   pmrem.dispose();
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.08, 60);
-  scene.add(new THREE.HemisphereLight(0x1c3336, 0x07080a, 0.5));
-  const key = new THREE.DirectionalLight(0xd7f4f5, 3.1);
-  key.position.set(2.6, 4.8, 3.4);
-  const fill = new THREE.DirectionalLight(0x8d6248, 0.55);
-  fill.position.set(-3.4, 1.1, 2.2);
-  const rim = new THREE.DirectionalLight(0x9fd4d8, 1.45);
-  rim.position.set(-2.2, 2.4, -3.6);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.08, 60);
+  scene.add(new THREE.HemisphereLight(0x243a3e, 0x060708, 0.62));
+  const key = new THREE.DirectionalLight(0xe8f7f8, 3.8);
+  key.position.set(2.4, 4.2, 3.8);
+  const fill = new THREE.DirectionalLight(0xa06848, 0.72);
+  fill.position.set(-3.2, 1.4, 2.6);
+  const rim = new THREE.DirectionalLight(0xb4e0e4, 1.85);
+  rim.position.set(-2.0, 2.6, -3.2);
   const ember = new THREE.PointLight(0xc4623a, 0, 3.2);
   ember.position.set(0.15, 0.22, 0.85);
   scene.add(key, fill, rim, ember);
@@ -160,7 +162,7 @@ async function boot() {
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
       const max = Math.max(size.x, size.y, size.z) || 1;
-      const s = 1.42 / max;
+      const s = 1.55 / max;
       root.scale.setScalar(s);
       root.position.copy(center).multiplyScalar(-s);
       pivot.add(root);
@@ -176,19 +178,19 @@ async function boot() {
 
   const emitter = new Emitter();
   emitter
-    .setRate(new Rate(new Span(narrow ? 4 : 7, narrow ? 6 : 11), new Span(0.1, 0.16)))
+    .setRate(new Rate(new Span(narrow ? 2 : 4, narrow ? 4 : 7), new Span(0.14, 0.22)))
     .setInitializers([
-      new Position(new SphereZone(1.1, 0.05, 1.6, narrow ? 2.6 : 4.2)),
+      new Position(new SphereZone(0.35, 0.08, 0.9, narrow ? 1.6 : 2.4)),
       new Mass(1),
-      new Radius(0.9, 2.2),
-      new Life(5, 8),
+      new Radius(0.35, 0.95),
+      new Life(3.5, 5.5),
       new Body(mistSprite()),
     ])
     .setBehaviours([
-      new Alpha(0.02, 0.28),
-      new Scale(1.05, 0.9),
-      new Color('#1c454c', '#9fd4d8'),
-      new RandomDrift(0.06, 0.03, 0.05, 0.45),
+      new Alpha(0.04, 0.16),
+      new Scale(0.75, 0.55),
+      new Color('#163840', '#7eb8be'),
+      new RandomDrift(0.04, 0.02, 0.035, 0.35),
     ])
     .emit();
 
@@ -197,7 +199,7 @@ async function boot() {
   system.addRenderer(sprites).addEmitter(emitter).emit({});
   const openOnCloud = !location.hash || location.hash === '#deep-field';
   if (openOnCloud) {
-    for (let i = 0; i < 48; i++) system.update(0.0167);
+    for (let i = 0; i < 28; i++) system.update(0.0167);
   }
   if (reduce || !openOnCloud) emitter.stopEmit();
 
@@ -217,16 +219,18 @@ async function boot() {
 
   function park(pivot, beat) {
     const d = shown - beat;
-    pivot.visible = Math.abs(d) < 0.92;
-    pivot.position.x = (narrow ? 0 : 0.12) + d * (narrow ? -1.6 : -2.15);
-    pivot.rotation.y = 0.45 - d * 0.4;
+    // Rock (beat 0) stays visible in the first viewport; instrument (beat 2) later.
+    pivot.visible = Math.abs(d) < 1.15;
+    pivot.position.x = (narrow ? 0 : -0.35) + d * (narrow ? -1.35 : -1.75);
+    pivot.position.y = beat === 0 ? 0.02 : 0;
+    pivot.rotation.y = 0.55 - d * 0.35;
   }
 
   function apply() {
     const frame = sampleKeys(shown);
     camera.position.set(frame.pos[0], frame.pos[1], frame.pos[2]);
     camera.lookAt(frame.look[0], frame.look[1], frame.look[2]);
-    park(rock, 1);
+    park(rock, 0);
     park(instrument, 2);
     ember.intensity = Math.max(0, Math.min(1, (shown - 1.4) / 0.35)) * 7;
     const current = Math.round(shown);

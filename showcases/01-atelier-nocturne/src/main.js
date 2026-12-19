@@ -31,7 +31,8 @@ function canWebGL() {
 
 function goldSplat() {
   // Dye values used directly by webgl-fluid (same scale as its HSV→RGB * 0.15 path).
-  return { r: 0.22, g: 0.14, b: 0.05 };
+  // Warm luminous gold/amber — readable against ink BACK_COLOR.
+  return { r: 0.38, g: 0.22, b: 0.06 };
 }
 
 function fireMouse(type, offsetX, offsetY, target = canvas) {
@@ -66,29 +67,30 @@ if (!canWebGL()) {
       TRIGGER: "hover",
       IMMEDIATE: !reduce.matches,
       AUTO: !reduce.matches,
-      INTERVAL: 4200,
+      INTERVAL: 3800,
       SIM_RESOLUTION: 128,
-      DYE_RESOLUTION: reduce.matches ? 256 : 512,
-      DENSITY_DISSIPATION: 0.55,
-      VELOCITY_DISSIPATION: 0.18,
-      PRESSURE: 0.8,
-      CURL: 28,
-      SPLAT_RADIUS: 0.42,
-      SPLAT_FORCE: 7000,
-      SPLAT_COUNT: 10,
+      DYE_RESOLUTION: reduce.matches ? 256 : 768,
+      DENSITY_DISSIPATION: 0.42,
+      VELOCITY_DISSIPATION: 0.14,
+      PRESSURE: 0.85,
+      CURL: 32,
+      SPLAT_RADIUS: 0.55,
+      SPLAT_FORCE: 9200,
+      SPLAT_COUNT: 14,
       SPLAT_COLOR: goldSplat(),
       SHADING: true,
       COLORFUL: false,
       PAUSED: reduce.matches,
-      BACK_COLOR: { r: 12, g: 11, b: 9 },
+      BACK_COLOR: { r: 10, g: 9, b: 8 },
       TRANSPARENT: false,
       BLOOM: !reduce.matches,
-      BLOOM_INTENSITY: 0.9,
-      BLOOM_THRESHOLD: 0.45,
+      BLOOM_INTENSITY: 1.35,
+      BLOOM_THRESHOLD: 0.32,
       SUNRAYS: false,
     });
     status.hidden = true;
-    if (!reduce.matches) window.setTimeout(pulseDiffuse, 700);
+    // Opening splat so first paint shows legible gold sillage, not empty ink.
+    if (!reduce.matches) window.setTimeout(pulseDiffuse, 280);
   } catch {
     showFallback();
   }
