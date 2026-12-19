@@ -32,7 +32,7 @@ In-repo use: point the agent at `.agents/skills/aayamika/SKILL.md`. Load **one**
 
 ### Search local registries
 
-From the skill root (stdlib only; cwd-independent registry resolution via `$AAYAMIKA_REGISTRY` or walk-up to `registries/resource-intel`):
+From the skill root (stdlib only; cwd-independent). Resolution order: `$AAYAMIKA_REGISTRY` → walk-up `registries/resource-intel` → skill-local `data/` (standalone copies).
 
 ```bash
 cd .agents/skills/aayamika
@@ -45,15 +45,28 @@ python3 scripts/search_resources.py --category scroll-3d --framework r3f --licen
 
 # particles (do not AND unrelated roles)
 python3 scripts/search_resources.py --category particles --keyword particle --framework three --limit 8 --kind sources
+
+python3 scripts/search_resources.py --self-check
 ```
 
 Stdout is a compact JSON array: `id`, `name`, `canonicalUrl`, `license`, `categories`, `frameworks`, `verificationStatus` (plus `parentSourceId` on components). `verificationStatus: pending` is not install-safe. Never load whole JSONL catalogs into chat.
 
 ### Browser QA
 
-QA is protocol-driven (`references/browser-qa.md`), not a separate scoring service. The agent captures headed desktop and mobile evidence, judges pixels against DNA/plan/domain, and records each gate as `pass`, `fail`, or `blocked`. Host limits (e.g. canvas drag refused, empty CWV APIs) stay `blocked` — do not invent numbers.
+QA is protocol-driven ([`references/browser-qa.md`](.agents/skills/aayamika/references/browser-qa.md)), not a separate scoring service. The agent captures headed desktop and mobile evidence, judges pixels against DNA/plan/domain, and records each gate as `pass`, `fail`, or `blocked`. Host limits (e.g. canvas drag refused, empty CWV APIs) stay `blocked` — do not invent numbers.
 
-There is no `scripts/verify_qa.py` in this tree. Showcase evidence lives under `showcases/_qa/`.
+Deterministic capture guardrail (stdlib only):
+
+```bash
+# synthetic fixtures for every pass/fail gate
+python3 .agents/skills/aayamika/scripts/verify_qa.py --self-check
+
+# validate a manifest JSON (array or {captures:[...]}) or a directory of PNGs
+python3 .agents/skills/aayamika/scripts/verify_qa.py showcases/_qa/manifest.json
+python3 .agents/skills/aayamika/scripts/verify_qa.py showcases/_qa/
+```
+
+Exit `0` on pass, `1` on fail. Showcase evidence lives under `showcases/_qa/`.
 
 ## Repository layout
 
@@ -61,7 +74,8 @@ There is no `scripts/verify_qa.py` in this tree. Showcase evidence lives under `
 |---|---|
 | `.agents/skills/aayamika/SKILL.md` | Skill entry — modes, routing, safety |
 | `.agents/skills/aayamika/references/` | Phase engines (understanding → QA) |
-| `.agents/skills/aayamika/scripts/` | Local helpers (`search_resources.py`) |
+| `.agents/skills/aayamika/scripts/` | Local helpers (`search_resources.py`, `verify_qa.py`) |
+| `.agents/skills/aayamika/data/` | Slim vendored catalog for standalone skill copies |
 | `registries/` | Local JSONL resource indexes (+ `resource-intel/`) |
 | `showcases/` | Three resource-first immersive validation sites |
 | `docs/` | Specs, ADRs, architecture, workflow |

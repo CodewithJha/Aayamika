@@ -2,9 +2,9 @@
 """Shortlist resource-intel JSONL. Stdlib only.
 
 Lightweight deterministic relevance order (not first-N file order).
-Resolves registry via $AAYAMIKA_REGISTRY, then walk-up from this file for
-registries/resource-intel (skill-vendored copy counts). Ignores process cwd.
-Prints a compact JSON array.
+Resolves registry via $AAYAMIKA_REGISTRY, then walk-up for
+registries/resource-intel, then skill-local data/ (standalone portability).
+Ignores process cwd. Prints a compact JSON array.
 """
 
 import argparse
@@ -56,6 +56,7 @@ def is_registry(path: Path) -> bool:
 
 def find_registry() -> Path:
     script = Path(__file__).resolve()
+    skill_root = script.parents[1]
     env = os.environ.get("AAYAMIKA_REGISTRY", "").strip()
     if env:
         cand = Path(env).expanduser().resolve()
@@ -65,15 +66,21 @@ def find_registry() -> Path:
             f"AAYAMIKA_REGISTRY={env} is not a resource-intel directory "
             f"(need one of: {', '.join(KNOWN)}).\n{FALLBACK}"
         )
+    # Prefer full repo registries/resource-intel when present (walk-up).
     for parent in script.parents:
         cand = parent / "registries" / "resource-intel"
         if is_registry(cand):
             return cand
+    # Standalone skill copy: lean Tier 1+2 catalog under data/.
+    data = skill_root / "data"
+    if is_registry(data):
+        return data
     die(
         "resource-intel registry not found. Walked up from "
-        f"{script} for registries/resource-intel. AAYAMIKA_REGISTRY is unset.\n"
-        "A portable install can place registries/resource-intel inside the skill directory, "
-        f"or set AAYAMIKA_REGISTRY.\n{FALLBACK}"
+        f"{script} for registries/resource-intel, then checked {data}. "
+        "AAYAMIKA_REGISTRY is unset.\n"
+        "In-repo: keep registries/resource-intel. Standalone: ship data/ next to "
+        f"scripts/, or set AAYAMIKA_REGISTRY.\n{FALLBACK}"
     )
 
 
@@ -288,8 +295,13 @@ def emit(hits: list) -> str:
 
 def self_check() -> int:
     reg = find_registry()
+    has_pending = (reg / "pending.jsonl").is_file()
+    has_study = (reg / "study-only.jsonl").is_file()
+    has_components = (reg / "components.jsonl").is_file()
+    # Slim standalone data/ ships verified-reusable only (no copyleft rows).
+    has_full = has_pending and has_study and has_components
     base = {"status": "verified", "allow_copyleft": False, "include_study": False}
-    queries = (
+    queries = [
         (
             "r3f-scroll-mit",
             {**base, "category": "scroll-3d", "framework": "r3f", "license": "MIT", "kind": "both"},
@@ -304,11 +316,16 @@ def self_check() -> int:
                 "kind": "sources",
             },
         ),
-        (
-            "scroll-hero-role",
-            {**base, "role": "scroll-hero", "kind": "both", "status": "all"},
-        ),
-    )
+    ]
+    if has_components:
+        queries.append(
+            (
+                "scroll-hero-role",
+                {**base, "role": "scroll-hero", "kind": "both", "status": "all"},
+            )
+        )
+    else:
+        print("skip: scroll-hero-role (no components.jsonl)")
     print(f"registry={reg}")
     for label, filt in queries:
         kind = filt.get("kind", "both")
@@ -329,45 +346,63 @@ def self_check() -> int:
                 assert hit.get("verificationStatus") == "verified"
         assert hits, label
 
-    # --status verified excludes pending
-    pending_only, _, _ = search(
-        reg, "both", {**base, "status": "pending", "keyword": "three"}, 8
-    )
-    assert pending_only and all(h.get("verificationStatus") == "pending" for h in pending_only)
     verified_only, _, _ = search(
         reg, "both", {**base, "status": "verified", "keyword": "three"}, 8
     )
     assert verified_only and all(h.get("verificationStatus") == "verified" for h in verified_only)
 
-    # copyleft excluded by default; included with --allow-copyleft
-    no_copy, _, _ = search(
-        reg, "sources", {**base, "license": "GPL-3.0", "keyword": "shader"}, 8
-    )
-    assert not no_copy, no_copy
-    with_copy, _, _ = search(
-        reg,
-        "sources",
-        {**base, "allow_copyleft": True, "license": "GPL-3.0", "keyword": "shader"},
-        8,
-    )
-    assert with_copy and all(str(h.get("license") or "").upper().startswith("GPL-") for h in with_copy)
+    if has_pending:
+        # --status verified excludes pending
+        pending_only, _, _ = search(
+            reg, "both", {**base, "status": "pending", "keyword": "three"}, 8
+        )
+        assert pending_only and all(
+            h.get("verificationStatus") == "pending" for h in pending_only
+        )
+    else:
+        print("skip: pending status filter (no pending.jsonl)")
 
-    # --include-study
-    without_study, _, _ = search(
-        reg, "sources", {**base, "status": "all", "keyword": "active-theory"}, 5
-    )
-    with_study, _, _ = search(
-        reg,
-        "sources",
-        {**base, "status": "all", "include_study": True, "keyword": "active-theory"},
-        5,
-    )
-    assert not without_study
-    assert with_study and any(h.get("id") == "active-theory" for h in with_study)
+    if has_full:
+        # copyleft excluded by default; included with --allow-copyleft
+        no_copy, _, _ = search(
+            reg, "sources", {**base, "license": "GPL-3.0", "keyword": "shader"}, 8
+        )
+        assert not no_copy, no_copy
+        with_copy, _, _ = search(
+            reg,
+            "sources",
+            {**base, "allow_copyleft": True, "license": "GPL-3.0", "keyword": "shader"},
+            8,
+        )
+        assert with_copy and all(
+            str(h.get("license") or "").upper().startswith("GPL-") for h in with_copy
+        )
+    else:
+        print("skip: copyleft allow/deny (slim permissive catalog)")
+
+    if has_study:
+        without_study, _, _ = search(
+            reg, "sources", {**base, "status": "all", "keyword": "active-theory"}, 5
+        )
+        with_study, _, _ = search(
+            reg,
+            "sources",
+            {**base, "status": "all", "include_study": True, "keyword": "active-theory"},
+            5,
+        )
+        assert not without_study
+        assert with_study and any(h.get("id") == "active-theory" for h in with_study)
+    else:
+        print("skip: --include-study (no study-only.jsonl)")
 
     # synonym match (notes + alias map)
     assert matches(
-        {"id": "x", "notes": "luxury fragrance bottle hero", "verificationStatus": "verified", "license": "MIT"},
+        {
+            "id": "x",
+            "notes": "luxury fragrance bottle hero",
+            "verificationStatus": "verified",
+            "license": "MIT",
+        },
         {**base, "keyword": "perfume"},
     )
     syn_hits, _, _ = search(
@@ -375,7 +410,12 @@ def self_check() -> int:
     )
     # "nebula" ↔ "particle" / "stars"; at least one particle-ish verified three source
     assert syn_hits or matches(
-        {"id": "y", "keywords": ["particle"], "verificationStatus": "verified", "license": "MIT"},
+        {
+            "id": "y",
+            "keywords": ["particle"],
+            "verificationStatus": "verified",
+            "license": "MIT",
+        },
         {**base, "keyword": "nebula"},
     )
 
@@ -424,14 +464,21 @@ def self_check() -> int:
         "b-pending",
     ], [r["id"] for r in ranked]
 
-    comps, _, _ = search(reg, "components", {**base, "status": "all", "category": "scroll-3d"}, 8)
-    assert comps and all(hit.get("parentSourceId") for hit in comps)
-    # --role prefers item-level components within the same verificationStatus
-    role_hits, _, _ = search(reg, "both", {**base, "status": "pending", "role": "scroll-hero"}, 5)
-    assert role_hits, "scroll-hero"
-    assert role_hits[0].get("componentRole") == "scroll-hero" or role_hits[0].get(
-        "parentSourceId"
-    ), role_hits[0]
+    if has_components:
+        comps, _, _ = search(
+            reg, "components", {**base, "status": "all", "category": "scroll-3d"}, 8
+        )
+        assert comps and all(hit.get("parentSourceId") for hit in comps)
+        # --role prefers item-level components within the same verificationStatus
+        role_hits, _, _ = search(
+            reg, "both", {**base, "status": "pending", "role": "scroll-hero"}, 5
+        )
+        assert role_hits, "scroll-hero"
+        assert role_hits[0].get("componentRole") == "scroll-hero" or role_hits[0].get(
+            "parentSourceId"
+        ), role_hits[0]
+    else:
+        print("skip: components / --role (no components.jsonl)")
     print("self-check ok")
     return 0
 
