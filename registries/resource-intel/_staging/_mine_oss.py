@@ -12,25 +12,34 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
 UA = "AayamikaResearch/1.0"
 CHECKED = "2026-12-15"
-OUT = "/Users/priyanshujha/Projects/Aayamika/registries/resource-intel/_staging/oss-immersive-reusable.jsonl"
+_STAGING = Path(__file__).resolve().parent
+OUT = _STAGING / "oss-immersive-reusable.jsonl"
 CACHE = "/tmp/aayamika-research-oss-cache.json"
 
 PERMISSIVE = {
     "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear",
     "BSD-1-Clause", "ISC", "0BSD", "Unlicense", "Zlib", "zlib-acknowledgement",
     "CC0-1.0", "MIT-0", "BSL-1.0", "NCSA", "PostgreSQL", "BlueOak-1.0.0",
-    "WTFPL", "Artistic-2.0", "MPL-2.0", "AFL-3.0", "EUPL-1.2", "EPL-2.0",
-    "MS-PL", "CC-BY-4.0", "CC-BY-SA-4.0", "LGPL-2.1", "LGPL-2.1-only",
-    "LGPL-2.1-or-later", "LGPL-3.0", "LGPL-3.0-only", "LGPL-3.0-or-later",
+    "WTFPL", "Artistic-2.0", "AFL-3.0", "MS-PL", "CC-BY-4.0",
+}
+WEAK_COPYLEFT = {
+    "LGPL-2.1", "LGPL-2.1-only", "LGPL-2.1-or-later",
+    "LGPL-3.0", "LGPL-3.0-only", "LGPL-3.0-or-later",
+    "MPL-2.0", "EPL-2.0", "EUPL-1.2",
+}
+SHARE_ALIKE = {
+    "CC-BY-SA-4.0",
 }
 COPYLEFT = {
     "GPL-2.0", "GPL-2.0-only", "GPL-2.0-or-later",
     "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later",
     "AGPL-3.0", "AGPL-3.0-only", "AGPL-3.0-or-later",
 }
+_REUSABLE = frozenset({"permissive", "copyleft", "weak-copyleft", "share-alike"})
 PKG_ALIASES = {
     "MIT": "MIT",
     "Apache-2.0": "Apache-2.0",
@@ -360,6 +369,10 @@ def spdx_class(spdx):
         return "nonfree"
     if spdx in PERMISSIVE:
         return "permissive"
+    if spdx in WEAK_COPYLEFT:
+        return "weak-copyleft"
+    if spdx in SHARE_ALIKE:
+        return "share-alike"
     if spdx in COPYLEFT:
         return "copyleft"
     return "unknown"
@@ -385,8 +398,9 @@ def classify_expr(raw):
             norms.append(n)
         if "nonfree" in classes or "unknown" in classes:
             return ("nonfree" if "nonfree" in classes else "unknown"), text
-        if "copyleft" in classes:
-            return "copyleft", text
+        for kind in ("copyleft", "weak-copyleft", "share-alike"):
+            if kind in classes:
+                return kind, text
         return "permissive", text
     return spdx_class(text), text if spdx_class(text) != "unknown" else None
 
@@ -404,7 +418,7 @@ def fetch_license(full):
         klass, norm = classify_expr(spdx)
         result.update({
             "via": "license-api",
-            "spdx": norm if klass in ("permissive", "copyleft") else spdx,
+            "spdx": norm if klass in _REUSABLE else spdx,
             "klass": klass,
             "quote": quote,
             "evidence": data.get("download_url") or data.get("html_url"),
@@ -560,10 +574,10 @@ def build_record(item, lic, pkg, used):
         return None
     klass = lic.get("klass")
     spdx = lic.get("spdx")
-    verified = klass in ("permissive", "copyleft") and bool(lic.get("evidence")) and bool(lic.get("quote") or lic.get("declared_spdx"))
-    if pkg and pkg.get("license") and lic.get("via") == "license-api" and klass in ("permissive", "copyleft"):
+    verified = klass in _REUSABLE and bool(lic.get("evidence")) and bool(lic.get("quote") or lic.get("declared_spdx"))
+    if pkg and pkg.get("license") and lic.get("via") == "license-api" and klass in _REUSABLE:
         pkg_klass, pkg_norm = classify_expr(pkg["license"])
-        if pkg_klass in ("permissive", "copyleft") and pkg_norm and spdx and pkg_norm != spdx and pkg["license"] not in (spdx, lic.get("declared_spdx")):
+        if pkg_klass in _REUSABLE and pkg_norm and spdx and pkg_norm != spdx and pkg["license"] not in (spdx, lic.get("declared_spdx")):
             # disagreement: do not call it verified
             if pkg_klass != klass:
                 verified = False
@@ -579,9 +593,9 @@ def build_record(item, lic, pkg, used):
     bits.append(f"{item['stars']} GitHub stars on {CHECKED}.")
     if item["archived"]:
         bits.append("Repository archived at check time.")
-    if klass == "copyleft" and verified:
-        bits.append(f"{license_id} is copyleft; integration must keep that license's obligations.")
-    if klass in ("permissive",) and license_id and license_id.startswith("LGPL"):
+    if klass in ("copyleft", "weak-copyleft", "share-alike") and verified:
+        bits.append(f"{license_id} is copyleft/share-alike; integration must keep that license's obligations.")
+    if klass == "weak-copyleft" and license_id and license_id.startswith("LGPL"):
         bits.append("LGPL: library use has its own notice and relink obligations.")
     if lic.get("via") == "package.json" and verified:
         bits.append("No LICENSE file from the GitHub license API; SPDX taken from the fetched package.json license field.")
@@ -667,7 +681,10 @@ def select(records):
     verified = [r for r in records if r and r["verificationStatus"] == "verified"]
     pending = [r for r in records if r and r["verificationStatus"] == "pending"]
     permissive = sorted([r for r in verified if r["_klass"] == "permissive"], key=lambda r: (-r["_score"], -r["_stars"]))
-    copyleft = sorted([r for r in verified if r["_klass"] == "copyleft"], key=lambda r: (-r["_score"], -r["_stars"]))
+    copyleft = sorted(
+        [r for r in verified if r["_klass"] in ("copyleft", "weak-copyleft", "share-alike")],
+        key=lambda r: (-r["_score"], -r["_stars"]),
+    )
     picked = []
     counts = defaultdict(int)
 
@@ -816,7 +833,7 @@ def main():
     likely = []
     for it in pool:
         lic = licenses.get(it["full_name"]) or {"klass": "unknown"}
-        if lic.get("klass") in ("permissive", "copyleft") or it["seed"]:
+        if lic.get("klass") in _REUSABLE or it["seed"]:
             likely.append(it)
     pkgs = {}
     with ThreadPoolExecutor(max_workers=4) as ex:
@@ -847,7 +864,7 @@ def main():
         seen.add(key)
         assert row["studyOnly"] is False
         final.append(row)
-    with open(OUT, "w", encoding="utf-8") as f:
+    with OUT.open("w", encoding="utf-8") as f:
         for row in final:
             f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
     v = sum(1 for r in final if r["verificationStatus"] == "verified")
@@ -859,7 +876,7 @@ def main():
         "permissive_pool": n_perm,
         "copyleft_pool": n_copy,
         "pending_pool": n_pend,
-        "out": OUT,
+        "out": str(OUT),
     }, indent=2), flush=True)
 
 
