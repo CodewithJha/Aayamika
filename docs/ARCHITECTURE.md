@@ -90,7 +90,7 @@ flowchart TD
 
 - Trigger description and boundaries.
 - Phase order and non-skippable gates.
-- A compact routing table to the seven engine references.
+- A compact routing table to the operational playbooks (`plan-and-dna`, `resources-and-3d`, `implementation`, `browser-qa`).
 - Mode-required state filenames and resume logic (not a mandate to write all five files).
 - Approval and safety rules.
 - Completion checklist.
@@ -103,15 +103,12 @@ References contain human-readable reasoning policies: design diversity, project 
 
 ### 5.3 Optional scripts
 
-**Proposed.** Future `.mjs` scripts use Node.js standard-library APIs for deterministic chores:
+**Confirmed (resource-first slice).** Portable Python utilities live under `.agents/skills/aayamika/scripts/`:
 
-- validate JSON/JSONL syntax and custom structural rules;
-- search and score registry metadata;
-- optionally compute Design DNA fingerprint overlap as a diagnostic;
-- summarize QA records;
-- check links only when explicitly requested and network is available.
+- `search_resources.py` — filter `registries/resource-intel/` (category, role, framework, license; deterministic relevance order; compact JSON shortlist);
+- `verify_qa.py` — validate QA record integrity against the browser-QA contract (mandatory round spend, leftover highs, evidence claims).
 
-Scripts do not choose designs, edit the target project, install packages, download executable code, or start a service. The manual workflow remains complete without Node.js.
+Scripts do not choose designs, edit the target project, install packages, download executable code, or start a service. No Node.js runtime is required for these utilities. Speculative `.mjs` helpers (`validate.mjs`, `search-registry.mjs`, `compare-dna.mjs`, `summarize-qa.mjs`) are **not** shipped.
 
 ### 5.4 Registries
 
@@ -201,7 +198,7 @@ stateDiagram-v2
 
 ## 9. 3D delivery architecture
 
-**Confirmed** (superseded in part by **ADR-017**). Real 3D is used only when it has a product, explanatory, spatial, narrative, or brand role. A valid plan identifies scene composition, camera, lighting, materials, **existing** model/texture/source resources, interaction, asset loading/compression, rendering lifecycle and GPU disposal, adaptive quality, mobile/low-power behavior, reduced motion, and a WebGL/asset fallback. **Do not** author new procedural meshes, custom models, shaders, or complex VFX — on miss, revise the plan (ADR-017). Interactive product visualization and scroll-linked storytelling require explicit state and input behavior; a static render, CSS perspective, or decorative motion is not mislabeled as real 3D. Frozen historical benchmarks that used procedural fallback remain evidence only.
+**Confirmed** (superseded in part by **ADR-017**). Real 3D is used only when it has a product, explanatory, spatial, narrative, or brand role. A valid plan identifies scene composition, camera, lighting, materials, **existing** model/texture/source resources, interaction, asset loading/compression, rendering lifecycle and GPU disposal, adaptive quality, mobile/low-power behavior, reduced motion, and a WebGL/asset fallback. **Do not** author new procedural meshes, custom models, shaders, or complex VFX — on miss, revise the plan (ADR-017). Interactive product visualization and scroll-linked storytelling require explicit state and input behavior. Label tiers honestly: a **real 3D scene** (depth, camera, geometry, lighting, lifecycle) is distinct from a **2D WebGL interactive atmosphere** (e.g. `webgl-fluid` fullscreen surface) — both still forbid newly authored meshes/shaders/GLSL. A static render, CSS perspective, or decorative motion is not mislabeled as real 3D. Frozen historical benchmarks that used procedural fallback remain evidence only.
 
 Evidence must show that the scene is visible, visually appropriate, functional, and meaningfully interactive when interaction is required. Headless/software rendering cannot stand in for representative-device performance evidence.
 
@@ -211,55 +208,23 @@ This is a design, not scaffolding to create now.
 
 ```text
 Aayamika/
-├── SKILL.md                         # Canonical portable entry and phase router
-├── LICENSE                          # Approved project license
-├── NOTICE                           # Third-party notices when required
-├── README.md                        # Installation, quick start, support matrix
-├── references/
-│   ├── project-understanding.md     # Engine 1 procedure
-│   ├── design-identity.md           # Engine 2 and anti-slop rules
-│   ├── design-planning.md           # Engine 3 procedure
-│   ├── resource-discovery.md        # Engine 4 queries and evidence rules
-│   ├── component-selection.md       # Engine 5 gates and scoring
-│   ├── implementation.md            # Engine 6 project-preserving rules
-│   ├── browser-qa.md                # Engine 7 checks and iteration
-│   ├── licensing.md                 # License verification and attribution
-│   └── delivery.md                  # Completion and handoff format
-├── scripts/                           # only utilities proven useful
-│   ├── validate.mjs                 # Validate states and registry lines
-│   ├── search-registry.mjs          # Local filters, scoring, diversity rerank
-│   ├── compare-dna.mjs              # Fingerprint similarity
-│   └── summarize-qa.mjs             # Compact QA summary
-├── schemas/                           # only if conforming validation is adopted
-│   ├── project-profile.schema.json
-│   ├── design-dna.schema.json
-│   ├── design-plan.schema.json
-│   ├── selected-components.schema.json
-│   ├── qa-results.schema.json
-│   └── resource.schema.json
-├── registries/                        # initially ~15–30 reviewed entries total
-│   ├── websites.jsonl               # Inspiration metadata, never copied wholesale
-│   ├── components.jsonl             # UI/3D component metadata
-│   ├── three-d.jsonl                # Engines, models, HDRIs, textures, shaders
-│   ├── fonts.jsonl                  # Font metadata and license evidence
-│   ├── animations.jsonl             # Motion libraries and patterns
-│   └── design-systems.jsonl         # Public systems and analysis references
-├── adapters/
-│   ├── claude-code.md               # Install path and verified host differences
-│   ├── codex.md
-│   ├── cursor.md
-│   └── opencode.md
-├── tests/
-│   ├── registry/                    # Schema, links, license, duplicate checks
-│   ├── ranking/                     # Golden query/ranking fixtures
-│   ├── compatibility/               # Host invocation and path fixtures
-│   ├── diversity/                   # Same-industry fingerprint benchmark
-│   ├── browser/                     # Browser QA fixtures
-│   └── fixtures/                    # Minimal representative projects
-├── examples/
-│   ├── state/                       # Reviewed state-file examples
-│   └── qa-reports/                  # Good delivery examples, not templates
-└── docs/                             # Product and architecture documentation
+├── .agents/skills/aayamika/
+│   ├── SKILL.md                     # Portable entry and phase router
+│   ├── references/
+│   │   ├── plan-and-dna.md          # Engines 1–3: understand, DNA, plan
+│   │   ├── resources-and-3d.md      # Engines 4–5 + real 3D / 2D WebGL tiers
+│   │   ├── implementation.md        # Engine 6 project-preserving rules
+│   │   └── browser-qa.md            # Engine 7 checks and iteration
+│   └── scripts/
+│       ├── search_resources.py      # Filter registries/resource-intel/
+│       └── verify_qa.py             # QA record integrity checks
+├── registries/
+│   └── resource-intel/              # Primary runtime index (verified + pending)
+├── showcases/                       # Resource-first validation sites
+├── LICENSE
+├── NOTICE
+├── README.md
+└── docs/                            # Product and architecture documentation
 ```
 
 Major directories exist only when their first real file is implemented; no empty speculative modules are needed.
