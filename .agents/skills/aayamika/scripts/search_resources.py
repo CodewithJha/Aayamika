@@ -14,12 +14,35 @@ import sys
 from pathlib import Path
 
 # ponytail: full scan + sort is fine while catalogs stay few-MB; index later if needed.
-KNOWN = ("verified-reusable.jsonl", "pending.jsonl", "components.jsonl")
+KNOWN = ("verified-reusable.jsonl", "pending.jsonl", "components.jsonl", "study-only.jsonl")
 SOURCES = ("verified-reusable.jsonl", "pending.jsonl")
 FALLBACK = (
     "Fallback: filter the JSONL you have by category, keywords, frameworks, and license; "
     "keep about 8 rows. Do not load whole catalogs into chat."
 )
+COPYLEFT_CLASSES = frozenset({"weak-copyleft", "strong-copyleft"})
+COPYLEFT_PREFIXES = (
+    "GPL-",
+    "AGPL-",
+    "LGPL-",
+    "MPL-",
+    "EPL-",
+    "EUPL-",
+    "CC-BY-SA-",
+)
+# Compact static groups so single-token queries hit obvious aliases.
+_SYNONYM_GROUPS = (
+    ("perfume", "fragrance", "scent", "sillage"),
+    ("car", "automotive", "vehicle"),
+    ("fluid", "smoke", "liquid", "water"),
+    ("particle", "nebula", "stars"),
+    ("scroll", "parallax", "lenis"),
+)
+SYNONYMS = {
+    word: tuple(other for other in group if other != word)
+    for group in _SYNONYM_GROUPS
+    for word in group
+}
 
 
 def die(msg: str) -> None:
@@ -80,6 +103,7 @@ def blob(rec: dict) -> str:
         str(rec.get("id") or ""),
         str(rec.get("name") or ""),
         str(rec.get("componentRole") or ""),
+        str(rec.get("notes") or ""),
     ]
     for key in ("categories", "keywords", "useCases"):
         parts.extend(str(item) for item in as_list(rec.get(key)))
@@ -91,7 +115,27 @@ def has_token(values, needle: str) -> bool:
     return any(str(item).casefold() == want for item in as_list(values))
 
 
+def token_in_text(token: str, text: str) -> bool:
+    if token in text:
+        return True
+    return any(syn in text for syn in SYNONYMS.get(token, ()))
+
+
+def is_copyleft(rec: dict) -> bool:
+    klass = str(rec.get("licenseClass") or "").casefold()
+    if klass in COPYLEFT_CLASSES:
+        return True
+    lic = str(rec.get("license") or "").upper()
+    return any(lic.startswith(prefix) for prefix in COPYLEFT_PREFIXES)
+
+
 def matches(rec: dict, filt: dict) -> bool:
+    status = filt.get("status") or "verified"
+    if status != "all":
+        if str(rec.get("verificationStatus") or "").casefold() != status:
+            return False
+    if not filt.get("allow_copyleft") and is_copyleft(rec):
+        return False
     if filt.get("category") and not has_token(rec.get("categories"), filt["category"]):
         return False
     if filt.get("framework"):
@@ -104,11 +148,12 @@ def matches(rec: dict, filt: dict) -> bool:
     if filt.get("license"):
         if str(rec.get("license") or "").casefold() != filt["license"].casefold():
             return False
+    text = blob(rec)
     for key in ("keyword", "role"):
         if not filt.get(key):
             continue
         tokens = words(filt[key])
-        if not tokens or not all(token in blob(rec) for token in tokens):
+        if not tokens or not all(token_in_text(token, text) for token in tokens):
             return False
     return True
 
@@ -117,8 +162,17 @@ def is_component(rec: dict) -> bool:
     return bool(rec.get("parentSourceId")) or bool(rec.get("componentRole"))
 
 
+def _int_or(value, default: int) -> int:
+    if value is None or value == "":
+        return default
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
 def relevance(rec: dict, filt: dict) -> tuple:
-    """Higher score first; stable id tiebreak. Not a ranking engine — lexical fit only."""
+    """Deterministic quality order: verified, tier, stars, lexical, id."""
     score = 0
     role_q = (filt.get("role") or "").casefold().strip()
     role = str(rec.get("componentRole") or "").casefold()
@@ -130,18 +184,26 @@ def relevance(rec: dict, filt: dict) -> tuple:
         if is_component(rec):
             score += 50  # prefer item-level components over whole libraries for --role
         role_tokens = words(filt["role"])
-        score += 8 * sum(1 for t in role_tokens if t in role)
+        score += 8 * sum(1 for t in role_tokens if token_in_text(t, role))
     kw = filt.get("keyword")
     if kw:
         name_id = f"{rec.get('id') or ''} {rec.get('name') or ''}".casefold()
-        score += 6 * sum(1 for t in words(kw) if t in name_id)
-        score += 2 * sum(1 for t in words(kw) if t in blob(rec))
+        text = blob(rec)
+        score += 6 * sum(1 for t in words(kw) if token_in_text(t, name_id))
+        score += 2 * sum(1 for t in words(kw) if token_in_text(t, text))
     if filt.get("category") and has_token(rec.get("categories"), filt["category"]):
         score += 10
-    if str(rec.get("verificationStatus") or "").casefold() == "verified":
+    verified = str(rec.get("verificationStatus") or "").casefold() == "verified"
+    if verified:
         score += 5
-    # sort key: (-score, id) so callers can sort ascending on this tuple via reverse patterns
-    return (-score, str(rec.get("id") or ""))
+    # ascending: verified first, lower qualityTier, higher stars, stronger lexical, id
+    return (
+        0 if verified else 1,
+        _int_or(rec.get("qualityTier"), 2),
+        -_int_or(rec.get("stars"), 0),
+        -score,
+        str(rec.get("id") or ""),
+    )
 
 
 def compact(rec: dict) -> dict:
@@ -160,10 +222,13 @@ def compact(rec: dict) -> dict:
     role = rec.get("componentRole")
     if role:
         out["componentRole"] = role
+    for key in ("licenseClass", "qualityTier"):
+        if rec.get(key) is not None:
+            out[key] = rec[key]
     return out
 
 
-def files_for(kind: str, role: str | None) -> tuple:
+def files_for(kind: str, role: str | None, include_study: bool) -> tuple:
     # When searching by component role, read components before whole-library sources.
     names = []
     prefer_components = bool(role) and kind in ("components", "both")
@@ -173,6 +238,8 @@ def files_for(kind: str, role: str | None) -> tuple:
         names.extend(SOURCES)
     if kind == "both" and not prefer_components:
         names.append("components.jsonl")
+    if include_study:
+        names.append("study-only.jsonl")
     # de-dupe while preserving order
     seen, ordered = set(), []
     for name in names:
@@ -186,7 +253,11 @@ def search(reg: Path, kind: str, filt: dict, limit: int):
     """Return (hits, bytes_scanned, catalog_bytes). Scores all matches, returns top --limit."""
     hits = []
     scanned = 0
-    paths = [reg / name for name in files_for(kind, filt.get("role")) if (reg / name).is_file()]
+    paths = [
+        reg / name
+        for name in files_for(kind, filt.get("role"), bool(filt.get("include_study")))
+        if (reg / name).is_file()
+    ]
     catalog = sum(path.stat().st_size for path in paths)
     seen_ids = set()
     for path in paths:
@@ -217,18 +288,25 @@ def emit(hits: list) -> str:
 
 def self_check() -> int:
     reg = find_registry()
+    base = {"status": "verified", "allow_copyleft": False, "include_study": False}
     queries = (
         (
             "r3f-scroll-mit",
-            {"category": "scroll-3d", "framework": "r3f", "license": "MIT", "kind": "both"},
+            {**base, "category": "scroll-3d", "framework": "r3f", "license": "MIT", "kind": "both"},
         ),
         (
             "three-particles",
-            {"category": "particles", "keyword": "particle", "framework": "three", "kind": "sources"},
+            {
+                **base,
+                "category": "particles",
+                "keyword": "particle",
+                "framework": "three",
+                "kind": "sources",
+            },
         ),
         (
             "scroll-hero-role",
-            {"role": "scroll-hero", "kind": "both"},
+            {**base, "role": "scroll-hero", "kind": "both", "status": "all"},
         ),
     )
     print(f"registry={reg}")
@@ -247,11 +325,109 @@ def self_check() -> int:
                 assert has_token(hit["categories"], filt["category"])
             if filt.get("license"):
                 assert str(hit["license"] or "").casefold() == filt["license"].casefold()
+            if filt.get("status") == "verified":
+                assert hit.get("verificationStatus") == "verified"
         assert hits, label
-    comps, _, _ = search(reg, "components", {"category": "scroll-3d"}, 8)
+
+    # --status verified excludes pending
+    pending_only, _, _ = search(
+        reg, "both", {**base, "status": "pending", "keyword": "three"}, 8
+    )
+    assert pending_only and all(h.get("verificationStatus") == "pending" for h in pending_only)
+    verified_only, _, _ = search(
+        reg, "both", {**base, "status": "verified", "keyword": "three"}, 8
+    )
+    assert verified_only and all(h.get("verificationStatus") == "verified" for h in verified_only)
+
+    # copyleft excluded by default; included with --allow-copyleft
+    no_copy, _, _ = search(
+        reg, "sources", {**base, "license": "GPL-3.0", "keyword": "shader"}, 8
+    )
+    assert not no_copy, no_copy
+    with_copy, _, _ = search(
+        reg,
+        "sources",
+        {**base, "allow_copyleft": True, "license": "GPL-3.0", "keyword": "shader"},
+        8,
+    )
+    assert with_copy and all(str(h.get("license") or "").upper().startswith("GPL-") for h in with_copy)
+
+    # --include-study
+    without_study, _, _ = search(
+        reg, "sources", {**base, "status": "all", "keyword": "active-theory"}, 5
+    )
+    with_study, _, _ = search(
+        reg,
+        "sources",
+        {**base, "status": "all", "include_study": True, "keyword": "active-theory"},
+        5,
+    )
+    assert not without_study
+    assert with_study and any(h.get("id") == "active-theory" for h in with_study)
+
+    # synonym match (notes + alias map)
+    assert matches(
+        {"id": "x", "notes": "luxury fragrance bottle hero", "verificationStatus": "verified", "license": "MIT"},
+        {**base, "keyword": "perfume"},
+    )
+    syn_hits, _, _ = search(
+        reg, "sources", {**base, "keyword": "nebula", "framework": "three"}, 5
+    )
+    # "nebula" ↔ "particle" / "stars"; at least one particle-ish verified three source
+    assert syn_hits or matches(
+        {"id": "y", "keywords": ["particle"], "verificationStatus": "verified", "license": "MIT"},
+        {**base, "keyword": "nebula"},
+    )
+
+    # deterministic quality ranking (verified → tier → stars → lexical → id)
+    a = {
+        "id": "b-pending",
+        "name": "scroll",
+        "verificationStatus": "pending",
+        "qualityTier": 1,
+        "stars": 9999,
+        "license": "MIT",
+        "keywords": ["scroll"],
+    }
+    b = {
+        "id": "a-verified-low-stars",
+        "name": "scroll",
+        "verificationStatus": "verified",
+        "qualityTier": 2,
+        "stars": 1,
+        "license": "MIT",
+        "keywords": ["scroll"],
+    }
+    c = {
+        "id": "c-verified-high-stars",
+        "name": "scroll",
+        "verificationStatus": "verified",
+        "qualityTier": 2,
+        "stars": 500,
+        "license": "MIT",
+        "keywords": ["scroll"],
+    }
+    d = {
+        "id": "d-verified-tier1",
+        "name": "scroll",
+        "verificationStatus": "verified",
+        "qualityTier": 1,
+        "stars": 10,
+        "license": "MIT",
+        "keywords": ["scroll"],
+    }
+    ranked = sorted([a, b, c, d], key=lambda rec: relevance(rec, {**base, "keyword": "scroll"}))
+    assert [r["id"] for r in ranked] == [
+        "d-verified-tier1",
+        "c-verified-high-stars",
+        "a-verified-low-stars",
+        "b-pending",
+    ], [r["id"] for r in ranked]
+
+    comps, _, _ = search(reg, "components", {**base, "status": "all", "category": "scroll-3d"}, 8)
     assert comps and all(hit.get("parentSourceId") for hit in comps)
-    # --role must surface item-level components ahead of whole-library sources
-    role_hits, _, _ = search(reg, "both", {"role": "scroll-hero"}, 5)
+    # --role prefers item-level components within the same verificationStatus
+    role_hits, _, _ = search(reg, "both", {**base, "status": "pending", "role": "scroll-hero"}, 5)
     assert role_hits, "scroll-hero"
     assert role_hits[0].get("componentRole") == "scroll-hero" or role_hits[0].get(
         "parentSourceId"
@@ -266,13 +442,29 @@ def main(argv=None) -> int:
         epilog="Pass --self-check to print shortlist sizes against full catalog bytes.",
     )
     parser.add_argument("--category")
-    parser.add_argument("--keyword", help="tokens matched in id, name, categories, keywords")
+    parser.add_argument("--keyword", help="tokens matched in id, name, notes, categories, keywords")
     parser.add_argument(
         "--role",
         help="component role; prefers item-level components over whole libraries",
     )
     parser.add_argument("--framework", help="exact frameworks[] or keywords[] token")
     parser.add_argument("--license", help="exact license string, case-insensitive")
+    parser.add_argument(
+        "--status",
+        choices=("verified", "pending", "all"),
+        default="verified",
+        help="verificationStatus filter (default: verified)",
+    )
+    parser.add_argument(
+        "--allow-copyleft",
+        action="store_true",
+        help="include strong/weak copyleft and share-alike licenses (excluded by default)",
+    )
+    parser.add_argument(
+        "--include-study",
+        action="store_true",
+        help="also search study-only.jsonl",
+    )
     parser.add_argument("--limit", type=int, default=8)
     parser.add_argument("--kind", choices=("sources", "components", "both"), default="both")
     parser.add_argument("--self-check", action="store_true")
@@ -287,8 +479,11 @@ def main(argv=None) -> int:
         "role": args.role,
         "framework": args.framework,
         "license": args.license,
+        "status": args.status,
+        "allow_copyleft": args.allow_copyleft,
+        "include_study": args.include_study,
     }
-    if not any(filt.values()):
+    if not any(filt[k] for k in ("category", "keyword", "role", "framework", "license")):
         parser.error("pass at least one filter: --category --keyword --role --framework --license")
     hits, _, _ = search(find_registry(), args.kind, filt, args.limit)
     print(emit(hits))
