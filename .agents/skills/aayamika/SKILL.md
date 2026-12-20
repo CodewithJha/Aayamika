@@ -20,17 +20,26 @@ Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/i
 - **ADR-017 stays strict:** the 3D MUST come from verified permissive assets/libraries (`search_resources.py`, Three.js / R3F / Drei, Poly Haven CC0 glTF/HDRI, Sketchfab CC0, or verified permissive WebGL engines). **NEVER** newly authored procedural meshes or custom GLSL shaders. Acceptance for newly generated 3D = **ZERO**.
 - Label **real 3D** (depth, camera, geometry, lighting, lifecycle) vs **2D WebGL atmosphere** (e.g. `webgl-fluid`) honestly — atmosphere may complement a scene but does not replace the mandated real-3D centerpiece unless the user opted out of 3D. See [resources-and-3d.md](references/resources-and-3d.md).
 
+### Pull-Existing-First (No-From-Scratch) — 3D **and** UI/interactive
+
+Mandatory for **both** the 3D centerpiece **and** reusable UI / interactive sections (heroes, scroll modules, controls, loaders, motion systems):
+
+1. **Query first:** run `search_resources.py` with `--role` and/or `--query` / `--keyword` (and `--framework` when known) against verified permissive registry hits.
+2. **Adapt to DNA:** customize supported params (colors, materials, type, scale, lighting, anim params, placement) — do **not** hand-author reusable UI primitives, animation systems, or 3D scenes from scratch when a verified component exists.
+3. **Record selections:** write `.aayamika/selected-components.json` with each sourced item’s `role`, `id`/package, source URL, and SPDX license — cover the 3D centerpiece **and** main interactive UI sections.
+4. **ADR-017 intact:** zero newly authored 3D geometry / meshes / custom shaders / GLSL.
+
 ### Other hard rules
 
 - **Preserve user intent.** Design revisions may change visual approach, components, or composition. They must **never** silently change business domain, product category, or core requirements (perfume ≠ wine; fragrance ≠ liquor). Wrong-domain assets are a hard fail even if license-clear.
-- **Discover → fetch → customize** (colors, materials, type, scale, lighting, anim params, position, integration) → **integrate** existing resources.
-- **Experience-first selection.** Prefer complete interactive heroes, animated backgrounds, scroll-driven experiences, creative 3D UI, transitions, existing shader/motion systems — not merely a GLB plus an engine. Select for visual quality, contextual relevance, and compositional fit.
+- **Discover → fetch → customize → integrate** existing resources (3D **and** UI). Prefer complete interactive heroes, scroll-driven experiences, creative 3D UI, transitions, existing shader/motion systems — not merely a GLB plus an engine.
 - If no suitable resource exists: **change the design plan** (different visual approach that still serves the same business domain) and pick an available alternative. **No silent procedural fallback. No silent domain swap. No silent drop of the 3D mandate.**
 
 Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. They are **not** mandatory runtime deps for every user run. Prefer local `registries/resource-intel/` metadata + deterministic filters via `scripts/search_resources.py`.
 
 ```bash
 python3 scripts/search_resources.py --keyword "perfume bottle" --limit 5
+python3 scripts/search_resources.py --role scroll-hero --limit 5
 # --query is an alias for --keyword
 ```
 

@@ -300,7 +300,7 @@ def self_check() -> int:
     has_pending = (reg / "pending.jsonl").is_file()
     has_study = (reg / "study-only.jsonl").is_file()
     has_components = (reg / "components.jsonl").is_file()
-    # Slim standalone data/ ships verified-reusable only (no copyleft rows).
+    # Full repo has pending/study; standalone data/ ships verified-reusable + components.
     has_full = has_pending and has_study and has_components
     base = {"status": "verified", "allow_copyleft": False, "include_study": False}
     queries = [
@@ -323,7 +323,7 @@ def self_check() -> int:
         queries.append(
             (
                 "scroll-hero-role",
-                {**base, "role": "scroll-hero", "kind": "both", "status": "all"},
+                {**base, "role": "scroll-hero", "kind": "both", "status": "verified"},
             )
         )
     else:
@@ -468,17 +468,27 @@ def self_check() -> int:
 
     if has_components:
         comps, _, _ = search(
-            reg, "components", {**base, "status": "all", "category": "scroll-3d"}, 8
+            reg, "components", {**base, "status": "verified", "category": "scroll-3d"}, 8
         )
         assert comps and all(hit.get("parentSourceId") for hit in comps)
-        # --role prefers item-level components within the same verificationStatus
+        assert all(h.get("verificationStatus") == "verified" for h in comps)
+        # --role returns verified item-level components (full-repo and standalone data/)
         role_hits, _, _ = search(
-            reg, "both", {**base, "status": "pending", "role": "scroll-hero"}, 5
+            reg, "both", {**base, "status": "verified", "role": "scroll-hero"}, 5
         )
-        assert role_hits, "scroll-hero"
+        assert role_hits, "scroll-hero verified"
+        assert all(h.get("verificationStatus") == "verified" for h in role_hits)
         assert role_hits[0].get("componentRole") == "scroll-hero" or role_hits[0].get(
             "parentSourceId"
         ), role_hits[0]
+        buf_role = io.StringIO()
+        with redirect_stdout(buf_role):
+            assert main(["--role", "scroll-hero", "--limit", "5"]) == 0
+        cli_role = json.loads(buf_role.getvalue())
+        assert cli_role and all(
+            h.get("verificationStatus") == "verified" for h in cli_role
+        ), "--role CLI verified"
+        print("ok: --role returns verified components")
     else:
         print("skip: components / --role (no components.jsonl)")
 
