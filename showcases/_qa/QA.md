@@ -1,20 +1,23 @@
-# Showcase browser QA — Phase 1 update 2026-12-19
+# Showcase browser QA — Mac headed GPU release pass 2026-12-20
 
-Serialized headed checks (original 2026-12-15). ZERO new meshes/shaders verified via ripgrep on `showcases/0*/src`. Mechanical guard: `python3 .agents/skills/aayamika/scripts/verify_qa.py`.
+Serialized headed GPU checks captured on macOS Google Chrome (`ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)`), desktop `1440x900` and mobile `390x844` (`deviceScaleFactor: 1`). ZERO new meshes/shaders verified on `showcases/0*/src`. Mechanical guard: `python3 .agents/skills/aayamika/scripts/verify_qa.py showcases/_qa/manifest.json` → **QA GUARD PASS — 12 capture(s), 0 issues, 0 console errors**.
 
-| Site | Desktop | Mobile | Interaction |
+| Site | Desktop (`1440x900`) | Mobile (`390x844`) | Interaction |
 |---|---|---|---|
-| 01 Atelier Nocturne :5173 | `_qa/01-atelier-nocturne/desktop-hero.png` | `mobile-hero.png` | Diffuse blooms gold sillage (`desktop-after-diffuse.png`) |
-| 02 Aether Transit :5174 | `_qa/02-aether-transit/desktop-hero.png` + sample/instrument (**stale** vs Phase 1 retune) | `mobile-hero.png` | Chapter nav 01→03; scroll beats |
-| 03 Signal Form :5175 | **desktop hero/dish removed** (wrong-site + reset-tab) — re-capture required; `desktop-after-scroll.png` remains | `mobile-scrolled.png` | Scroll yaws dish; pointer chromatic |
+| 01 Atelier Nocturne :5173 | `_qa/01-atelier-nocturne/desktop-hero.png` | `mobile-hero.png` | Diffuse + pointer sweep blooms gold sillage (`desktop-after-diffuse.png`) |
+| 02 Aether Transit :5174 | `_qa/02-aether-transit/desktop-hero.png` + `desktop-sample.png` + `desktop-instrument.png` | `mobile-hero.png` | Chapter scroll beats 01→03 (deep-field nebula, moon rock sample, archival instrument) |
+| 03 Signal Form :5175 | `_qa/03-signal-form/desktop-hero.png` + `desktop-dish.png` + `desktop-after-scroll.png` | `mobile-hero.png` + `mobile-scrolled.png` | Scroll yaws iridescent dish; pointer inflects chromatic aberration |
 
-## Remaining defects (honest)
+## Manifest & verification
 
-1. **Aether:** First-viewport camera/lighting/nebula params retuned in Phase 1; existing PNGs are pre-retune — headed re-capture required before visual pass.
-2. **Nocturne:** No perfume GLB without Sketchfab auth/brand risk — fluid sillage used. Orphan wine/HDRI/`poster` assets deleted from `public/`. `webgl-fluid` has no pause API beyond reduced-motion.
-3. **Signal:** `desktop-hero.png` (Nocturne wine bottles) and `desktop-dish.png` (hidden-tab reset) deleted. Fresh desktop captures required.
-4. **VM capture:** Live WebGL re-capture in this environment is `blocked` when Chromium lacks usable WebGL — queue headed Mac QA.
+- Manifest: `showcases/_qa/manifest.json` (12 captures, all `consoleErrors: []`, all `canvasRect > 0`, exact viewport IHDR dimensions, unique SHA-256 hashes).
+- `python3 .agents/skills/aayamika/scripts/verify_qa.py --self-check` → PASS
+- `python3 .agents/skills/aayamika/scripts/verify_qa.py showcases/_qa/manifest.json` → PASS (12 captures, 0 issues)
+- `python3 .agents/skills/aayamika/scripts/verify_qa.py showcases/_qa` → PASS (12 captures, 0 issues)
 
-## Token usage
+## Remaining notes (honest)
 
-Not measurable for this host session (no reliable token meter exposed to the agent).
+1. **Nocturne:** No perfume GLB without Sketchfab auth/brand risk — `webgl-fluid` sillage used. Stale pre-pivot wine-bottle QA PNGs (`desktop-bottles.png`, `desktop-after-turn.png`) removed. `webgl-fluid` has no pause API beyond reduced-motion `PAUSED`.
+2. **Favicons:** Inline SVG data-URI favicons added to Nocturne and Aether `index.html` (matching Signal Form) so desktop captures have zero `/favicon.ico` 404 console errors.
+3. **Token usage:** Not measurable for this host session (no reliable token meter exposed to the agent).
+

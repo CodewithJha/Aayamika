@@ -1,0 +1,247 @@
+{
+  "capturedAt": "2026-12-20T04:33:10.155Z",
+  "environment": "macOS headed Google Chrome (GPU)",
+  "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "captures": [
+    {
+      "file": "01-atelier-nocturne/desktop-hero.png",
+      "site": "01-atelier-nocturne",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5173/",
+      "expectedPort": 5173,
+      "title": "Atelier Nocturne",
+      "expectedTitleContains": "Atelier Nocturne",
+      "bodyTextSnippet": "Skip to notes Atelier Nocturne NOTES RITUAL CRAFT EAU DE PARFUM Atelier Nocturne A nocturnal fragrance maison. Move across the stage and the sillage answers — gold notes dispersing in ink air. 01 Notes Top. Bergamot peel, cold air, a brief citrus flare before the dark takes it. Heart. Night jasmine ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 800,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "01-atelier-nocturne/desktop-after-diffuse.png",
+      "site": "01-atelier-nocturne",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5173/",
+      "expectedPort": 5173,
+      "title": "Atelier Nocturne",
+      "expectedTitleContains": "Atelier Nocturne",
+      "bodyTextSnippet": "Skip to notes Atelier Nocturne NOTES RITUAL CRAFT EAU DE PARFUM Atelier Nocturne A nocturnal fragrance maison. Move across the stage and the sillage answers — gold notes dispersing in ink air. 01 Notes Top. Bergamot peel, cold air, a brief citrus flare before the dark takes it. Heart. Night jasmine ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 800,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "01-atelier-nocturne/mobile-hero.png",
+      "site": "01-atelier-nocturne",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/",
+      "expectedPort": 5173,
+      "title": "Atelier Nocturne",
+      "expectedTitleContains": "Atelier Nocturne",
+      "bodyTextSnippet": "Skip to notes Atelier Nocturne NOTES RITUAL CRAFT EAU DE PARFUM Atelier Nocturne A nocturnal fragrance maison. Move across the stage and the sillage answers — gold notes dispersing in ink air. 01 Notes Top. Bergamot peel, cold air, a brief citrus flare before the dark takes it. Heart. Night jasmine ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 390,
+        "height": 490
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "02-aether-transit/desktop-hero.png",
+      "site": "02-aether-transit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5174/",
+      "expectedPort": 5174,
+      "title": "Aether Transit - a recovered passage",
+      "expectedTitleContains": "Aether Transit",
+      "bodyTextSnippet": "Skip to record Aether Transit A recovered passage. 01 02 03 01 / DEEP FIELD No horizon The passage opens in a cloud. Nothing holds still long enough to call it a wall, so the log keeps a range and moves on. RANGE 0.42 AU / CLOUD COLD 02 / SAMPLE AT-01 Returned stone What came back is a stone, not a ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 1440,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "02-aether-transit/desktop-sample.png",
+      "site": "02-aether-transit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5174/",
+      "expectedPort": 5174,
+      "title": "Aether Transit - a recovered passage",
+      "expectedTitleContains": "Aether Transit",
+      "bodyTextSnippet": "Skip to record Aether Transit A recovered passage. 01 02 03 01 / DEEP FIELD No horizon The passage opens in a cloud. Nothing holds still long enough to call it a wall, so the log keeps a range and moves on. RANGE 0.42 AU / CLOUD COLD 02 / SAMPLE AT-01 Returned stone What came back is a stone, not a ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 1440,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "02-aether-transit/desktop-instrument.png",
+      "site": "02-aether-transit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5174/",
+      "expectedPort": 5174,
+      "title": "Aether Transit - a recovered passage",
+      "expectedTitleContains": "Aether Transit",
+      "bodyTextSnippet": "Skip to record Aether Transit A recovered passage. 01 02 03 01 / DEEP FIELD No horizon The passage opens in a cloud. Nothing holds still long enough to call it a wall, so the log keeps a range and moves on. RANGE 0.42 AU / CLOUD COLD 02 / SAMPLE AT-01 Returned stone What came back is a stone, not a ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 1440,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "02-aether-transit/mobile-hero.png",
+      "site": "02-aether-transit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5174/",
+      "expectedPort": 5174,
+      "title": "Aether Transit - a recovered passage",
+      "expectedTitleContains": "Aether Transit",
+      "bodyTextSnippet": "Skip to record Aether Transit A recovered passage. 01 02 03 01 / DEEP FIELD No horizon The passage opens in a cloud. Nothing holds still long enough to call it a wall, so the log keeps a range and moves on. RANGE 0.42 AU / CLOUD COLD 02 / SAMPLE AT-01 Returned stone What came back is a stone, not a ",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 390,
+        "height": 388
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "03-signal-form/desktop-hero.png",
+      "site": "03-signal-form",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5175/",
+      "expectedPort": 5175,
+      "title": "Signal Form",
+      "expectedTitleContains": "Signal Form",
+      "bodyTextSnippet": "SKIP TO PRACTICE SIGNAL FORM PRACTICE WORK CONTACT EXPERIMENTAL STUDIO SIGNAL FORM Identities that move. Scroll sets the volume. The pointer only inflects. PRACTICE A studio for a frequency, a room, an edition. Not a dashboard. The loud line is whichever one the scroll has reached. 01 THE PAGE IS TH",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 864,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "03-signal-form/desktop-dish.png",
+      "site": "03-signal-form",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5175/",
+      "expectedPort": 5175,
+      "title": "Signal Form",
+      "expectedTitleContains": "Signal Form",
+      "bodyTextSnippet": "SKIP TO PRACTICE SIGNAL FORM PRACTICE WORK CONTACT EXPERIMENTAL STUDIO SIGNAL FORM Identities that move. Scroll sets the volume. The pointer only inflects. PRACTICE A studio for a frequency, a room, an edition. Not a dashboard. The loud line is whichever one the scroll has reached. 01 THE PAGE IS TH",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 864,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "03-signal-form/desktop-after-scroll.png",
+      "site": "03-signal-form",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:5175/",
+      "expectedPort": 5175,
+      "title": "Signal Form",
+      "expectedTitleContains": "Signal Form",
+      "bodyTextSnippet": "SKIP TO PRACTICE SIGNAL FORM PRACTICE WORK CONTACT EXPERIMENTAL STUDIO SIGNAL FORM Identities that move. Scroll sets the volume. The pointer only inflects. PRACTICE A studio for a frequency, a room, an edition. Not a dashboard. The loud line is whichever one the scroll has reached. 01 THE PAGE IS TH",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 864,
+        "height": 900
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "03-signal-form/mobile-hero.png",
+      "site": "03-signal-form",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5175/",
+      "expectedPort": 5175,
+      "title": "Signal Form",
+      "expectedTitleContains": "Signal Form",
+      "bodyTextSnippet": "SKIP TO PRACTICE SIGNAL FORM PRACTICE WORK CONTACT EXPERIMENTAL STUDIO SIGNAL FORM Identities that move. Scroll sets the volume. The pointer only inflects. PRACTICE A studio for a frequency, a room, an edition. Not a dashboard. The loud line is whichever one the scroll has reached. 01 THE PAGE IS TH",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 390,
+        "height": 490
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    },
+    {
+      "file": "03-signal-form/mobile-scrolled.png",
+      "site": "03-signal-form",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5175/",
+      "expectedPort": 5175,
+      "title": "Signal Form",
+      "expectedTitleContains": "Signal Form",
+      "bodyTextSnippet": "SKIP TO PRACTICE SIGNAL FORM PRACTICE WORK CONTACT EXPERIMENTAL STUDIO SIGNAL FORM Identities that move. Scroll sets the volume. The pointer only inflects. PRACTICE A studio for a frequency, a room, an edition. Not a dashboard. The loud line is whichever one the scroll has reached. 01 THE PAGE IS TH",
+      "expectCanvas": true,
+      "canvasRect": {
+        "width": 390,
+        "height": 490
+      },
+      "consoleErrors": [],
+      "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+    }
+  ]
+}
