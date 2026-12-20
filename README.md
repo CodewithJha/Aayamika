@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/aayamika-logo.jpg" width="160" alt="Aayamika logo" />
+  <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/aayamika-logo.jpg" width="160" alt="Aayamika logo" />
 </p>
 
 <h1 align="center">Aayamika</h1>
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0" /></a>
-  <a href="https://github.com/CodewithJha/Aayamika/releases"><img src="https://img.shields.io/badge/version-v0.3.0-brightgreen.svg" alt="v0.3.0" /></a>
+  <a href="https://github.com/CodewithJha/Aayamika/releases"><img src="https://img.shields.io/badge/version-v0.4.1-brightgreen.svg" alt="v0.4.1" /></a>
   <a href="registries/resource-intel/README.md"><img src="https://img.shields.io/badge/Verified%20Registry-1%2C604%2B-0A7B6F.svg" alt="Verified Registry 1,604+" /></a>
   <a href="docs/DECISIONS.md"><img src="https://img.shields.io/badge/Zero%20Authored%203D-ADR--017-111111.svg" alt="Zero Authored 3D ADR-017" /></a>
   <a href="docs/AGENT_COMPATIBILITY.md"><img src="https://img.shields.io/badge/Agent%20Skills-Compatible-6E56CF.svg" alt="Agent Skills Compatible" /></a>
@@ -61,7 +61,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/showcases/nullframe-hero.png" alt="NULLFRAME hero" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/nullframe-hero.png" alt="NULLFRAME hero" />
       <p>
         <strong>NULLFRAME</strong><br />
         <code>"make a 3D indie game studio website"</code><br />
@@ -71,7 +71,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
       </p>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/showcases/kocha-house-hero.png" alt="KŌCHA HOUSE hero" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/kocha-house-hero.png" alt="KŌCHA HOUSE hero" />
       <p>
         <strong>KŌCHA HOUSE</strong><br />
         <code>"make a specialty matcha cafe website"</code><br />
@@ -83,7 +83,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/showcases/monolith-quarterly-hero.png" alt="MONOLITH QUARTERLY hero" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/monolith-quarterly-hero.png" alt="MONOLITH QUARTERLY hero" />
       <p>
         <strong>MONOLITH QUARTERLY</strong><br />
         <code>"make a boutique architecture magazine website"</code><br />
@@ -93,7 +93,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
       </p>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/showcases/maison-vaucher-hero.png" alt="MAISON VAUCHER hero" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/maison-vaucher-hero.png" alt="MAISON VAUCHER hero" />
       <p>
         <strong>MAISON VAUCHER</strong><br />
         <code>"make a luxury watch store website"</code><br />
@@ -105,7 +105,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/showcases/axon-kinetics-hero.png" alt="AXON KINETICS hero" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/axon-kinetics-hero.png" alt="AXON KINETICS hero" />
       <p>
         <strong>AXON KINETICS</strong><br />
         <code>"make a website for a robotics startup"</code><br />
@@ -115,7 +115,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
       </p>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/showcases/signal-devrel-hero.png" alt="SIGNAL // DEVREL hero" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/signal-devrel-hero.png" alt="SIGNAL // DEVREL hero" />
       <p>
         <strong>SIGNAL // DEVREL</strong><br />
         <code>"make a 3D website for a DevRel"</code><br />
@@ -127,7 +127,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
   </tr>
   <tr>
     <td width="50%" valign="top" colspan="2" align="center">
-      <img src="assets/showcases/kairo-tape-hero.png" alt="KAIRO // TAPE hero" width="50%" />
+      <img src="https://raw.githubusercontent.com/CodewithJha/Aayamika/master/assets/showcases/kairo-tape-hero.png" alt="KAIRO // TAPE hero" width="50%" />
       <p>
         <strong>KAIRO // TAPE</strong><br />
         <code>"make a 3D website for a music producer"</code><br />

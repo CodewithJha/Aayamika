@@ -1,6 +1,6 @@
 {
   "name": "aayamika",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Dimension-first 3D web design skill for AI coding agents (Cursor, Claude Code, Codex)",
   "license": "Apache-2.0",
   "type": "module",
