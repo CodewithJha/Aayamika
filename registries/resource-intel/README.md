@@ -1,6 +1,6 @@
 # Resource intelligence library
 
-Status: **active on `feat/resource-first-library`**. Master’s frozen Phase-1 seed (`registries/*.jsonl`) and `benchmarks/expanded/` seals remain historical evidence — do not rewrite freeze packs from here.
+Status: **active on `master` (v0.2.0)**. Frozen Phase-1 seed (`registries/*.jsonl`) and `benchmarks/expanded/` seals remain historical evidence — do not rewrite freeze packs from here.
 
 ## Direction
 
@@ -28,7 +28,7 @@ Do not fabricate verification. Unknown license → leave `pending` or move to `r
 
 ## Progressive retrieval (runtime)
 
-Requirements → shortlist with `.agents/skills/aayamika/scripts/search_resources.py` (category, keyword, role, framework, license; default 8; deterministic relevance order; `--role` prefers item-level components) → inspect finalists → select → fetch → customize → integrate → verify. Resolution: `$AAYAMIKA_REGISTRY` if set, else walk-up from the script for `registries/resource-intel` (skill-vendored copy OK) — not the shell cwd. If it cannot see a registry, filter the JSONL by hand and do not load whole catalogs into chat. See skill `references/resources.md`.
+Requirements → shortlist with `.agents/skills/aayamika/scripts/search_resources.py` (category, keyword/`--query`, role, framework, license; default 8; deterministic relevance order; `--role` prefers item-level components; multi-word queries use token-overlap + layman synonyms) → inspect finalists → select → fetch → customize → integrate → verify. Resolution: `$AAYAMIKA_REGISTRY` if set, else walk-up from the script for `registries/resource-intel` (skill-vendored copy OK) — not the shell cwd. If it cannot see a registry, filter the JSONL by hand and do not load whole catalogs into chat. See skill `references/resources-and-3d.md`.
 
 ## Counting rules
 
@@ -37,16 +37,16 @@ Requirements → shortlist with `.agents/skills/aayamika/scripts/search_resource
 - Deduplicate by normalized `canonicalUrl`.
 - Never pad toward a quota.
 
-## Snapshot (2026-12-15, branch `feat/resource-first-library`)
+## Snapshot (2026-12-20, `master` / v0.2.0)
 
 | File | Count | Notes |
 |---|---:|---|
-| `verified-reusable.jsonl` | **1000** | Includes 308 promotions via GitHub license API SPDX fetch |
+| `verified-reusable.jsonl` | **1006** | Includes prior GitHub license API SPDX promotions; frameworks backfilled only from explicit id/name/url/notes/tags signals |
 | `pending.jsonl` | **598** | Not install-safe; id collisions fixed (`spline-design` vs `spline-runtime`) |
-| **Reusable sources (verified+pending)** | **1598** | Verified hit ≈1000 target; do not pad further |
+| **Reusable sources (verified+pending)** | **1604** | Do not pad toward a quota |
 | `study-only.jsonl` | 127 | Inspiration; excluded from reusable total |
 | `rejected.jsonl` | 20 | Weak signal / reuse-forbidden |
-| `components.jsonl` | **409** | Catalog-extracted from verified parents (Drei, postprocessing, A-Frame kits, etc.) |
+| `components.jsonl` | **418** | Catalog-extracted from verified parents (Drei, postprocessing, A-Frame kits, etc.) |
 
 ### Category coverage (rough, multi-label, verified)
 
@@ -62,7 +62,7 @@ Noise: `immersive` still over-tagged on some GitHub harvest rows — soft signal
 - License promotion used GitHub `/license` API only; non-GitHub pending (CDN catalogs, design tools) largely remain pending.
 - 94 GitHub 404s + 65 no-SPDX during promotion batch left as pending (not invented).
 - Product-class SKU libraries (bike/tap) still scarce.
-- Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** on `feat/resource-first-library` (2026-12-15) under `showcases/`. Stop mass harvesting; no Phase 4 packaging. Preserve frozen `benchmarks/expanded/` evidence.
+- Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** under `showcases/` (headed GPU QA manifest + `verify_qa.py`). Stop mass harvesting. Preserve frozen `benchmarks/expanded/` evidence.
 
 ### Showcase validation (executed)
 

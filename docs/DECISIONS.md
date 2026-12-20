@@ -56,7 +56,7 @@ Consequences: simple contributions; complex joins and transactions are intention
 
 Status: **Proposed** (runtime narrowed by ADR-017)
 
-Decision: use hard filters and token matching. Runtime shortlist order is lightweight deterministic relevance in `search_resources.py` (exact role, item-level components when `--role` is set, verified status, lexical fit) — **not** a weighted product ranker. Experimental weighted scoring / diversity reranking stay deferred.
+Decision: use hard filters and token-overlap matching (multi-word layman queries + synonym expansions; `--role` stays exact). Runtime shortlist order is lightweight deterministic relevance in `search_resources.py` (exact role, item-level components when `--role` is set, verified status, lexical fit) — **not** a weighted product ranker. Experimental weighted scoring / diversity reranking stay deferred.
 
 Alternatives: local embeddings; hosted vector database; learned ranker; full weighted scoring engine.
 
@@ -218,7 +218,7 @@ Alternatives: keep procedural fallback (Phase-1/r2 path); ship a component facto
 
 Reason: r2 showed SKU briefs falling through to procedural meshes; the product vision is reuse + craft customization, not mesh invention. Runtime must stay portable — local JSONL metadata + deterministic filters; Firecrawl/Exa are build/maintain tools only.
 
-Consequences: skill refs and registries on this branch supersede procedural-fallback wording for new work; frozen master benchmarks (`benchmarks/expanded/` and related seals) remain historical evidence — do not rewrite or delete. Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** under `showcases/` on `feat/resource-first-library` (2026-12-15). Stop mass harvesting; no Phase 4 packaging. Eval scores stay pending — do not invent effectiveness claims.
+Consequences: skill refs and registries supersede procedural-fallback wording for new work; frozen benchmarks (`benchmarks/expanded/` and related seals) remain historical evidence — do not rewrite or delete. Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** under `showcases/` (headed GPU QA + `verify_qa.py`). Stop mass harvesting. Eval scores stay pending — do not invent effectiveness claims.
 
 ## Decision approval queue
 

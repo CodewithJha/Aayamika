@@ -46,6 +46,9 @@ python3 scripts/search_resources.py --category scroll-3d --framework r3f --licen
 # particles (do not AND unrelated roles)
 python3 scripts/search_resources.py --category particles --keyword particle --framework three --limit 8 --kind sources
 
+# layman multi-word (--query aliases --keyword; token overlap + synonyms)
+python3 scripts/search_resources.py --query "ecommerce cart drawer" --limit 5
+
 python3 scripts/search_resources.py --self-check
 ```
 
@@ -83,7 +86,7 @@ Exit `0` on pass, `1` on fail. Showcase evidence lives under `showcases/_qa/`.
 
 ## Showcases
 
-Exactly three immersive sites on `feat/resource-first-library`. Zero newly authored 3D components at validation time. Item-level credits: each site’s `PROVENANCE.md`. Screenshots: `showcases/_qa/`.
+Exactly three immersive sites on `master`. Zero newly authored 3D components at validation time. Item-level credits: each site’s `PROVENANCE.md`. Screenshots: `showcases/_qa/`.
 
 | # | Site | Brief | Notes |
 |---|---|---|---|

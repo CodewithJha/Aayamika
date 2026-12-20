@@ -32,19 +32,72 @@ COPYLEFT_PREFIXES = (
     "EUPL-",
     "CC-BY-SA-",
 )
-# Compact static groups so single-token queries hit obvious aliases.
+# Compact static groups so single-token / layman queries hit obvious aliases.
 _SYNONYM_GROUPS = (
     ("perfume", "fragrance", "scent", "sillage"),
     ("car", "automotive", "vehicle"),
     ("fluid", "smoke", "liquid", "water"),
     ("particle", "nebula", "stars"),
     ("scroll", "parallax", "lenis"),
+    # Layman brief expansions (overlap scoring — do not require every synonym).
+    (
+        "ecommerce",
+        "e-commerce",
+        "store",
+        "product",
+        "cart",
+        "drawer",
+        "carousel",
+        "shop",
+    ),
+    ("edtech", "education", "interactive", "tabs", "accordion", "learning"),
+    ("portfolio", "gallery", "scroll", "motion", "webgl"),
+    ("blog", "editorial", "typography", "markdown"),
+    ("landing", "hero", "scroll-hero", "motion"),
 )
 SYNONYMS = {
     word: tuple(other for other in group if other != word)
     for group in _SYNONYM_GROUPS
     for word in group
 }
+# Hinglish / filler tokens that must not zero out multi-word layman queries.
+STOPWORDS = frozenset(
+    {
+        "a",
+        "an",
+        "and",
+        "app",
+        "apps",
+        "around",
+        "bana",
+        "banao",
+        "build",
+        "create",
+        "for",
+        "in",
+        "ka",
+        "ke",
+        "ki",
+        "like",
+        "make",
+        "of",
+        "on",
+        "or",
+        "page",
+        "pages",
+        "please",
+        "se",
+        "site",
+        "sites",
+        "the",
+        "to",
+        "using",
+        "want",
+        "website",
+        "websites",
+        "with",
+    }
+)
 
 
 def die(msg: str) -> None:
@@ -95,16 +148,27 @@ def as_list(value) -> list:
 
 
 def words(query: str) -> list:
+    """Split on whitespace/punctuation but keep hyphenated compounds (scroll-hero)."""
     out, cur = [], []
     for ch in query.casefold():
-        if ch.isalnum():
+        if ch.isalnum() or ch == "-":
             cur.append(ch)
         elif cur:
-            out.append("".join(cur))
+            tok = "".join(cur).strip("-")
+            if len(tok) >= 2:
+                out.append(tok)
             cur = []
     if cur:
-        out.append("".join(cur))
-    return [w for w in out if len(w) >= 2]
+        tok = "".join(cur).strip("-")
+        if len(tok) >= 2:
+            out.append(tok)
+    return out
+
+
+def content_words(query: str) -> list:
+    """Alphanumeric tokens with layman/Hinglish stopwords removed."""
+    toks = [w for w in words(query) if w not in STOPWORDS]
+    return toks or words(query)
 
 
 def blob(rec: dict) -> str:
@@ -124,9 +188,11 @@ def has_token(values, needle: str) -> bool:
     return any(str(item).casefold() == want for item in as_list(values))
 
 
-def token_in_text(token: str, text: str) -> bool:
+def token_in_text(token: str, text: str, *, use_synonyms: bool = True) -> bool:
     if token in text:
         return True
+    if not use_synonyms:
+        return False
     return any(syn in text for syn in SYNONYMS.get(token, ()))
 
 
@@ -158,11 +224,24 @@ def matches(rec: dict, filt: dict) -> bool:
         if str(rec.get("license") or "").casefold() != filt["license"].casefold():
             return False
     text = blob(rec)
-    for key in ("keyword", "role"):
-        if not filt.get(key):
-            continue
-        tokens = words(filt[key])
-        if not tokens or not all(token_in_text(token, text) for token in tokens):
+    # --role: exact componentRole (or literal token hit). No layman synonyms —
+    # those would map scroll-hero → hero and false-positive whole engines.
+    if filt.get("role"):
+        want = filt["role"].casefold().strip()
+        role = str(rec.get("componentRole") or "").casefold()
+        tokens = content_words(filt["role"])
+        if role == want:
+            pass
+        elif tokens and all(
+            token_in_text(token, text, use_synonyms=False) for token in tokens
+        ):
+            pass
+        else:
+            return False
+    # --keyword: token overlap + synonyms so layman multi-word briefs still hit.
+    if filt.get("keyword"):
+        tokens = content_words(filt["keyword"])
+        if not tokens or not any(token_in_text(token, text) for token in tokens):
             return False
     return True
 
@@ -198,8 +277,13 @@ def relevance(rec: dict, filt: dict) -> tuple:
     if kw:
         name_id = f"{rec.get('id') or ''} {rec.get('name') or ''}".casefold()
         text = blob(rec)
-        score += 6 * sum(1 for t in words(kw) if token_in_text(t, name_id))
-        score += 2 * sum(1 for t in words(kw) if token_in_text(t, text))
+        toks = content_words(kw)
+        hit = sum(1 for t in toks if token_in_text(t, text))
+        # Overlap fraction rewards multi-token queries without requiring AND.
+        if toks:
+            score += int(20 * hit / len(toks))
+        score += 6 * sum(1 for t in toks if token_in_text(t, name_id))
+        score += 2 * hit
     if filt.get("category") and has_token(rec.get("categories"), filt["category"]):
         score += 10
     verified = str(rec.get("verificationStatus") or "").casefold() == "verified"
@@ -499,6 +583,97 @@ def self_check() -> int:
     query_hits = json.loads(buf.getvalue())
     assert query_hits and isinstance(query_hits, list), "--query alias"
     print("ok: --query aliases --keyword")
+
+    # Multi-word + layman overlap (must not AND-fail to zero hits)
+    multi_queries = (
+        "3d product viewer",
+        "ecommerce cart drawer",
+        "scroll animation",
+        "red green",
+        "ecommerce website banao",
+        "red green ecommerce",
+        "ai coding startup",
+        "3d motion portfolio",
+    )
+    for q in multi_queries:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            assert main(["--query", q, "--limit", "5"]) == 0, q
+        hits = json.loads(buf.getvalue())
+        assert isinstance(hits, list) and hits, f"multi-word empty: {q!r}"
+        assert all(h.get("verificationStatus") == "verified" for h in hits), q
+    print("ok: multi-word / layman overlap queries")
+
+    # Unknown query → empty list, no traceback
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert main(["--query", "zzzzqwerty-no-such-resource-xyz", "--limit", "5"]) == 0
+    assert json.loads(buf.getvalue()) == []
+    print("ok: unknown query returns []")
+
+    # Empty filter must fail cleanly via argparse (no traceback)
+    try:
+        main([])
+        raise AssertionError("expected SystemExit for empty filters")
+    except SystemExit as exc:
+        assert exc.code not in (0, None)
+    print("ok: empty filters exit non-zero without traceback")
+
+    # --role drawer (UI) and --role scroll-hero
+    if has_components:
+        for role in ("drawer", "scroll-hero"):
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                assert main(["--role", role, "--limit", "5"]) == 0, role
+            role_hits = json.loads(buf.getvalue())
+            assert role_hits and all(
+                h.get("verificationStatus") == "verified" for h in role_hits
+            ), role
+        print("ok: --role drawer + scroll-hero")
+
+    # --allow-copyleft / --include-study CLI smoke (when catalogs exist)
+    if has_full:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            assert (
+                main(
+                    [
+                        "--keyword",
+                        "shader",
+                        "--license",
+                        "GPL-3.0",
+                        "--allow-copyleft",
+                        "--limit",
+                        "3",
+                        "--kind",
+                        "sources",
+                    ]
+                )
+                == 0
+            )
+        assert json.loads(buf.getvalue())
+        print("ok: --allow-copyleft CLI")
+    if has_study:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            assert (
+                main(
+                    [
+                        "--keyword",
+                        "active-theory",
+                        "--status",
+                        "all",
+                        "--include-study",
+                        "--limit",
+                        "3",
+                        "--kind",
+                        "sources",
+                    ]
+                )
+                == 0
+            )
+        assert any(h.get("id") == "active-theory" for h in json.loads(buf.getvalue()))
+        print("ok: --include-study CLI")
 
     print("self-check ok")
     return 0

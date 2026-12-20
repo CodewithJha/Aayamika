@@ -105,8 +105,8 @@ References contain human-readable reasoning policies: design diversity, project 
 
 **Confirmed (resource-first slice).** Portable Python utilities live under `.agents/skills/aayamika/scripts/`:
 
-- `search_resources.py` — filter `registries/resource-intel/` (category, role, framework, license; deterministic relevance order; compact JSON shortlist);
-- `verify_qa.py` — validate QA record integrity against the browser-QA contract (mandatory round spend, leftover highs, evidence claims).
+- `search_resources.py` — filter `registries/resource-intel/` (category, `--keyword`/`--query`, role, framework, license; token-overlap + layman synonyms; deterministic relevance order; compact JSON shortlist);
+- `verify_qa.py` — validate QA capture manifests / PNG dirs (blank/solid PNG variance, ports, titles, canvas/`no3d`, console/page errors, duplicate hashes).
 
 Scripts do not choose designs, edit the target project, install packages, download executable code, or start a service. No Node.js runtime is required for these utilities. Speculative `.mjs` helpers (`validate.mjs`, `search-registry.mjs`, `compare-dna.mjs`, `summarize-qa.mjs`) are **not** shipped.
 
@@ -217,7 +217,7 @@ Aayamika/
 │   │   └── browser-qa.md            # Engine 7 checks and iteration
 │   └── scripts/
 │       ├── search_resources.py      # Filter registries/resource-intel/
-│       └── verify_qa.py             # QA record integrity checks
+│       └── verify_qa.py             # Capture manifest / PNG guardrail
 ├── registries/
 │   └── resource-intel/              # Primary runtime index (verified + pending)
 ├── showcases/                       # Resource-first validation sites

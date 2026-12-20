@@ -50,7 +50,8 @@ Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. T
 ```bash
 python3 scripts/search_resources.py --keyword "perfume bottle" --limit 5
 python3 scripts/search_resources.py --role scroll-hero --limit 5
-# --query is an alias for --keyword
+python3 scripts/search_resources.py --query "ecommerce website banao" --limit 5
+# --query aliases --keyword; multi-word uses token overlap + layman synonyms
 ```
 
 ## Layman-prompt expansion (mandatory first step)

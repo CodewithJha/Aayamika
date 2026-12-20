@@ -36,6 +36,8 @@ VITE_ERROR_MARKERS = (
 MIN_LUMA_STD = 8.0
 # Sample stride keeps large PNGs cheap while still catching solid frames.
 SAMPLE_STRIDE = 8
+# Reject empty / truncated PNG stubs.
+MIN_PNG_BYTES = 64
 
 
 def die(msg: str, code: int = 1) -> None:
@@ -230,6 +232,8 @@ def check_capture(
     if not data:
         fail("empty_file", "PNG is empty")
         return issues
+    if len(data) < MIN_PNG_BYTES:
+        fail("tiny_file", f"PNG too small ({len(data)} < {MIN_PNG_BYTES} bytes)")
 
     try:
         w, h, _bit, _ct = read_ihdr(data)
@@ -301,8 +305,25 @@ def check_capture(
                 f"title {title!r} missing expectedTitleContains {expected_title!r}",
             )
 
-    if entry.get("expectCanvas") is True:
-        rect = entry.get("canvasRect") or {}
+    # 3D-by-default: require non-zero canvasRect unless explicit 2D opt-out.
+    # Directory-mode stubs (file/site/viewport only) skip the canvas gate.
+    no3d = entry.get("no3d") is True
+    file_only = not any(
+        key in entry
+        for key in (
+            "url",
+            "title",
+            "expectCanvas",
+            "canvasRect",
+            "consoleErrors",
+            "pageErrors",
+            "expectedPort",
+            "bodyTextSnippet",
+            "no3d",
+        )
+    )
+    if not no3d and not file_only:
+        rect = entry.get("canvasRect")
         cw = rect.get("width") if isinstance(rect, dict) else None
         ch = rect.get("height") if isinstance(rect, dict) else None
         try:
@@ -313,16 +334,18 @@ def check_capture(
         if cw_f <= 0 or ch_f <= 0:
             fail(
                 "zero_canvas",
-                f"expectCanvas true but canvasRect is {rect!r}",
+                f"3D capture requires non-zero canvasRect (got {rect!r}); "
+                f'set "no3d": true only for explicit 2D / no-3D briefs',
             )
 
-    errors = entry.get("consoleErrors")
-    if errors is None:
-        pass
-    elif not isinstance(errors, list):
-        fail("console_errors", "consoleErrors must be a list")
-    elif len(errors) > 0:
-        fail("console_errors", f"consoleErrors not empty ({len(errors)})")
+    for err_key, code in (("consoleErrors", "console_errors"), ("pageErrors", "page_errors")):
+        errors = entry.get(err_key)
+        if errors is None:
+            continue
+        if not isinstance(errors, list):
+            fail(code, f"{err_key} must be a list")
+        elif len(errors) > 0:
+            fail(code, f"{err_key} not empty ({len(errors)})")
 
     return issues
 
@@ -428,18 +451,21 @@ def self_check() -> int:
         root = Path(tmp)
         good = root / "good.png"
         blank = root / "blank.png"
+        blank_white = root / "blank-white.png"
+        missing = root / "missing.png"
         dup_a = root / "site-a" / "hero.png"
         dup_b = root / "site-b" / "hero.png"
         dup_a.parent.mkdir()
         dup_b.parent.mkdir()
         noisy_png(good, 64, 48, seed=7)
         solid_png(blank, 64, 48, (12, 12, 12))
+        solid_png(blank_white, 64, 48, (255, 255, 255))
         noisy_png(dup_a, 32, 32, seed=99)
         # identical bytes across sites
         dup_b.write_bytes(dup_a.read_bytes())
 
         expect_pass(
-            "high-variance",
+            "high-variance-3d",
             run_checks(
                 [
                     {
@@ -454,6 +480,30 @@ def self_check() -> int:
                         "canvasRect": {"width": 640, "height": 400},
                         "bodyTextSnippet": "Welcome to the demo",
                         "consoleErrors": [],
+                        "pageErrors": [],
+                    }
+                ],
+                root,
+            ),
+        )
+
+        expect_pass(
+            "no3d-null-canvas",
+            run_checks(
+                [
+                    {
+                        "file": "good.png",
+                        "site": "demo-2d",
+                        "viewport": {"width": 64, "height": 48},
+                        "url": "http://127.0.0.1:5173/",
+                        "expectedPort": 5173,
+                        "title": "2D Only",
+                        "expectedTitleContains": "2D",
+                        "no3d": True,
+                        "canvasRect": None,
+                        "bodyTextSnippet": "No WebGL on this page",
+                        "consoleErrors": [],
+                        "pageErrors": [],
                     }
                 ],
                 root,
@@ -461,10 +511,29 @@ def self_check() -> int:
         )
 
         expect_fail(
-            "blank",
+            "blank-black",
             run_checks([{"file": "blank.png", "site": "demo", "viewport": "64x48"}], root),
             "low_variance",
         )
+
+        expect_fail(
+            "blank-white",
+            run_checks(
+                [{"file": "blank-white.png", "site": "demo", "viewport": "64x48"}],
+                root,
+            ),
+            "low_variance",
+        )
+
+        expect_fail(
+            "missing-file",
+            run_checks(
+                [{"file": "missing.png", "site": "demo", "viewport": "64x48"}],
+                root,
+            ),
+            "missing_file",
+        )
+        assert not missing.exists()
 
         expect_fail(
             "duplicate",
@@ -489,6 +558,7 @@ def self_check() -> int:
                         "url": "http://127.0.0.1:5175/",
                         "expectedPort": 5175,
                         "bodyTextSnippet": "This hidden browser tab was reset by the host",
+                        "canvasRect": {"width": 100, "height": 100},
                         "consoleErrors": [],
                     }
                 ],
@@ -506,6 +576,7 @@ def self_check() -> int:
                         "site": "demo",
                         "url": "http://127.0.0.1:5173/",
                         "expectedPort": 5175,
+                        "canvasRect": {"width": 100, "height": 100},
                         "consoleErrors": [],
                     }
                 ],
@@ -523,7 +594,6 @@ def self_check() -> int:
                         "site": "demo",
                         "url": "http://127.0.0.1:5173/",
                         "expectedPort": 5173,
-                        "expectCanvas": True,
                         "canvasRect": {"width": 0, "height": 0},
                         "consoleErrors": [],
                     }
@@ -531,6 +601,61 @@ def self_check() -> int:
                 root,
             ),
             "zero_canvas",
+        )
+
+        expect_fail(
+            "null-canvas-without-no3d",
+            run_checks(
+                [
+                    {
+                        "file": "good.png",
+                        "site": "demo",
+                        "url": "http://127.0.0.1:5173/",
+                        "expectedPort": 5173,
+                        "canvasRect": None,
+                        "consoleErrors": [],
+                    }
+                ],
+                root,
+            ),
+            "zero_canvas",
+        )
+
+        expect_fail(
+            "console-error",
+            run_checks(
+                [
+                    {
+                        "file": "good.png",
+                        "site": "demo",
+                        "url": "http://127.0.0.1:5173/",
+                        "expectedPort": 5173,
+                        "canvasRect": {"width": 100, "height": 100},
+                        "consoleErrors": ["Uncaught TypeError: boom"],
+                    }
+                ],
+                root,
+            ),
+            "console_errors",
+        )
+
+        expect_fail(
+            "page-error",
+            run_checks(
+                [
+                    {
+                        "file": "good.png",
+                        "site": "demo",
+                        "url": "http://127.0.0.1:5173/",
+                        "expectedPort": 5173,
+                        "canvasRect": {"width": 100, "height": 100},
+                        "pageErrors": ["Page crashed"],
+                        "consoleErrors": [],
+                    }
+                ],
+                root,
+            ),
+            "page_errors",
         )
 
         # data: url gate
@@ -542,6 +667,7 @@ def self_check() -> int:
                         "file": "good.png",
                         "site": "demo",
                         "url": "data:text/html,reset",
+                        "canvasRect": {"width": 100, "height": 100},
                         "consoleErrors": [],
                     }
                 ],

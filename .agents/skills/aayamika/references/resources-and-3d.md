@@ -60,6 +60,27 @@ Browsers cap concurrent WebGL contexts. **Do not** mount a separate `<Canvas>` /
 | **R3F `<Canvas>` + Drei `<View>` portals** | React already in host; 3–6 section-bound interactive scenes | One root `<Canvas>` (event source on `document` or a full-page wrapper). Each DOM slot gets a Drei `<View>` that portals into the shared context. Share loaders, HDRI/`Environment`, and lights where possible. |
 | **One persistent scroll-choreographed `<Canvas>`** | Vanilla three.js or a single full-bleed stage with multiple models | One renderer + one scene (or layered groups). Multiple sourced CC0 glTF models. Drive camera keyframes / object focus from scroll progress (Lenis + `useFrame` / ScrollTrigger). Pause offscreen work; dispose GPU resources on unmount. |
 
+### Canonical Drei v10 / R3F v9 multi-`<View>` pattern (copy this)
+
+**Gotcha (KRONOS Round 1):** blank viewports when (1) `<Environment>` suspends **outside** `<Suspense>`, or (2) `<View track={ref}>` is nested **inside** its own tracked DOM node. Use Drei’s `className` View + a single root `<View.Port />` canvas instead:
+
+```tsx
+{/* Drei v10 + R3F v9 — one shared WebGL context, N DOM views */}
+<div ref={containerRef} className="relative">
+  <div className="h-[50vh]"><View className="h-full w-full">
+    <Suspense fallback={null}><Environment preset="city" /><ModelA /></Suspense>
+  </View></div>
+  <div className="h-[50vh]"><View className="h-full w-full">
+    <Suspense fallback={null}><Environment preset="warehouse" /><ModelB /></Suspense>
+  </View></div>
+  <Canvas eventSource={containerRef} className="!fixed inset-0 !pointer-events-none">
+    <View.Port />
+  </Canvas>
+</div>
+```
+
+Rules: wrap every suspending child (`Environment`, `useGLTF` models, HDRI) in `<Suspense fallback={null}>`; never put `<View track={ref}>` inside the tracked div; one `<Canvas eventSource={…}>` + `<View.Port />` owns the GL context.
+
 **Performance contract:** target ~60fps on a mid-tier laptop with 3–6 interactive moments. Share geometry/material caches; prefer compressed glTF (Draco/meshopt) from Poly Haven / Sketchfab CC0; throttle pixel ratio; respect `prefers-reduced-motion` (static framed pose + no auto-orbit).
 
 **Forbidden:** one WebGL context per card; newly authored procedural meshes “to fill the quota”; custom GLSL to fake a second scene.
