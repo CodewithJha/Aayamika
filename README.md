@@ -5,7 +5,7 @@
 <h1 align="center">Aayamika</h1>
 
 <p align="center">
-  <em>Dimension-first 3D web design skill for AI coding agents — turn a 5-word prompt into an art-directed, multi-3D website with zero template monoculture.</em>
+  <em>Dimension-first 3D web design and UI design skill for AI coding agents (Cursor, Claude Code, Codex) — turn a 5-word prompt into an art-directed, modern website with zero template monoculture.</em>
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
   <a href="docs/DECISIONS.md"><img src="https://img.shields.io/badge/Zero%20Authored%203D-ADR--017-111111.svg" alt="Zero Authored 3D ADR-017" /></a>
   <a href="docs/AGENT_COMPATIBILITY.md"><img src="https://img.shields.io/badge/Agent%20Skills-Compatible-6E56CF.svg" alt="Agent Skills Compatible" /></a>
 </p>
+
+Aayamika is an open-source **frontend design system for creative web design**: it guides AI coding agents through website design, UI design, and 3D websites built with Three.js, React Three Fiber, and WebGL.
 
 ---
 
@@ -52,7 +54,7 @@ From a clone: `node bin/aayamika.mjs` or `./install.sh --local` (optional `--des
 
 ---
 
-## Real Websites from 5-Word Prompts (Visual Gallery)
+## Real Websites from 5-Word Prompts (3D Web Design Gallery)
 
 Same skill. Seven layman prompts. **Distinct structural archetypes** — no sticky-top-bar + boxed-split-hero monoculture.
 
@@ -141,7 +143,7 @@ Same skill. Seven layman prompts. **Distinct structural archetypes** — no stic
 
 ---
 
-## Why Aayamika?
+## Why Aayamika for 3D Website and UI Design?
 
 | | Generic AI prompting | **Aayamika** |
 |---|---|---|
@@ -172,7 +174,7 @@ Silence on 3D is **not** an opt-out. Only `"2D only"` / `"no 3D"` skips the mult
 
 ---
 
-## How It Works
+## How It Works: From Prompt to Modern Website
 
 ```mermaid
 flowchart LR
