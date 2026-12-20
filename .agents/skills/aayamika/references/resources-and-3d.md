@@ -62,24 +62,35 @@ Browsers cap concurrent WebGL contexts. **Do not** mount a separate `<Canvas>` /
 
 ### Canonical Drei v10 / R3F v9 multi-`<View>` pattern (copy this)
 
-**Gotcha (KRONOS Round 1):** blank viewports when (1) `<Environment>` suspends **outside** `<Suspense>`, or (2) `<View track={ref}>` is nested **inside** its own tracked DOM node. Use Drei’s `className` View + a single root `<View.Port />` canvas instead:
+**Gotchas:** blank viewports when (1) `<Environment>` suspends **outside** `<Suspense>`, (2) `<View track={ref}>` is used outside `<Canvas>` (`HtmlView` ignores `track` → 0px stages), or (3) the shared `<Canvas>` sits under opaque section/card `z-index` and lower stages never paint. Use Drei’s `className` View + one fixed `View.Port` canvas:
 
 ```tsx
 {/* Drei v10 + R3F v9 — one shared WebGL context, N DOM views */}
-<div ref={containerRef} className="relative">
-  <div className="h-[50vh]"><View className="h-full w-full">
-    <Suspense fallback={null}><Environment preset="city" /><ModelA /></Suspense>
-  </View></div>
-  <div className="h-[50vh]"><View className="h-full w-full">
-    <Suspense fallback={null}><Environment preset="warehouse" /><ModelB /></Suspense>
-  </View></div>
-  <Canvas eventSource={containerRef} className="!fixed inset-0 !pointer-events-none">
-    <View.Port />
-  </Canvas>
-</div>
+const containerRef = useRef<HTMLDivElement>(null!) // React 18: useRef(null) fails MutableRefObject<HTMLElement>
+return (
+  <div ref={containerRef} className="relative">
+    <div className="h-[50vh]"><View className="h-full w-full">
+      <Suspense fallback={null}>
+        <Environment preset="city" /><ModelA />
+        <ContactShadows frames={1} />{/* bake once — avoids SwiftShader screenshot timeouts */}
+      </Suspense>
+    </View></div>
+    <div className="h-[50vh]"><View className="h-full w-full">
+      <Suspense fallback={null}><Environment preset="warehouse" /><ModelB /><ContactShadows frames={1} /></Suspense>
+    </View></div>
+    {/* zIndex 15: above opaque section/card backgrounds; below sticky headers/drawers (>=30) */}
+    <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 15 }}>
+      <Canvas eventSource={containerRef} style={{ width: "100%", height: "100%" }}>
+        <View.Port />
+      </Canvas>
+    </div>
+  </div>
+)
 ```
 
-Rules: wrap every suspending child (`Environment`, `useGLTF` models, HDRI) in `<Suspense fallback={null}>`; never put `<View track={ref}>` inside the tracked div; one `<Canvas eventSource={…}>` + `<View.Port />` owns the GL context.
+Rules: wrap every suspending child (`Environment`, `useGLTF`, HDRI) in `<Suspense fallback={null}>`; render `<View className="…">` directly — **never** `track={ref}` outside `<Canvas>`; one `eventSource={containerRef}` + `<View.Port />` owns the GL context; keep the canvas fixed layer above opaque cards (`zIndex: 15`) and below sticky chrome (`zIndex >= 30`); prefer `<ContactShadows frames={1} />` when baking is enough.
+
+**Poly Haven category verification:** before downloading a model, inspect `categories` + `tags` from `https://api.polyhaven.com/assets?t=models` — never trust the slug alone (`ClassicConsole_01` is an antique wooden table, not a computer console).
 
 **Performance contract:** target ~60fps on a mid-tier laptop with 3–6 interactive moments. Share geometry/material caches; prefer compressed glTF (Draco/meshopt) from Poly Haven / Sketchfab CC0; throttle pixel ratio; respect `prefers-reduced-motion` (static framed pose + no auto-orbit).
 

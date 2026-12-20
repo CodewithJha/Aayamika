@@ -12,7 +12,7 @@ Tool order: host browser → existing project Playwright/other suite → user-gu
 
 **Serialize QA.** One browser lock, one `viewId`, one site at a time. `browser_tabs` list first. Parallel MCP sessions share the same Electron tab set and will contaminate each other’s captures (Phase 1: accidental lock of the other port). Unlock when finished.
 
-**Mechanical capture guard (required before claiming QA pass):** after screenshots and a per-capture JSON manifest exist, run `python3 scripts/verify_qa.py <manifest-or-qa-dir>` from this skill root. It fails blank/solid PNGs, cross-site duplicate hashes, `data:` / reset-tab / Vite error bodies, wrong ports, empty titles, zero-area canvases (unless `"no3d": true` for explicit 2D / no-3D briefs), and non-empty `consoleErrors` / `pageErrors`. Use `--self-check` to confirm the script itself. A green build plus unchecked PNGs is still not a pass.
+**Mechanical capture guard (required before claiming QA pass):** after screenshots and a per-capture JSON manifest exist, run `python3 scripts/verify_qa.py <manifest-or-qa-dir>` from this skill root. It fails blank/solid PNGs, cross-site duplicate hashes, `data:` / reset-tab / Vite error bodies, wrong ports, empty titles, zero-area canvases (unless `"no3d": true` for explicit 2D / no-3D briefs), empty `canvasNonEmptyPixels` / low `stageLumaStds` when present, and non-empty `consoleErrors` / `pageErrors`. Use `--self-check` to confirm the script itself. A green build plus unchecked PNGs is still not a pass.
 
 ### Canonical `_qa/manifest.json` shape
 
@@ -32,11 +32,22 @@ Tool order: host browser → existing project Playwright/other suite → user-gu
       "bodyTextSnippet": "Welcome to the demo",
       "expectCanvas": true,
       "canvasRect": { "width": 800, "height": 600 },
+      "canvasNonEmptyPixels": 120000,
+      "stageLumaStds": [
+        { "name": "hero", "std": 28.4 },
+        { "name": "feature-b", "std": 19.1 }
+      ],
       "consoleErrors": [],
       "pageErrors": []
     }
   ]
 }
+```
+
+**Explicit 2D / no-3D opt-out** (only when the brief said `"2D only"` / `"no 3D"`):
+
+```json
+{ "no3d": true, "expectCanvas": false, "canvasRect": null, "consoleErrors": [], "pageErrors": [] }
 ```
 
 | Field | Role |
@@ -47,6 +58,8 @@ Tool order: host browser → existing project Playwright/other suite → user-gu
 | `bodyTextSnippet` | Page text sample — must not contain reset/Vite-error markers |
 | `canvasRect` | Required non-zero width/height for 3D captures; `null` allowed only when `no3d` is true |
 | `no3d` | Explicit 2D / no-3D opt-out (`true` only when the brief asked for no 3D) |
+| `canvasNonEmptyPixels` | Optional int; when present with `expectCanvas` and not `no3d`, must be `> 0` |
+| `stageLumaStds` | Optional list of `{name, std}` or floats; any stage with `std < 2.0` fails (blank/occluded `<View>`) |
 | `consoleErrors` / `pageErrors` | Must be `[]` when present |
 
 ## Six separate capabilities
@@ -98,7 +111,7 @@ Orbit FPS, physical-device GPU, and field CWV stay `blocked` unless a tool actua
 
 **B Console:** uncaught errors, hydration, shader/context-loss, decoder failures. Ignore a warning only with a reason.
 
-**C Responsive:** overflow, clip, overlap, off-screen controls, touch targets; identity transforms rather than scales. At **390**, inspect TOC, grids, and rails: titles/authors must not interleave; columns and nav must stay readable.
+**C Responsive:** overflow, clip, overlap, off-screen controls, touch targets; identity transforms rather than scales. At **390**, inspect TOC, grids, rails, and **header/topbar**: titles/authors must not interleave; columns and nav must stay readable. **Warning:** `overflow-x: hidden` on `html, body` masks `document.documentElement.scrollWidth` overflow — also verify header/topbar children with `el.getBoundingClientRect().right <= window.innerWidth` on 390px mobile.
 
 **D Interaction / a11y:** key journeys, keyboard order, visible focus (see Electron table), reduced motion still complete, canvas has a name and semantic alternative. Contrast of text/nav/wordmark must hold. Dismissed UI must not still paint.
 

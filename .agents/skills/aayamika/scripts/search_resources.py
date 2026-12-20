@@ -51,9 +51,16 @@ _SYNONYM_GROUPS = (
         "shop",
     ),
     ("edtech", "education", "interactive", "tabs", "accordion", "learning"),
-    ("portfolio", "gallery", "scroll", "motion", "webgl"),
+    ("portfolio", "gallery", "scroll", "motion", "webgl", "showcase"),
     ("blog", "editorial", "typography", "markdown"),
     ("landing", "hero", "scroll-hero", "motion"),
+    # Domain briefs from blind stress tests (map layman nouns → catalog tokens).
+    ("coffee", "roastery", "cafe", "product", "shop", "store", "cart"),
+    ("roastery", "coffee", "cafe", "product", "shop", "store"),
+    ("architecture", "studio", "architect", "building", "webgl", "three"),
+    ("devrel", "developer", "docs", "documentation", "code", "interactive"),
+    ("polyhaven", "poly-haven", "hdri", "gltf", "glb", "cc0"),
+    ("hdri", "polyhaven", "environment", "hdr"),
 )
 SYNONYMS = {
     word: tuple(other for other in group if other != word)
@@ -96,6 +103,10 @@ STOPWORDS = frozenset(
         "website",
         "websites",
         "with",
+        "color",
+        "colour",
+        "colors",
+        "colours",
     }
 )
 
@@ -594,6 +605,16 @@ def self_check() -> int:
         "red green ecommerce",
         "ai coding startup",
         "3d motion portfolio",
+        # Blind stress-test domain briefs (Batch 1 + Batch 2)
+        "ecommerce product 3d",
+        "red and green color ka ecommerce website banao",
+        "ai developer code 3d",
+        "3d portfolio showcase",
+        "poly haven gltf hdri",
+        "blog editorial typography",
+        "coffee roastery",
+        "architecture studio",
+        "devrel developer",
     )
     for q in multi_queries:
         buf = io.StringIO()
@@ -602,7 +623,7 @@ def self_check() -> int:
         hits = json.loads(buf.getvalue())
         assert isinstance(hits, list) and hits, f"multi-word empty: {q!r}"
         assert all(h.get("verificationStatus") == "verified" for h in hits), q
-    print("ok: multi-word / layman overlap queries")
+    print("ok: multi-word / layman / stress-test domain queries")
 
     # Unknown query → empty list, no traceback
     buf = io.StringIO()

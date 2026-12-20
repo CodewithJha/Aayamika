@@ -2,6 +2,7 @@
 .aayamika/
 
 .DS_Store
+._*
 .env
 .env.*
 *.log

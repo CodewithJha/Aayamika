@@ -34,6 +34,8 @@ VITE_ERROR_MARKERS = (
 )
 # Luminance stddev below this ⇒ near-uniform / blank capture.
 MIN_LUMA_STD = 8.0
+# Per-stage luma std below this ⇒ blank/occluded <View> (even if page luma is high).
+MIN_STAGE_LUMA_STD = 2.0
 # Sample stride keeps large PNGs cheap while still catching solid frames.
 SAMPLE_STRIDE = 8
 # Reject empty / truncated PNG stubs.
@@ -337,6 +339,51 @@ def check_capture(
                 f"3D capture requires non-zero canvasRect (got {rect!r}); "
                 f'set "no3d": true only for explicit 2D / no-3D briefs',
             )
+
+    # Optional: non-empty canvas pixel count (blank WebGL even when rect > 0).
+    if entry.get("expectCanvas") is True and not no3d and "canvasNonEmptyPixels" in entry:
+        raw_px = entry.get("canvasNonEmptyPixels")
+        try:
+            px = int(raw_px)
+        except (TypeError, ValueError):
+            fail(
+                "empty_canvas_pixels",
+                f"canvasNonEmptyPixels must be an int (got {raw_px!r})",
+            )
+        else:
+            if px <= 0:
+                fail(
+                    "empty_canvas_pixels",
+                    f"expectCanvas true but canvasNonEmptyPixels={px} (blank/occluded GL)",
+                )
+
+    # Optional: per-stage luma stds catch blank <View> stages under a busy page.
+    if "stageLumaStds" in entry and entry.get("stageLumaStds") is not None:
+        stages = entry.get("stageLumaStds")
+        if not isinstance(stages, list):
+            fail("blank_stage", "stageLumaStds must be a list")
+        else:
+            for i, item in enumerate(stages):
+                if isinstance(item, dict):
+                    name = item.get("name", i)
+                    std_raw = item.get("std")
+                else:
+                    name = i
+                    std_raw = item
+                try:
+                    std_f = float(std_raw)
+                except (TypeError, ValueError):
+                    fail(
+                        "blank_stage",
+                        f"stageLumaStds[{i}] std must be a number (got {std_raw!r})",
+                    )
+                    continue
+                if std_f < MIN_STAGE_LUMA_STD:
+                    fail(
+                        "blank_stage",
+                        f"stage {name!r} luma std={std_f:.2f} < {MIN_STAGE_LUMA_STD} "
+                        f"(blank/occluded View)",
+                    )
 
     for err_key, code in (("consoleErrors", "console_errors"), ("pageErrors", "page_errors")):
         errors = entry.get(err_key)
@@ -656,6 +703,48 @@ def self_check() -> int:
                 root,
             ),
             "page_errors",
+        )
+
+        expect_fail(
+            "empty-canvas-pixels",
+            run_checks(
+                [
+                    {
+                        "file": "good.png",
+                        "site": "demo",
+                        "url": "http://127.0.0.1:5173/",
+                        "expectedPort": 5173,
+                        "expectCanvas": True,
+                        "canvasRect": {"width": 640, "height": 400},
+                        "canvasNonEmptyPixels": 0,
+                        "consoleErrors": [],
+                    }
+                ],
+                root,
+            ),
+            "empty_canvas_pixels",
+        )
+
+        expect_fail(
+            "blank-stage-luma",
+            run_checks(
+                [
+                    {
+                        "file": "good.png",
+                        "site": "demo",
+                        "url": "http://127.0.0.1:5173/",
+                        "expectedPort": 5173,
+                        "canvasRect": {"width": 640, "height": 400},
+                        "stageLumaStds": [
+                            {"name": "hero", "std": 12.0},
+                            {"name": "feature-b", "std": 0.4},
+                        ],
+                        "consoleErrors": [],
+                    }
+                ],
+                root,
+            ),
+            "blank_stage",
         )
 
         # data: url gate

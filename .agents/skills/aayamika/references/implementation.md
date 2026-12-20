@@ -18,6 +18,8 @@ Greenfield with no stated framework: smallest stack that ships the brief. Do not
 
 Follow [resources-and-3d.md](resources-and-3d.md). Label **real 3D** vs **2D WebGL atmosphere** honestly. Ship **≥3 sourced 3D moments** on one **shared WebGL context** (R3F `<Canvas>` + Drei `<View>`, or one persistent scroll-choreographed canvas). Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
 
+**Vite chunk tip (multi-3D):** set `build.rollupOptions.output.manualChunks` so `three` and `@react-three/*` land in their own chunks — avoids Vite’s >1.5MB warning when several Views/`useGLTF` pulls share one graph.
+
 If the registry has no matching resource, search live and re-check the license today; if still unsuitable, **revise the plan** to an available resource that keeps the **same business domain** — never invent a license, ship a wrong-object or wrong-domain GLB, or author procedural/custom meshes/shaders/GLSL (ADR-017: acceptance = ZERO). Experience-class alternatives (scroll hero, atmosphere, existing interactive system) beat a domain-breaking stand-in. Do not invent reusable UI primitives from scratch when a verified `--role` / `--query` hit exists.
 
 ## Scroll & section motion choreography
