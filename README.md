@@ -54,10 +54,42 @@ From a clone: `node bin/aayamika.mjs` or `./install.sh --local` (optional `--des
 
 ## Real Websites from 5-Word Prompts (Visual Gallery)
 
-Same skill. Four layman prompts. **Four different structural archetypes** — no sticky-top-bar + boxed-split-hero monoculture.
+Same skill. Seven layman prompts. **Distinct structural archetypes** — no sticky-top-bar + boxed-split-hero monoculture.
 
 <table>
   <tr>
+    <td width="50%" valign="top">
+      <img src="assets/showcases/nullframe-hero.png" alt="NULLFRAME hero" />
+      <p>
+        <strong>NULLFRAME</strong><br />
+        <code>"make a 3D indie game studio website"</code><br />
+        <sub><b>Archetype:</b> Poster-Scale Type-Over-Floating-3D<br />
+        <b>Navigation:</b> Bottom floating pill dock<br />
+        <b>3D Framing:</b> Borderless floating 3D console over giant poster type</sub>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/showcases/kocha-house-hero.png" alt="KŌCHA HOUSE hero" />
+      <p>
+        <strong>KŌCHA HOUSE</strong><br />
+        <code>"make a specialty matcha cafe website"</code><br />
+        <sub><b>Archetype:</b> Full-Bleed Centered 3D Stage<br />
+        <b>Navigation:</b> 4-corner pinned chrome<br />
+        <b>3D Framing:</b> Centered 100vh 3D ceramic vessel on warm stone</sub>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/showcases/monolith-quarterly-hero.png" alt="MONOLITH QUARTERLY hero" />
+      <p>
+        <strong>MONOLITH QUARTERLY</strong><br />
+        <code>"make a boutique architecture magazine website"</code><br />
+        <sub><b>Archetype:</b> Asymmetric Swiss Broadsheet Editorial Grid<br />
+        <b>Navigation:</b> Left fixed <code>64px</code> vertical issue rail<br />
+        <b>3D Framing:</b> Hairline 12-col grid with 3D specimens inset flush</sub>
+      </p>
+    </td>
     <td width="50%" valign="top">
       <img src="assets/showcases/maison-vaucher-hero.png" alt="MAISON VAUCHER hero" />
       <p>
@@ -66,16 +98,6 @@ Same skill. Four layman prompts. **Four different structural archetypes** — no
         <sub><b>Archetype:</b> Horizontal Chapter Lookbook / Filmstrip<br />
         <b>Navigation:</b> Pinned chapter strip (<code>01 / 04</code>)<br />
         <b>3D Framing:</b> Dramatic full-width stage (borderless product)</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/showcases/kairo-tape-hero.png" alt="KAIRO // TAPE hero" />
-      <p>
-        <strong>KAIRO // TAPE</strong><br />
-        <code>"make a 3D website for a music producer"</code><br />
-        <sub><b>Archetype:</b> Poster-Scale Type-Over-Floating-3D<br />
-        <b>Navigation:</b> Bottom floating pill dock<br />
-        <b>3D Framing:</b> Transparent floating 3D over poster type</sub>
       </p>
     </td>
   </tr>
@@ -98,6 +120,18 @@ Same skill. Four layman prompts. **Four different structural archetypes** — no
         <sub><b>Archetype:</b> Developer Stage Split + Command Palette<br />
         <b>Navigation:</b> Compact top command bar (<code>⌘K</code>)<br />
         <b>3D Framing:</b> Orbitable hero rig with camera presets</sub>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" colspan="2" align="center">
+      <img src="assets/showcases/kairo-tape-hero.png" alt="KAIRO // TAPE hero" width="50%" />
+      <p>
+        <strong>KAIRO // TAPE</strong><br />
+        <code>"make a 3D website for a music producer"</code><br />
+        <sub><b>Archetype:</b> Poster-Scale Type-Over-Floating-3D<br />
+        <b>Navigation:</b> Bottom floating pill dock<br />
+        <b>3D Framing:</b> Transparent floating 3D over poster type</sub>
       </p>
     </td>
   </tr>
