@@ -34,8 +34,8 @@ flowchart LR
 | Engine | Input | Responsibility | Output |
 |---|---|---|---|
 | 1. Project Understanding | User prompt, repository | Business clarification; stack, route, dependency, style, command, and constraint analysis | `project-profile.json` |
-| 2. Design Identity | Profile, existing brand | Research creative references; translate business/audience into divergent directions; select Design DNA; reject generic rendered defaults | `design-dna.json` when persistence helps |
-| 3. Design Planning | Profile, DNA | Plan pages, sections, content, responsive behavior, 3D roles, motion, assets, and acceptance gates | `design-plan.json` |
+| 2. Design Identity | Profile, existing brand | Research creative references; translate business/audience into divergent directions; select Design DNA **including Structural Archetype**; reject generic rendered defaults and layout monoculture | `design-dna.json` when persistence helps |
+| 3. Design Planning | Profile, DNA | Plan pages, sections, content, responsive behavior, 3D roles/framing, motion, assets, and acceptance gates; declare nav/framing/rhythm axes before code | `design-plan.json` |
 | 4. Resource Discovery | Plan, small registry, optional web | Discover implementation resources and individual assets for the selected DNA; verify previews and upstream evidence | Candidate shortlist |
 | 5. Component Selection | Shortlist, project constraints | Apply gates, score/rerank, inspect source on demand, record dependency/license impact | `selected-components.json` |
 | 6. Implementation | Plan, selections, repository | Make the smallest compatible project changes and run existing checks | Working local site |

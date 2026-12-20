@@ -81,6 +81,7 @@ At every required viewport:
 
 - Compare the page against the approved DNA and plan.
 - Inspect the practical rubric: composition, hierarchy, typography, imagery/material treatment, brand coherence, originality, interaction quality, and 3D execution where applicable.
+- **Layout & framing diversity check** — verify the site matches its declared Structural Archetype and did not collapse into a generic top-bar + left-text/right-boxed-3D + 3-card-grid template.
 - Inspect alignment, spacing rhythm, font loading, color contrast, image crops, component restyling, and cross-page consistency.
 - Capture viewport and full-page screenshots where useful.
 - Prefer human/agent review for art direction; pixel diffs detect change, not quality.

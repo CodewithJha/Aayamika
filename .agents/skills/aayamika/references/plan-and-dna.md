@@ -21,9 +21,10 @@ Invent and lock, then proceed into §1–3:
 | Copy / proof | Realistic headlines, metrics, and product/course names — no lorem, no fake Latin |
 | Modules | Domain-specific interactive sections (cart/PLP, lesson path, pricing calculator, case grid) — not a stock SaaS hero |
 | Color | Rough hints → editorial palette from the **Domain Palette & Typography Diversity Matrix** below (or equally distinct). Never raw `#FF0000` + `#00FF00`. **Forbidden default:** warm-paper `#F5F2EB` + vermilion + `Instrument Serif` on every brief |
-| **3D moments (≥3)** | Mandatory unless user opted out. Plan ≥3 concrete, domain-relevant **sourced** scenes (hero centerpiece + showcase/feature stages + scroll closeup) on one shared WebGL context. Provenance before code |
+| **Structure** | Pick one **Structural Archetype** + matching Navigation / 3D Framing / Section Rhythm from the matrix below — never the generic top-bar + split-hero + 3-card-grid template |
+| **3D moments (≥3)** | Mandatory unless user opted out. Plan ≥3 concrete, domain-relevant **sourced** scenes shaped by the chosen archetype’s framing (not always boxed cards). Provenance before code |
 
-Record the invented brand + multi-3D intent + chosen palette/type pairing in the profile/DNA so implementation cannot silently drop either.
+Record the invented brand + multi-3D intent + chosen palette/type pairing + structural archetype in the profile/DNA so implementation cannot silently drop any of them.
 
 ### Domain Palette & Typography Diversity Matrix
 
@@ -37,6 +38,21 @@ Pick (or invent an equally distinct alternative). **Do not** reuse the same row 
 | Midnight Indigo + Warm Brass + Ivory | Indigo `#12182B`, brass `#C4A35A`, ivory `#F3EFE6` | Display `Cormorant Garamond` + body `Literata` / `Source Serif 4` | Editorial, science, museum |
 | Matte Charcoal + Acid Lime / Silver | Charcoal `#1A1C1E`, lime `#C6FF3D`, silver `#C9CED6` | Display `Clash Display` / `Syne` + body `Space Grotesk` + `DM Mono` | Streetwear, audio, performance |
 | Warm Espresso + Sand + Olive | Espresso `#2A1D16`, sand `#E6D7C3`, olive `#6E7A45` | Display `Fraunces` + body `Nunito Sans` / `Outfit` | Culinary, homeware, hospitality |
+
+### Anti-Layout-Repetition & Structural Archetype Matrix
+
+Palette/type diversity is not enough. **Structure must also diverge.** Pick one archetype (or invent an equally distinct alternative). **Do not** reuse the same row across unrelated briefs. **Do not** collapse back to sticky top-bar + 50/50 split-hero + 3 equal cards.
+
+| # | Structural archetype | Navigation | 3D framing | Below-fold rhythm | Fits |
+|---|---|---|---|---|---|
+| 1 | **Full-Bleed Centered 3D Stage + Editorial Masthead** | Corner-pinned brand & menu (minimal chrome) | Borderless `100vh` full-bleed 3D behind/beside oversized display type — **no boxed hero card** | Asymmetric 2:1 / 1:2 editorial spreads | Luxury, flagship product, horology, audio, fragrance |
+| 2 | **Cinematic Sticky Scrollytelling 3D Journey** | Sparse floating captions / chapter marks | ONE persistent full-bleed sticky 3D stage; scroll shifts camera, light, or active model | 3–4 narrative scroll beats — **no repetitive 3-card grid** | Storytelling, hospitality, brand craft, automotive, space |
+| 3 | **Poster-Scale Type-Over-Floating-3D + Staggered Masonry** | Bottom floating pill dock | Transparent floating 3D centerpiece overlapping edge-to-edge display type (90%+ vw) — **no box** | Staggered asymmetric showcase spreads / masonry | Creative studio, portfolio, music, fashion, culture |
+| 4 | **Asymmetric Swiss Broadsheet / Editorial Grid** | Left vertical index rail **or** top hairline masthead + issue/coords metadata | 3D specimens inset **flush** into hairline grid cells (`12-col` `5/7`, `8/4`, `3/6/3`) | Strict multi-column newspaper/poster grid | Architecture, publishing, research, studio, gallery |
+| 5 | **Interactive OS-Workbench / Split-Canvas Studio** | Compact top command bar (`⌘K`) + left slim tool/rail dock | Interactive workbench / hardware 3D inspector (≥65% viewport) + floating HUD telemetry | Live playground / inspector — **not** a marketing landing | AI/dev-tool, DevRel, robotics, hardware, SaaS |
+| 6 | **Horizontal Chapter Lookbook / Filmstrip Showcase** | Pinned chapter strip or full-bleed switcher (`01 / 04`) + minimal bottom chapter rail | Dramatic full-width 3D stage transitions between chapters | Horizontal filmstrip / lookbook chapters | Fashion, industrial design, gallery, collection |
+
+**Anti-Template Rule:** Never default to the generic SaaS split-hero (left text + right boxed 3D card) followed by a 3-equal-card grid. If a site uses a split layout, pair it with a distinct navigation paradigm, borderless or asymmetric 3D framing, and non-grid section rhythm.
 
 ---
 
@@ -117,7 +133,7 @@ Working fields (use only what this task needs):
 | Group | Prompt |
 |---|---|
 | Identity | concept, thesis, brand traits, anti-traits, audience response, **locked business domain / product** |
-| Composition | archetype, grid, density, section rhythm, nav, responsive transform |
+| Composition | **structural archetype** (matrix row), grid, density, section rhythm, nav paradigm, 3D framing mode, responsive transform |
 | Type | display/body, character, scale, contrast, fallbacks |
 | Color | roles, dominant ratio, contrast strategy, surfaces, semantic |
 | Material | geometry, edges, depth, texture, image treatment |
@@ -143,6 +159,8 @@ Reject unless DNA explains why this audience needs it and how it differs from st
 - glow/blur/grain/blobs instead of art direction;
 - one typeface/weight for every semantic level;
 - **defaulting every site to warm-paper (`#F5F2EB`) + vermilion + `Instrument Serif`** (or any single reused palette/type kit);
+- **defaulting every site to sticky top-bar + left-text/right-boxed-3D split-hero + 3-equal-card grid** (layout monoculture — pick a Structural Archetype);
+- boxing every 3D scene in a rounded-corner card when the archetype calls for borderless / floating / flush framing;
 - decorative 3D with no product, spatial, narrative, or brand role;
 - hero-only 3D with static 2D sections below (fails the ≥3 sourced 3D moments rule);
 - scroll hijack / cursor replacement that hides navigation;
@@ -163,6 +181,7 @@ Coherence check: type, composition, 3D, motion, mobile transform, and a11y all r
 | User has a brand system | Constrain DNA to it unless replacement was requested |
 | No 3D role and user did not opt out | Do not pass; assign ≥3 domain-fitted sourced 3D moments + shared context |
 | Palette/type is the warm-paper + vermilion + Instrument Serif default | Do not pass; pick a matrix row (or invent a distinct alternative) |
+| Structure is sticky top-bar + boxed split-hero + 3-card grid with no declared archetype | Do not pass; pick a Structural Archetype + variation axes |
 | Explicit `"2D only"` / `"no 3D"` | `none` is valid; do not force WebGL |
 
 ---
@@ -177,15 +196,20 @@ Planning-only mode **stops after this section’s output** — no selections, no
 
 ### Plan contents
 
-`.aayamika/design-plan.json` or an equally complete in-session plan:
+`.aayamika/design-plan.json` or an equally complete in-session plan / `PLAN.md`:
 
 - locked **business domain / product category** from the brief (revisions may not silently change it);
-- page and section order with purpose;
+- **Mandatory Variation Axes (declare BEFORE writing code):**
+  - **Structural Archetype** — matrix row (or equally distinct alternative);
+  - **Navigation Paradigm** — must vary by archetype: corner-pinned 4-corner chrome, bottom floating pill dock, left vertical index rail, compact command bar, hairline editorial masthead — **not** always the same sticky 3-zone top bar;
+  - **3D Framing Mode** — must vary: borderless full-bleed viewport, transparent floating 3D over poster type, sticky scrollytelling stage, flush hairline grid cell, interactive HUD workbench — **BAN** putting every 3D scene inside a rounded-corner card box;
+  - **Below-the-Fold Rhythm** — **BAN** defaulting to a 3-equal-column card grid on every site; use asymmetric 2:1 spreads, sticky scrollytelling beats, staggered masonry, horizontal filmstrip, or interactive split workbench;
+- page and section order with purpose (rhythm matches the declared archetype);
 - content each section must communicate; copy/assets still missing;
 - desktop **and** mobile composition (mobile transforms the identity — it does not only shrink);
 - type hierarchy, composition, animation choreography, and meaningful interaction planned as **one** experience;
 - interaction and motion moments; one motion language;
-- each 3D / immersive element’s **exact function** and **tier** (real 3D vs 2D WebGL atmosphere vs none) — prefer experience roles when a product mesh is unavailable;
+- each 3D / immersive element’s **exact function**, **tier**, and **framing mode** (real 3D vs 2D WebGL atmosphere vs none) — prefer experience roles when a product mesh is unavailable;
 - loading and fallback behavior (WebGL/asset failure, reduced motion);
 - component boundaries (adapt from existing resources vs skip — never newly authored 3D);
 - implementation sequence (structure/content before polish);
@@ -204,6 +228,7 @@ A second agent could implement the pages without inventing IA, 3D role/tier, or 
 | Condition | Action |
 |---|---|
 | Plan is a component shopping list | Rewrite around content and DNA |
+| Variation axes missing or still “top-bar + boxed split + 3 cards” | Declare archetype + nav + framing + rhythm before code |
 | Immersive WebGL in every section “for impact” | Cut to the one (or few) roles that serve the brief |
 | Existing routes/behavior in a redesign | Preserve the fixture contract unless the user asked to change them |
 | Resource miss for the planned product mesh | Revise visual approach within the **same domain**; never plan a wrong-domain stand-in |

@@ -90,6 +90,18 @@ return (
 
 Rules: wrap every suspending child (`Environment`, `useGLTF`, HDRI) in `<Suspense fallback={null}>`; render `<View className="…">` directly — **never** `track={ref}` outside `<Canvas>`; one `eventSource={containerRef}` + `<View.Port />` owns the GL context; keep the canvas fixed layer above opaque cards (`zIndex: 15`) and below sticky chrome (`zIndex >= 30`); prefer `<ContactShadows frames={1} />` when baking is enough.
 
+### 3D Framing Diversity
+
+Drei `<View>` does **not** require a rounded-box card border. Match the plan’s **3D Framing Mode** (see Structural Archetype Matrix in [plan-and-dna.md](plan-and-dna.md)):
+
+- borderless `100vw × 100vh` full-bleed hero;
+- transparent floating layer overlapping giant display typography;
+- sticky scrollytelling viewport;
+- flush Swiss / hairline grid cell;
+- interactive HUD workbench panel.
+
+**BAN** putting every 3D scene inside a rounded-corner card box. Cards are optional containment — not the default frame.
+
 **Poly Haven category verification:** before downloading a model, inspect `categories` + `tags` from `https://api.polyhaven.com/assets?t=models` — never trust the slug alone (`ClassicConsole_01` is an antique wooden table, not a computer console).
 
 **Performance contract:** target ~60fps on a mid-tier laptop with 3–6 interactive moments. Share geometry/material caches; prefer compressed glTF (Draco/meshopt) from Poly Haven / Sketchfab CC0; throttle pixel ratio; respect `prefers-reduced-motion` (static framed pose + no auto-orbit).

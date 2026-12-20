@@ -117,6 +117,9 @@ Orbit FPS, physical-device GPU, and field CWV stay `blocked` unless a tool actua
 
 **E Visual:** compare to DNA/plan — composition, type, material, originality, **and locked business domain**. First viewport: contrast, wordmark, and primary nav visible without scrolling; hero must read as the brief’s product/domain (not a silent substitute). Pixel diffs detect change, not taste. Interpreter named: `human` | `vision-model` | `blocked`.
 
+**Visual Critique checklist (add to Gate E interpretation):**
+- **Layout & framing diversity check** — verify the site matches its declared Structural Archetype in `PLAN.md` / `design-plan.json` and did **NOT** collapse back into a generic top-bar + left-text/right-boxed-3D + 3-card-grid template.
+
 **F 3D** (if in plan): canvas nonzero and in layer; non-background pixels; camera/light/material appropriate; planned interaction changes state; fallback works; reduced motion simplifies; no context leak on route change. `<canvas>` presence is not a pass. Before/after one defined interaction. Orbit: use the fallback table — do not invent a pass.
 
 **G Performance:** bytes, model/texture size, long tasks, whether the loop stops when it can. Lab numbers are lab numbers — not field claims.

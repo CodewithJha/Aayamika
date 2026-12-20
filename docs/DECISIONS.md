@@ -220,6 +220,18 @@ Reason: r2 showed SKU briefs falling through to procedural meshes; the product v
 
 Consequences: skill refs and registries supersede procedural-fallback wording for new work; frozen benchmarks (`benchmarks/expanded/` and related seals) remain historical evidence — do not rewrite or delete. Showcase validation (exactly 3 immersive sites, zero new 3D components) is **executed** under `showcases/` (headed GPU QA + `verify_qa.py`). Stop mass harvesting. Eval scores stay pending — do not invent effectiveness claims.
 
+## ADR-018 — Anti-layout-repetition & structural archetype diversity
+
+Status: **Confirmed** (v0.3.0)
+
+Decision: Agents must select a **Structural Archetype** plus **Navigation Paradigm**, **3D Framing Mode**, and **Below-the-Fold Rhythm** from the matrix in `.agents/skills/aayamika/references/plan-and-dna.md` and declare those axes in the plan **before** writing code. Palette/type diversity alone is insufficient. The generic sticky top-bar + left-text/right-boxed-3D split-hero + 3-equal-card grid is a **hard fail** when reused as the default across unrelated briefs. Drei `<View>` framing must follow the archetype (borderless full-bleed, floating over type, sticky scrollytelling, flush grid cell, HUD workbench) — not always a rounded card box.
+
+Alternatives: palette-only diversity; leave composition to agent taste; ban split layouts entirely.
+
+Reason: a 7-site blind stress-test showed clean palette/type variation but near-total structural monoculture on the same SaaS landing template.
+
+Consequences: skill Phase 1–3 and Gate E visual critique enforce archetype match; same-structure reuse across unrelated briefs fails delivery.
+
 ## Decision approval queue
 
 1. **Open Question:** Approve ADR-013 license.

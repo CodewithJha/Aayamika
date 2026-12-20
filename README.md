@@ -11,6 +11,7 @@ Aayamika is an installable skill under `.agents/skills/aayamika/`. It steers an 
 ## Core principles
 
 - **Design DNA before packages.** Project-specific identity first; no theme kits or cloned layouts.
+- **Anti-layout-repetition (ADR-018).** Declare a Structural Archetype + nav/framing/rhythm before code — no sticky-top-bar + boxed-split-hero + 3-card-grid monoculture.
 - **Resource-first / ZERO newly authored 3D or shaders (ADR-017).** Discover → fetch → customize supported params → integrate existing resources. On miss, revise the plan — never invent geometry or silently swap domain.
 - **Domain lock.** Wrong-domain assets fail even when license-clear (perfume ≠ wine).
 - **Provenance and license hygiene.** Inspect licenses and upstream subject matter today; unknown license → reject or mark blocked. Do not invent SPDX identifiers.

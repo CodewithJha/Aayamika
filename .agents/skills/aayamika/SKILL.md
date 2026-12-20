@@ -30,6 +30,10 @@ Purposeful, layered motion across the **entire** scroll journey — not static c
 
 Do **not** default every site to warm-paper (`#F5F2EB`) + vermilion + `Instrument Serif`. Pick a domain-fitted art direction from the Domain Palette & Typography Diversity Matrix in [plan-and-dna.md](references/plan-and-dna.md) (or invent an equally distinct alternative). Same-palette reuse across unrelated briefs is a hard fail.
 
+### Anti-layout-repetition (structural archetypes)
+
+Do **not** default every site to sticky top-bar + 50/50 split-hero (left text + right boxed 3D card) + 3-equal-card grid. In Phases 1–3, **must** select a **Structural Archetype + Navigation Paradigm + 3D Framing Mode + Below-the-Fold Rhythm** from the matrix in [plan-and-dna.md](references/plan-and-dna.md) (in addition to distinct palette & typography). Declare those axes in the plan **before** writing code. Same-structure reuse across unrelated briefs is a hard fail.
+
 ### Pull-Existing-First (No-From-Scratch) — 3D **and** UI/interactive
 
 Mandatory for **both** the 3D centerpiece **and** reusable UI / interactive sections (heroes, scroll modules, controls, loaders, motion systems):
@@ -63,8 +67,9 @@ When the prompt is a vague 5–15 word layman ask (e.g. `"make a website around 
 3. **Refine rough color hints tastefully** into an editorial palette (e.g. `"red and green"` → deep forest/pine + oxblood/vermilion + warm bone/charcoal neutral — never raw `#FF0000` + `#00FF00`).
 4. **Automatically choose ≥3 concrete, domain-relevant sourced 3D moments** (e.g. interactive CC0 product on a studio turntable + feature-stage objects + scroll closeup for e-commerce; globe / molecular / architectural explainers staged across the page for EdTech) — never a single hero and then flat 2D.
 5. **Pick a non-default palette + type pairing** from the diversity matrix (or invent one equally distinct) — never warm-paper + vermilion + Instrument Serif by habit.
+6. **Pick a Structural Archetype + Navigation Paradigm + 3D Framing Mode + Section Rhythm** from [plan-and-dna.md](references/plan-and-dna.md) — never the generic split-hero + 3-card-grid template.
 
-Details: [plan-and-dna.md](references/plan-and-dna.md) → Layman-Prompt Expansion. Then continue phases as usual.
+Details: [plan-and-dna.md](references/plan-and-dna.md) → Layman-Prompt Expansion + Structural Archetype Matrix. Then continue phases as usual.
 
 ## Boundaries
 
@@ -132,4 +137,4 @@ Follow the named file (do not re-derive the rule here):
 
 ## Done (full delivery)
 
-Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md) (distinct palette/type — no warm-paper+vermilion+Instrument Serif default). Multi-component full-page sourced 3D (≥3 moments, shared WebGL context) per [resources-and-3d.md](references/resources-and-3d.md) unless the user explicitly opted out of 3D. Scroll/section motion choreography per [implementation.md](references/implementation.md). HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
+Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md) (distinct palette/type **and** Structural Archetype + nav/framing/rhythm — no warm-paper+vermilion+Instrument Serif default; no sticky-top-bar + boxed-split-hero + 3-card-grid monoculture). Multi-component full-page sourced 3D (≥3 moments, shared WebGL context, framing matches archetype) per [resources-and-3d.md](references/resources-and-3d.md) unless the user explicitly opted out of 3D. Scroll/section motion choreography per [implementation.md](references/implementation.md). HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.

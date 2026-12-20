@@ -54,6 +54,7 @@ These are defaults, not a ban on any isolated technique.
 
 - Purple/blue gradient plus glass cards as an unreasoned “AI” aesthetic.
 - Centered headline, subtitle, two pill buttons, floating dashboard, and logo strip as a universal hero.
+- Sticky top-bar + left-text/right-boxed-3D split-hero + 3-equal-card grid as a universal landing template (see ADR-018 Structural Archetypes).
 - Repeated rounded cards for content that does not need containment.
 - Random glow, blur, grain, or blobs used to substitute for art direction.
 - One typeface and one weight across every semantic level.
