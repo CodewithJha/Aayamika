@@ -14,6 +14,39 @@ Tool order: host browser → existing project Playwright/other suite → user-gu
 
 **Mechanical capture guard (required before claiming QA pass):** after screenshots and a per-capture JSON manifest exist, run `python3 scripts/verify_qa.py <manifest-or-qa-dir>` from this skill root. It fails blank/solid PNGs, cross-site duplicate hashes, `data:` / reset-tab / Vite error bodies, wrong ports, empty titles, zero-area canvases, and non-empty `consoleErrors`. Use `--self-check` to confirm the script itself. A green build plus unchecked PNGs is still not a pass.
 
+### Canonical `_qa/manifest.json` shape
+
+`verify_qa.py` accepts a JSON array or `{ "captures": [...] }`. Field names must match exactly (do not invent aliases):
+
+```json
+{
+  "captures": [
+    {
+      "file": "desktop-hero.png",
+      "site": "demo",
+      "viewport": { "width": 1440, "height": 900 },
+      "url": "http://127.0.0.1:5173/",
+      "expectedPort": 5173,
+      "title": "Demo Site",
+      "expectedTitleContains": "Demo",
+      "bodyTextSnippet": "Welcome to the demo",
+      "expectCanvas": true,
+      "canvasRect": { "width": 800, "height": 600 },
+      "consoleErrors": []
+    }
+  ]
+}
+```
+
+| Field | Role |
+|---|---|
+| `file` | PNG path relative to the manifest directory |
+| `expectedPort` | Must match the port in `url` |
+| `expectedTitleContains` | Substring that must appear in `title` |
+| `bodyTextSnippet` | Page text sample — must not contain reset/Vite-error markers |
+| `expectCanvas` / `canvasRect` | When `expectCanvas` is true, `canvasRect.width` and `.height` must be > 0 |
+| `consoleErrors` | Must be `[]` when present |
+
 ## Six separate capabilities
 
 Do not collapse these into one “QA passed”:

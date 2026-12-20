@@ -1,6 +1,6 @@
 ---
 name: aayamika
-description: Design, build, and browser-verify distinctive websites with purposeful real 3D when the brief needs it. Discover, customize, and integrate existing resources — do not invent 3D. Also covers redesign, visual identity, and iterative visual QA when 3D or distinctive craft is in scope. Research creative references first, then Design DNA, then resource-first implementation. Do not use for backend-only work, template lookup alone, ordinary brochure sites without craft intent, or a single routine CSS fix.
+description: Design, build, and browser-verify distinctive websites that almost always ship a real, domain-fitted, sourced 3D centerpiece (unless the user explicitly asks for 2D only / no 3D). Discover, customize, and integrate existing resources — do not invent 3D. Also covers redesign, visual identity, and iterative visual QA. Research creative references first, then Design DNA, then resource-first implementation. Do not use for backend-only work, template lookup alone, or a single routine CSS fix.
 compatibility: No Node.js required. Browser QA uses the host browser or user-supplied evidence.
 ---
 
@@ -8,25 +8,48 @@ compatibility: No Node.js required. Browser QA uses the host browser or user-sup
 
 Portable Agent Skill. The host agent is the orchestrator. No Aayamika process, MCP, database, ranking engine, or Node runtime is required. Load this file, choose a mode, then load **one** engine reference for the active phase. Do not preload other references, project `docs/`, or entire registries.
 
-## Product direction (resource-first)
+## Product direction (resource-first + 3D-by-default)
 
-Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/immersive websites (with purposeful **real 3D** when the brief needs it). It is **not** a 3D component generator.
+Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/immersive websites. It is **not** a 3D component generator.
+
+### 3D-by-default (core identity — non-negotiable)
+
+**Almost 100% of Aayamika websites MUST ship a real, domain-fitted, sourced 3D component/scene** — hero centerpiece, interactive 3D product/artifact viewer, or real-time 3D/WebGL stage — even for everyday briefs (e-commerce, EdTech, SaaS, agency, portfolio).
+
+- **Opt-out only:** skip real 3D only when the user explicitly asks for `"2D only"` or `"no 3D"`. Silence in the prompt is **not** an opt-out. Never downgrade a brief to 2D-only because 3D was not mentioned.
+- **ADR-017 stays strict:** the 3D MUST come from verified permissive assets/libraries (`search_resources.py`, Three.js / R3F / Drei, Poly Haven CC0 glTF/HDRI, Sketchfab CC0, or verified permissive WebGL engines). **NEVER** newly authored procedural meshes or custom GLSL shaders. Acceptance for newly generated 3D = **ZERO**.
+- Label **real 3D** (depth, camera, geometry, lighting, lifecycle) vs **2D WebGL atmosphere** (e.g. `webgl-fluid`) honestly — atmosphere may complement a scene but does not replace the mandated real-3D centerpiece unless the user opted out of 3D. See [resources-and-3d.md](references/resources-and-3d.md).
+
+### Other hard rules
 
 - **Preserve user intent.** Design revisions may change visual approach, components, or composition. They must **never** silently change business domain, product category, or core requirements (perfume ≠ wine; fragrance ≠ liquor). Wrong-domain assets are a hard fail even if license-clear.
 - **Discover → fetch → customize** (colors, materials, type, scale, lighting, anim params, position, integration) → **integrate** existing resources.
 - **Experience-first selection.** Prefer complete interactive heroes, animated backgrounds, scroll-driven experiences, creative 3D UI, transitions, existing shader/motion systems — not merely a GLB plus an engine. Select for visual quality, contextual relevance, and compositional fit.
-- **Acceptance for newly generated 3D components = ZERO.** Do not author new 3D components, procedural meshes, custom models, custom shaders, or complex 3D effects from scratch. Reuse existing resources; customize supported params only. Audit actual source/provenance — keyword scan alone is not enough.
-- Label **real 3D** (depth, camera, geometry, lighting, lifecycle) vs **2D WebGL atmosphere** (e.g. `webgl-fluid`) honestly — both still forbid newly authored meshes/shaders/GLSL. See [resources-and-3d.md](references/resources-and-3d.md).
-- If no suitable resource exists: **change the design plan** (different visual approach that still serves the same business domain) and pick an available alternative. **No silent procedural fallback. No silent domain swap.**
-- Ordinary non-3D brochure sites are not the primary focus; still follow DNA + QA when asked.
+- If no suitable resource exists: **change the design plan** (different visual approach that still serves the same business domain) and pick an available alternative. **No silent procedural fallback. No silent domain swap. No silent drop of the 3D mandate.**
 
 Firecrawl/Exa (or similar) may be used to **build/maintain** local registries. They are **not** mandatory runtime deps for every user run. Prefer local `registries/resource-intel/` metadata + deterministic filters via `scripts/search_resources.py`.
 
+```bash
+python3 scripts/search_resources.py --keyword "perfume bottle" --limit 5
+# --query is an alias for --keyword
+```
+
+## Layman-prompt expansion (mandatory first step)
+
+When the prompt is a vague 5–15 word layman ask (e.g. `"make a website around e-commerce"`, `"red or green color ka e-commerce website"`, `"make an edtech website"`):
+
+1. **Do not** ask the user to write a detailed spec or settle for a generic template.
+2. **Automatically invent** a believable, non-cliché brand name, domain positioning, editorial typography pairing, realistic copy/metrics, and domain-specific interactive modules.
+3. **Refine rough color hints tastefully** into an editorial palette (e.g. `"red and green"` → deep forest/pine + oxblood/vermilion + warm bone/charcoal neutral — never raw `#FF0000` + `#00FF00`).
+4. **Automatically choose a concrete, domain-relevant sourced 3D centerpiece** (e.g. interactive CC0 product on a studio turntable for e-commerce; interactive globe / molecular / architectural / mechanical object or sourced Three.js scene for EdTech).
+
+Details: [plan-and-dna.md](references/plan-and-dna.md) → Layman-Prompt Expansion. Then continue phases as usual.
+
 ## Boundaries
 
-**Use** for creative/immersive websites, purposeful 3D enhancement, redesign with craft intent, visual identity, or iterative visual QA of a site.
+**Use** for creative/immersive websites (3D-by-default), purposeful 3D enhancement, redesign with craft intent, visual identity, or iterative visual QA of a site.
 
-**Do not use** for backend-only work, “find me a template,” ordinary sites with no craft/3D intent, or a single routine CSS fix.
+**Do not use** for backend-only work, “find me a template,” or a single routine CSS fix.
 
 Design DNA is project-specific. Do not apply a theme kit or clone a reference layout.
 
@@ -54,7 +77,7 @@ Never create all five `.aayamika/` files unless a full-website run needs every o
 
 Paths are from this skill root. Hosts do not auto-load them. Creative research ≠ implementation discovery.
 
-3D or immersive WebGL in the brief → read [resources-and-3d.md](references/resources-and-3d.md) **before** plan or build. Skip that file when neither is requested.
+Read [resources-and-3d.md](references/resources-and-3d.md) **before** plan or build for every full-website / 3D-enhancement run. Skip that file only when the user explicitly opted out (`"2D only"` / `"no 3D"`) or the mode is visual-audit / non-3D small task.
 
 | Phase | Read |
 |---|---|
@@ -70,7 +93,7 @@ Follow the named file (do not re-derive the rule here):
 - No matching registry record → [resources-and-3d.md](references/resources-and-3d.md)
 - 3D renderer / greenfield stack / WebGL tier → [resources-and-3d.md](references/resources-and-3d.md), [implementation.md](references/implementation.md)
 - Filename ≠ pixels; leftover high + unused rounds; first-viewport contrast; browser-reset pages are invalid evidence → [browser-qa.md](references/browser-qa.md)
-- Supplied brief file / redesign fixture / creative research / site plan → [plan-and-dna.md](references/plan-and-dna.md)
+- Supplied brief file / redesign fixture / creative research / site plan / layman expansion → [plan-and-dna.md](references/plan-and-dna.md)
 
 ## State
 
@@ -88,4 +111,4 @@ Follow the named file (do not re-derive the rule here):
 
 ## Done (full delivery)
 
-Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md). Requested 3D / WebGL atmosphere per [resources-and-3d.md](references/resources-and-3d.md); skip immersive WebGL if not requested. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
+Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md). Real sourced 3D centerpiece per [resources-and-3d.md](references/resources-and-3d.md) unless the user explicitly opted out of 3D. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.

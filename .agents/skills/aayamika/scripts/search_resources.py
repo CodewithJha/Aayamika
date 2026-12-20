@@ -8,9 +8,11 @@ Ignores process cwd. Prints a compact JSON array.
 """
 
 import argparse
+import io
 import json
 import os
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 
 # ponytail: full scan + sort is fine while catalogs stay few-MB; index later if needed.
@@ -479,6 +481,15 @@ def self_check() -> int:
         ), role_hits[0]
     else:
         print("skip: components / --role (no components.jsonl)")
+
+    # --query is an alias for --keyword
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert main(["--query", "three", "--limit", "1"]) == 0
+    query_hits = json.loads(buf.getvalue())
+    assert query_hits and isinstance(query_hits, list), "--query alias"
+    print("ok: --query aliases --keyword")
+
     print("self-check ok")
     return 0
 
@@ -489,7 +500,12 @@ def main(argv=None) -> int:
         epilog="Pass --self-check to print shortlist sizes against full catalog bytes.",
     )
     parser.add_argument("--category")
-    parser.add_argument("--keyword", help="tokens matched in id, name, notes, categories, keywords")
+    parser.add_argument(
+        "--keyword",
+        "--query",
+        dest="keyword",
+        help="tokens matched in id, name, notes, categories, keywords (--query is an alias)",
+    )
     parser.add_argument(
         "--role",
         help="component role; prefers item-level components over whole libraries",
@@ -531,7 +547,9 @@ def main(argv=None) -> int:
         "include_study": args.include_study,
     }
     if not any(filt[k] for k in ("category", "keyword", "role", "framework", "license")):
-        parser.error("pass at least one filter: --category --keyword --role --framework --license")
+        parser.error(
+            "pass at least one filter: --category --keyword/--query --role --framework --license"
+        )
     hits, _, _ = search(find_registry(), args.kind, filt, args.limit)
     print(emit(hits))
     return 0

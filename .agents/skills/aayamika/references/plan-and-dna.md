@@ -2,7 +2,28 @@
 
 Load for understanding → creative research → DNA → site plan. Do not install, migrate, or shop packages here. Do not preload other references.
 
-If real 3D or immersive WebGL is in the brief, also read [resources-and-3d.md](resources-and-3d.md) for role/camera/light tiers. Do not force 3D.
+Read [resources-and-3d.md](resources-and-3d.md) for role/camera/light tiers on every full-website run. Real sourced 3D is the default (see SKILL.md 3D-by-default). Opt out only when the user explicitly says `"2D only"` or `"no 3D"`.
+
+---
+
+## 0. Layman-Prompt Expansion
+
+Run **before** writing DNA, plan, or code when the ask is a vague 5–15 word layman prompt (e.g. `"make a website around e-commerce"`, `"red or green color ka e-commerce website"`, `"make an edtech website"`).
+
+**Do not** ask the user for a detailed spec. **Do not** settle for a generic template.
+
+Invent and lock, then proceed into §1–3:
+
+| Invent | Rule |
+|---|---|
+| Brand | Believable, non-cliché name + one-line positioning in a concrete niche (not “ShopEase” / “EduLearn”) |
+| Typography | Editorial display + body pairing with a clear contrast strategy |
+| Copy / proof | Realistic headlines, metrics, and product/course names — no lorem, no fake Latin |
+| Modules | Domain-specific interactive sections (cart/PLP, lesson path, pricing calculator, case grid) — not a stock SaaS hero |
+| Color | Rough hints → editorial palette. `"red and green"` → deep forest/pine + oxblood/vermilion + warm bone/charcoal. Never raw `#FF0000` + `#00FF00` |
+| **3D centerpiece** | Mandatory unless user opted out. Pick a concrete, domain-relevant **sourced** scene (e.g. CC0 product on a studio turntable; interactive globe / molecule / architecture / mechanical object via Poly Haven / Sketchfab CC0 / Three.js+Drei). Plan provenance before code |
+
+Record the invented brand + 3D centerpiece intent in the profile/DNA so implementation cannot silently drop either.
 
 ---
 
@@ -20,7 +41,7 @@ User prompt; target repository (or greenfield constraints). If a **brief file** 
 4. Follow imports only along paths this request will touch.
 5. Summarize evidence. Record unknowns instead of guessing.
 
-Greenfield: clarify audience, pages, content readiness, brand constraints, and what “3D” means. Do not invent a framework. Smallest stack that ships the brief. Renderer choice is [resources-and-3d.md](resources-and-3d.md) — do not add React in order to use R3F.
+Greenfield: clarify audience, pages, content readiness, and brand constraints. Assume a sourced real-3D centerpiece unless the user opted out. Do not invent a framework. Smallest stack that ships the brief. Renderer choice is [resources-and-3d.md](resources-and-3d.md) — do not add React in order to use R3F. On layman prompts, invent brand/DNA/3D first (§0) — do not block on missing brand.
 
 ### Record (when the mode persists a profile)
 
@@ -32,7 +53,7 @@ Include: stack/versions (from lockfile/manifest); relevant paths and scripts; ex
 
 ### Stop
 
-Enough to choose a mode and start creative research (or to say the repo cannot run — separately from design quality). Ask only when an unknown **changes the plan** (framework, brand replacement, 3D yes/no, pages in/out).
+Enough to choose a mode and start creative research (or to say the repo cannot run — separately from design quality). Ask only when an unknown **changes the plan** (framework, brand replacement, explicit 3D opt-out, pages in/out). Silence on 3D ≠ opt-out.
 
 | Condition | Action |
 |---|---|
@@ -66,11 +87,11 @@ At least **three** directions on different foundations — not adjective swaps:
 
 - one content/composition-led;
 - one material/image/typography-led;
-- one spatial/3D/interaction-led **when 3D is appropriate**.
+- one spatial/3D/interaction-led (default — omit only on explicit 2D-only / no-3D opt-out).
 
 As a heuristic (not a quality proof), differ on at least four of: composition archetype, type class, palette structure, 3D role, motion language, density/rhythm, shape/material, content voice.
 
-Each direction states: concept, audience response, composition, type, palette behavior, material language, 3D role (`none` is valid), motion, likely technical fit, major risk.
+Each direction states: concept, audience response, composition, type, palette behavior, material language, 3D role (`none` only on explicit opt-out), motion, likely technical fit, major risk.
 
 Ask the user when the choice is material. Otherwise recommend one and say why it serves the business.
 
@@ -87,7 +108,7 @@ Working fields (use only what this task needs):
 | Type | display/body, character, scale, contrast, fallbacks |
 | Color | roles, dominant ratio, contrast strategy, surfaces, semantic |
 | Material | geometry, edges, depth, texture, image treatment |
-| 3D | role, scene type, interaction, camera, materials, fallback, quality tiers — or `none` |
+| 3D | role, scene type, interaction, camera, materials, fallback, quality tiers, **sourced provenance** — `none` only on explicit opt-out |
 | Motion | tempo, easing, entrance, scroll, micro, reduced-motion |
 | Content | voice, headline/proof/CTA patterns, hierarchy |
 | A11y | contrast targets, keyboard, focus, non-visual equivalent |
@@ -125,7 +146,8 @@ Coherence check: type, composition, 3D, motion, mobile transform, and a11y all r
 |---|---|
 | Only one generic “startup landing” idea | Research more distinct references; do not proceed |
 | User has a brand system | Constrain DNA to it unless replacement was requested |
-| 3D requested but no role | Do not pass; pick a role or drop 3D |
+| No 3D role and user did not opt out | Do not pass; assign a domain-fitted sourced 3D centerpiece |
+| Explicit `"2D only"` / `"no 3D"` | `none` is valid; do not force WebGL |
 
 ---
 
@@ -157,7 +179,7 @@ Do not name npm packages unless they are already in the project. Resource discov
 
 ### Immersive elements in the plan
 
-Only if the brief or DNA assigned a role. Spec each scene per [resources-and-3d.md](resources-and-3d.md). Label CSS perspective / static render / unused `<canvas>` / 2D WebGL atmosphere honestly — not “real 3D” unless it is. Do not put immersive WebGL in every section.
+Default: at least one real sourced 3D centerpiece with a role. Spec each scene per [resources-and-3d.md](resources-and-3d.md). Label CSS perspective / static render / unused `<canvas>` / 2D WebGL atmosphere honestly — not “real 3D” unless it is. Atmosphere may complement; it does not replace the mandated real-3D centerpiece. Do not put immersive WebGL in every section.
 
 ### Stop
 
