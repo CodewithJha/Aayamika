@@ -16,9 +16,23 @@ Greenfield with no stated framework: smallest stack that ships the brief. Do not
 
 ## Immersive / 3D (default unless user opted out)
 
-Follow [resources-and-3d.md](resources-and-3d.md). Label **real 3D** vs **2D WebGL atmosphere** honestly. Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
+Follow [resources-and-3d.md](resources-and-3d.md). Label **real 3D** vs **2D WebGL atmosphere** honestly. Ship **≥3 sourced 3D moments** on one **shared WebGL context** (R3F `<Canvas>` + Drei `<View>`, or one persistent scroll-choreographed canvas). Greenfield prefers vanilla three.js unless React is already in the host. Do not add React solely to use R3F.
 
 If the registry has no matching resource, search live and re-check the license today; if still unsuitable, **revise the plan** to an available resource that keeps the **same business domain** — never invent a license, ship a wrong-object or wrong-domain GLB, or author procedural/custom meshes/shaders/GLSL (ADR-017: acceptance = ZERO). Experience-class alternatives (scroll hero, atmosphere, existing interactive system) beat a domain-breaking stand-in. Do not invent reusable UI primitives from scratch when a verified `--role` / `--query` hit exists.
+
+## Scroll & section motion choreography
+
+Motion is part of the build, not polish. Cover the **full scroll journey** (not only the hero):
+
+| Layer | Require | Typical sources (query first) |
+|---|---|---|
+| Scroll-driven 3D | Camera transitions / parallax tied to scroll progress | Lenis + R3F `useFrame`; Motion / Framer Motion `useScroll` / `useTransform`; GSAP ScrollTrigger (license-clear) |
+| Editorial reveals | Staggered headline / card entrance | Motion / CSS WAAPI; gate with reduced-motion |
+| Interaction depth | Hover depth, press, focus rings that match DNA | Motion + Radix primitives; Vaul drawer; Embla carousel |
+| System UI | Smooth drawer / tab / cart / toast / command palette | `--role drawer` / `tabs` / `toast` / `command-menu` via `search_resources.py` |
+| Kinetic rhythm | Marquee / telemetry / status strips that reinforce tempo | Motion or CSS; never infinite motion under reduced-motion |
+
+**Hard gate:** every animated path respects `prefers-reduced-motion: reduce` (static final state, no autoplay orbits, no parallax hijack). One motion scheduler — do not stack Lenis + GSAP + Motion scroll authorities without a single owner.
 
 ## Approvals
 

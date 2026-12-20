@@ -20,10 +20,23 @@ Invent and lock, then proceed into §1–3:
 | Typography | Editorial display + body pairing with a clear contrast strategy |
 | Copy / proof | Realistic headlines, metrics, and product/course names — no lorem, no fake Latin |
 | Modules | Domain-specific interactive sections (cart/PLP, lesson path, pricing calculator, case grid) — not a stock SaaS hero |
-| Color | Rough hints → editorial palette. `"red and green"` → deep forest/pine + oxblood/vermilion + warm bone/charcoal. Never raw `#FF0000` + `#00FF00` |
-| **3D centerpiece** | Mandatory unless user opted out. Pick a concrete, domain-relevant **sourced** scene (e.g. CC0 product on a studio turntable; interactive globe / molecule / architecture / mechanical object via Poly Haven / Sketchfab CC0 / Three.js+Drei). Plan provenance before code |
+| Color | Rough hints → editorial palette from the **Domain Palette & Typography Diversity Matrix** below (or equally distinct). Never raw `#FF0000` + `#00FF00`. **Forbidden default:** warm-paper `#F5F2EB` + vermilion + `Instrument Serif` on every brief |
+| **3D moments (≥3)** | Mandatory unless user opted out. Plan ≥3 concrete, domain-relevant **sourced** scenes (hero centerpiece + showcase/feature stages + scroll closeup) on one shared WebGL context. Provenance before code |
 
-Record the invented brand + 3D centerpiece intent in the profile/DNA so implementation cannot silently drop either.
+Record the invented brand + multi-3D intent + chosen palette/type pairing in the profile/DNA so implementation cannot silently drop either.
+
+### Domain Palette & Typography Diversity Matrix
+
+Pick (or invent an equally distinct alternative). **Do not** reuse the same row across unrelated briefs. **Do not** default to warm-paper + vermilion + Instrument Serif.
+
+| Art direction | Surfaces / accents | Type pairing (Google Fonts or equiv.) | Fits |
+|---|---|---|---|
+| Dark Obsidian + Champagne / Titanium | Near-black `#0B0B0C`, champagne `#E4D5B7`, titanium `#A8AEB7` | Display `Syne` or `Playfair Display` + body `Outfit` / `Space Grotesk` | Luxury e-commerce, hardware, watch |
+| Deep Forest + Bone + Terracotta | Pine `#1A2F23`, bone `#EDE6D9`, terracotta `#C46B3A` | Display `Fraunces` or `Cormorant Garamond` + body `Source Sans 3` | Botanical, craft, outdoor |
+| Crisp Gallery Alabaster + Electric Cobalt + Graphite | Alabaster `#F7F7F4`, cobalt `#1F4BFF`, graphite `#2B2F36` | Display `Archivo` + body `DM Sans` / mono `DM Mono` | Industrial, tech, instrumentation |
+| Midnight Indigo + Warm Brass + Ivory | Indigo `#12182B`, brass `#C4A35A`, ivory `#F3EFE6` | Display `Cormorant Garamond` + body `Literata` / `Source Serif 4` | Editorial, science, museum |
+| Matte Charcoal + Acid Lime / Silver | Charcoal `#1A1C1E`, lime `#C6FF3D`, silver `#C9CED6` | Display `Clash Display` / `Syne` + body `Space Grotesk` + `DM Mono` | Streetwear, audio, performance |
+| Warm Espresso + Sand + Olive | Espresso `#2A1D16`, sand `#E6D7C3`, olive `#6E7A45` | Display `Fraunces` + body `Nunito Sans` / `Outfit` | Culinary, homeware, hospitality |
 
 ---
 
@@ -129,7 +142,9 @@ Reject unless DNA explains why this audience needs it and how it differs from st
 - rounded cards for content that does not need containment;
 - glow/blur/grain/blobs instead of art direction;
 - one typeface/weight for every semantic level;
+- **defaulting every site to warm-paper (`#F5F2EB`) + vermilion + `Instrument Serif`** (or any single reused palette/type kit);
 - decorative 3D with no product, spatial, narrative, or brand role;
+- hero-only 3D with static 2D sections below (fails the ≥3 sourced 3D moments rule);
 - scroll hijack / cursor replacement that hides navigation;
 - unchanged component-demo styling;
 - copied reference composition, copy, or assets;
@@ -146,7 +161,8 @@ Coherence check: type, composition, 3D, motion, mobile transform, and a11y all r
 |---|---|
 | Only one generic “startup landing” idea | Research more distinct references; do not proceed |
 | User has a brand system | Constrain DNA to it unless replacement was requested |
-| No 3D role and user did not opt out | Do not pass; assign a domain-fitted sourced 3D centerpiece |
+| No 3D role and user did not opt out | Do not pass; assign ≥3 domain-fitted sourced 3D moments + shared context |
+| Palette/type is the warm-paper + vermilion + Instrument Serif default | Do not pass; pick a matrix row (or invent a distinct alternative) |
 | Explicit `"2D only"` / `"no 3D"` | `none` is valid; do not force WebGL |
 
 ---
@@ -179,7 +195,7 @@ Do not name npm packages unless they are already in the project. Resource discov
 
 ### Immersive elements in the plan
 
-Default: at least one real sourced 3D centerpiece with a role. Spec each scene per [resources-and-3d.md](resources-and-3d.md). Label CSS perspective / static render / unused `<canvas>` / 2D WebGL atmosphere honestly — not “real 3D” unless it is. Atmosphere may complement; it does not replace the mandated real-3D centerpiece. Do not put immersive WebGL in every section.
+Default: **≥3** real sourced 3D moments with roles, hosted on one shared WebGL context (see [resources-and-3d.md](resources-and-3d.md) Single Shared WebGL Context Pattern). Spec each moment + the shared-context approach. Label CSS perspective / static render / unused `<canvas>` / 2D WebGL atmosphere honestly — not “real 3D” unless it is. Atmosphere may complement; it does not replace the multi-3D mandate. Plan scroll/section motion choreography (camera parallax, staggered reveals, drawer/tab/cart) with a reduced-motion path — see [implementation.md](implementation.md).
 
 ### Stop
 

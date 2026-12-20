@@ -14,11 +14,21 @@ Aayamika is **agent-agnostic** and **resource-first** for exceptional creative/i
 
 ### 3D-by-default (core identity — non-negotiable)
 
-**Almost 100% of Aayamika websites MUST ship a real, domain-fitted, sourced 3D component/scene** — hero centerpiece, interactive 3D product/artifact viewer, or real-time 3D/WebGL stage — even for everyday briefs (e-commerce, EdTech, SaaS, agency, portfolio).
+**Almost 100% of Aayamika websites MUST ship a multi-component, full-page 3D experience** — not a single hero GLB followed by static 2D sections. Apply even for everyday briefs (e-commerce, EdTech, SaaS, agency, portfolio).
 
 - **Opt-out only:** skip real 3D only when the user explicitly asks for `"2D only"` or `"no 3D"`. Silence in the prompt is **not** an opt-out. Never downgrade a brief to 2D-only because 3D was not mentioned.
-- **ADR-017 stays strict:** the 3D MUST come from verified permissive assets/libraries (`search_resources.py`, Three.js / R3F / Drei, Poly Haven CC0 glTF/HDRI, Sketchfab CC0, or verified permissive WebGL engines). **NEVER** newly authored procedural meshes or custom GLSL shaders. Acceptance for newly generated 3D = **ZERO**.
-- Label **real 3D** (depth, camera, geometry, lighting, lifecycle) vs **2D WebGL atmosphere** (e.g. `webgl-fluid`) honestly — atmosphere may complement a scene but does not replace the mandated real-3D centerpiece unless the user opted out of 3D. See [resources-and-3d.md](references/resources-and-3d.md).
+- **Minimum 3 distinct sourced 3D moments** across the page (e.g. hero 3D centerpiece + multi-object interactive 3D showcase/product cards or feature stages + scroll-choreographed 3D inspection/closeup). A lone hero object with flat cards below **fails** this mandate.
+- **Single Shared WebGL Context Pattern:** drive 3–6 interactive 3D components from one WebGL context (`@react-three/fiber` `<Canvas>` + `@react-three/drei` `<View>` portals, or one persistent scroll-choreographed `<Canvas>` with multiple sourced CC0 glTF models and camera keyframes) so the page stays at ~60fps without hitting browser WebGL context limits. See [resources-and-3d.md](references/resources-and-3d.md).
+- **ADR-017 stays strict:** every 3D asset/effect MUST be sourced (`search_resources.py`, Three.js / R3F / Drei staging/environment/controls/float/contact-shadows/sparkles, Poly Haven CC0 glTF/HDRI, Sketchfab CC0, verified permissive WebGL engines). **NEVER** newly authored procedural meshes or custom GLSL shaders. Acceptance for newly generated 3D = **ZERO**.
+- Label **real 3D** (depth, camera, geometry, lighting, lifecycle) vs **2D WebGL atmosphere** (e.g. `webgl-fluid`) honestly — atmosphere may complement scenes but does not replace the mandated multi-3D page unless the user opted out of 3D.
+
+### Scroll & section motion (full journey)
+
+Purposeful, layered motion across the **entire** scroll journey — not static cards under a hero. Require scroll-driven 3D camera/parallax (Lenis + R3F `useFrame`, or Framer Motion / Motion `useScroll`/`useTransform`, or GSAP ScrollTrigger); staggered editorial headline/card reveals; interactive hover depth; smooth drawer/tab/cart transitions; kinetic marquee/telemetry rhythm. Gate every motion path with `prefers-reduced-motion: reduce`. Details: [implementation.md](references/implementation.md).
+
+### Anti-palette-repetition
+
+Do **not** default every site to warm-paper (`#F5F2EB`) + vermilion + `Instrument Serif`. Pick a domain-fitted art direction from the Domain Palette & Typography Diversity Matrix in [plan-and-dna.md](references/plan-and-dna.md) (or invent an equally distinct alternative). Same-palette reuse across unrelated briefs is a hard fail.
 
 ### Pull-Existing-First (No-From-Scratch) — 3D **and** UI/interactive
 
@@ -50,7 +60,8 @@ When the prompt is a vague 5–15 word layman ask (e.g. `"make a website around 
 1. **Do not** ask the user to write a detailed spec or settle for a generic template.
 2. **Automatically invent** a believable, non-cliché brand name, domain positioning, editorial typography pairing, realistic copy/metrics, and domain-specific interactive modules.
 3. **Refine rough color hints tastefully** into an editorial palette (e.g. `"red and green"` → deep forest/pine + oxblood/vermilion + warm bone/charcoal neutral — never raw `#FF0000` + `#00FF00`).
-4. **Automatically choose a concrete, domain-relevant sourced 3D centerpiece** (e.g. interactive CC0 product on a studio turntable for e-commerce; interactive globe / molecular / architectural / mechanical object or sourced Three.js scene for EdTech).
+4. **Automatically choose ≥3 concrete, domain-relevant sourced 3D moments** (e.g. interactive CC0 product on a studio turntable + feature-stage objects + scroll closeup for e-commerce; globe / molecular / architectural explainers staged across the page for EdTech) — never a single hero and then flat 2D.
+5. **Pick a non-default palette + type pairing** from the diversity matrix (or invent one equally distinct) — never warm-paper + vermilion + Instrument Serif by habit.
 
 Details: [plan-and-dna.md](references/plan-and-dna.md) → Layman-Prompt Expansion. Then continue phases as usual.
 
@@ -120,4 +131,4 @@ Follow the named file (do not re-derive the rule here):
 
 ## Done (full delivery)
 
-Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md). Real sourced 3D centerpiece per [resources-and-3d.md](references/resources-and-3d.md) unless the user explicitly opted out of 3D. HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
+Requested pages exist. Stack preserved unless approved. DNA per [plan-and-dna.md](references/plan-and-dna.md) (distinct palette/type — no warm-paper+vermilion+Instrument Serif default). Multi-component full-page sourced 3D (≥3 moments, shared WebGL context) per [resources-and-3d.md](references/resources-and-3d.md) unless the user explicitly opted out of 3D. Scroll/section motion choreography per [implementation.md](references/implementation.md). HTTP browser QA per [browser-qa.md](references/browser-qa.md) — capture, interpretation, interaction, and performance stay separate; unresolved blocker/high stay `fail`/`blocked`; leftover high with unused rounds is incomplete. Verify QA record integrity with `python3 scripts/verify_qa.py` when that utility is present. Handoff: scope, files/deps, DNA, attributions, QA, limitations. Do not deploy unless asked.
