@@ -1,0 +1,81 @@
+name: Submit Resource
+description: Propose a verified permissive 3D or UI resource for the registry
+title: "resource: "
+labels: ["resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Additions go into [`registries/resource-intel/`](../../registries/resource-intel/README.md). Unknown license → pending/rejected — never invent SPDX.
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      placeholder: drei <View>
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Canonical URL
+      placeholder: https://github.com/pmndrs/drei
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Source (library / collection / engine)
+        - Component (item-level, verified parent)
+        - Study-only (inspiration, not install-safe)
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: SPDX license
+      description: Exact SPDX id from evidence — leave blank only if unknown (will be pending)
+      placeholder: MIT
+    validations:
+      required: false
+  - type: input
+    id: evidence
+    attributes:
+      label: License evidence URL
+      placeholder: https://github.com/…/blob/main/LICENSE
+    validations:
+      required: true
+  - type: input
+    id: frameworks
+    attributes:
+      label: Frameworks
+      placeholder: r3f, three, vanilla
+    validations:
+      required: true
+  - type: input
+    id: categories
+    attributes:
+      label: Categories / roles
+      placeholder: scroll-3d, scroll-hero, 3d-ui
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is this install-safe and useful?
+      description: What brief / role does it unlock? Any copyleft / paid caveats?
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Hygiene
+      options:
+        - label: I did not invent the SPDX identifier
+          required: true
+        - label: canonicalUrl is normalized and not a duplicate of an existing row
+          required: true
+        - label: I understand pending ≠ verified ≠ install-safe
+          required: true

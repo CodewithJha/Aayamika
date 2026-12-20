@@ -1,0 +1,93 @@
+name: Submit Showcase
+description: Share a website built with Aayamika from a short prompt
+title: "showcase: "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Showcases prove **zero template monoculture**. Please include archetype axes and provenance — see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+  - type: input
+    id: prompt
+    attributes:
+      label: Exact short prompt
+      description: The 5–15 word prompt you (or the agent) started from
+      placeholder: make a 3D website for a music producer
+    validations:
+      required: true
+  - type: input
+    id: brand
+    attributes:
+      label: Brand / site name
+      placeholder: KAIRO // TAPE
+    validations:
+      required: true
+  - type: input
+    id: archetype
+    attributes:
+      label: Structural Archetype
+      placeholder: Poster-Scale Type-Over-Floating-3D + Staggered Masonry
+    validations:
+      required: true
+  - type: input
+    id: nav
+    attributes:
+      label: Navigation Paradigm
+      placeholder: Bottom floating pill dock
+    validations:
+      required: true
+  - type: input
+    id: framing
+    attributes:
+      label: 3D Framing Mode
+      placeholder: Transparent floating 3D over poster-scale type
+    validations:
+      required: true
+  - type: input
+    id: rhythm
+    attributes:
+      label: Below-the-Fold Rhythm
+      placeholder: Staggered asymmetric showcase spreads
+    validations:
+      required: true
+  - type: textarea
+    id: threed
+    attributes:
+      label: ≥3 sourced 3D moments
+      description: List each moment with source URL + SPDX license
+      placeholder: |
+        1. Hero boombox — Poly Haven CC0 — https://…
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Live URL or repo path
+      placeholder: https://… or showcases/04-…
+    validations:
+      required: true
+  - type: textarea
+    id: qa
+    attributes:
+      label: Visual QA summary
+      description: Headed desktop + mobile gates as pass / fail / blocked (honest)
+    validations:
+      required: true
+  - type: checkboxes
+    id: adr
+    attributes:
+      label: Compliance
+      options:
+        - label: ADR-017 — zero newly authored meshes / custom shaders
+          required: true
+        - label: ADR-018 — archetype axes declared before code
+          required: true
+        - label: Domain was not silently swapped on resource miss
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra notes / hero stills
+      description: Attach screenshots if you can — especially a first-viewport hero

@@ -1,0 +1,70 @@
+name: Bug report
+description: Something broke in the skill, installer, scripts, or docs
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Security-sensitive reports belong in [SECURITY.md](../../SECURITY.md), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skill / SKILL.md / references
+        - install.sh
+        - search_resources.py
+        - verify_qa.py
+        - registries/resource-intel
+        - Docs / README
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Tag (e.g. v0.3.0) or commit SHA
+      placeholder: v0.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Clear, concise description of the bug
+      placeholder: When I ran …, I expected …, but …
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps we can follow
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Paste terminal output or attach screenshots (redact secrets)
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I ran `python3 .agents/skills/aayamika/scripts/search_resources.py --self-check` (if relevant)
+        - label: I ran `python3 .agents/skills/aayamika/scripts/verify_qa.py --self-check` (if relevant)
+        - label: This is not a security vulnerability (those go to SECURITY.md)
