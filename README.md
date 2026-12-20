@@ -21,30 +21,34 @@
 ## 30-Second Install
 
 ```bash
-# Option A — Agent Skills CLI
+# Option 1 — npm / npx (zero-dependency CLI)
+npx aayamika
+
+# Option 2 — Agent Skills CLI
 npx skills add CodewithJha/Aayamika
 
-# Option B — one-command installer (universal → .agents/skills/aayamika)
+# Option 3 — one-command shell installer (universal → .agents/skills/aayamika)
 curl -fsSL https://raw.githubusercontent.com/CodewithJha/Aayamika/master/install.sh | bash
 ```
 
-**Target the host you use:**
+**Target the host you use** (`npx aayamika` or `install.sh`):
 
 ```bash
 # Cursor
-curl -fsSL https://raw.githubusercontent.com/CodewithJha/Aayamika/master/install.sh | bash -s -- --target cursor
+npx aayamika init --target cursor
+# or: curl -fsSL https://raw.githubusercontent.com/CodewithJha/Aayamika/master/install.sh | bash -s -- --target cursor
 
 # Claude Code
-curl -fsSL https://raw.githubusercontent.com/CodewithJha/Aayamika/master/install.sh | bash -s -- --target claude
+npx aayamika init --target claude
 
 # Codex / Universal (default)
-curl -fsSL https://raw.githubusercontent.com/CodewithJha/Aayamika/master/install.sh | bash -s -- --target universal
+npx aayamika init --target universal
 
 # Install into $HOME instead of the current project
-curl -fsSL https://raw.githubusercontent.com/CodewithJha/Aayamika/master/install.sh | bash -s -- --global
+npx aayamika init --global
 ```
 
-From a clone: `./install.sh --local` (optional `--dest`, `--target`, `--global`).
+From a clone: `node bin/aayamika.mjs` or `./install.sh --local` (optional `--dest`, `--target`, `--global`).
 
 ---
 

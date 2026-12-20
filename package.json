@@ -1,0 +1,41 @@
+{
+  "name": "aayamika",
+  "version": "0.4.0",
+  "description": "Dimension-first 3D web design skill for AI coding agents (Cursor, Claude Code, Codex)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "aayamika": "./bin/aayamika.mjs"
+  },
+  "files": [
+    "bin/",
+    ".agents/skills/aayamika/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "aayamika",
+    "ai-skills",
+    "cursor-skills",
+    "claude-code",
+    "codex",
+    "threejs",
+    "r3f",
+    "3d-web",
+    "webgl",
+    "design-system"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodewithJha/Aayamika.git"
+  },
+  "homepage": "https://github.com/CodewithJha/Aayamika#readme",
+  "bugs": {
+    "url": "https://github.com/CodewithJha/Aayamika/issues"
+  },
+  "author": "Priyanshu Jha",
+  "engines": {
+    "node": ">=18"
+  }
+}
